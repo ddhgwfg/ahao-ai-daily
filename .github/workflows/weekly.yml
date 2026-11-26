@@ -1,0 +1,89 @@
+name: AI Wool Weekly
+
+on:
+  schedule:
+    # 01:30 UTC Sunday = 09:30 Asia/Shanghai Sunday
+    - cron: "30 1 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-wool-weekly
+  cancel-in-progress: false
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install DSH
+        run: |
+          sudo npm install -g @deepseek-ai/dsh@0.2.2-rc.3
+          dsh --version
+
+      - name: Compute dates
+        id: dates
+        run: |
+          echo "today=$(TZ=Asia/Shanghai date +%F)" >> "$GITHUB_OUTPUT"
+
+      - name: Render weekly prompt
+        run: |
+          python3 scripts/render_weekly.py --date "${{ steps.dates.outputs.today }}" --out prompt.txt
+          head -n 6 prompt.txt
+
+      - name: Generate and clean
+        id: clean
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          mkdir -p briefings
+          dsh --profile headless --permission-mode workspace-write --approval-policy never - \
+            < prompt.txt > "briefings/${{ steps.dates.outputs.today }}-weekly.md"
+          python3 scripts/clean_brief.py --file "briefings/${{ steps.dates.outputs.today }}-weekly.md" --min-items 2 --seen state/seen.json
+
+      - name: Push to WeChat
+        if: steps.clean.outputs.skip != 'true'
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+        run: |
+          python3 scripts/push-wechat.py --file "briefings/${{ steps.dates.outputs.today }}-weekly.md" --title "AI 羊毛周报"
+
+      - name: Update state
+        if: steps.clean.outputs.skip != 'true'
+        run: |
+          python3 scripts/update_state.py \
+            --date "${{ steps.dates.outputs.today }}" \
+            --brief "briefings/${{ steps.dates.outputs.today }}-weekly.md" \
+            --state state/seen.json
+
+      - name: Archive
+        run: |
+          git config user.name "ai-wool-bot"
+          git config user.email "ai-wool-bot@users.noreply.github.com"
+          git add briefings state
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+          else
+            git commit -m "wool weekly: ${{ steps.dates.outputs.today }}"
+            git push
+          fi
+
+      - name: Upload debug artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wool-weekly-${{ steps.dates.outputs.today }}-${{ github.run_id }}
+          path: |
+            briefings/
+            prompt.txt
+          retention-days: 7

@@ -1,0 +1,216 @@
+{
+  "updated": "2026-11-15",
+  "note": "只列官方入口，供 DSH 每天用 web_fetch/web_search 核验；本项目不运行爬虫。",
+  "search_queries": [
+    "Google AI Studio free tier new model",
+    "OpenRouter free models new",
+    "Groq free tier new model",
+    "GitHub Models free tier new model",
+    "Cloudflare Workers AI free allocation new",
+    "Perplexity free Pro promotion",
+    "Windsurf free trial limited time",
+    "Cursor free plan limited time",
+    "v0 free credits limited time",
+    "AI model launch free credits",
+    "AI 新模型 免费额度 限时",
+    "国外 AI 免费额度 限时活动"
+  ],
+  "sources": [
+    {
+      "name": "阿里云百炼",
+      "region": "国内",
+      "network": "国内可直连",
+      "focus": "新用户免费额度、模型试用、阿里云免费试用",
+      "urls": [
+        {
+          "label": "百炼新用户免费额度",
+          "url": "https://help.aliyun.com/zh/model-studio/new-free-quota"
+        },
+        {
+          "label": "阿里云免费试用",
+          "url": "https://free.aliyun.com/"
+        }
+      ]
+    },
+    {
+      "name": "腾讯混元",
+      "region": "国内",
+      "network": "国内可直连",
+      "focus": "混元免费体验、腾讯云新用户试用",
+      "urls": [
+        {
+          "label": "混元产品页",
+          "url": "https://cloud.tencent.com/product/tclm"
+        },
+        {
+          "label": "腾讯云免费试用",
+          "url": "https://cloud.tencent.com/act/pro/free"
+        }
+      ]
+    },
+    {
+      "name": "智谱开放平台",
+      "region": "国内",
+      "network": "国内可直连",
+      "focus": "GLM 免费模型、新用户额度、价格页",
+      "urls": [
+        {
+          "label": "开放平台",
+          "url": "https://open.bigmodel.cn/"
+        },
+        {
+          "label": "价格与免费模型",
+          "url": "https://open.bigmodel.cn/pricing"
+        }
+      ]
+    },
+    {
+      "name": "DeepSeek",
+      "region": "国内",
+      "network": "国内可直连",
+      "focus": "新用户额度（如有）、API 价格",
+      "urls": [
+        {
+          "label": "开放平台",
+          "url": "https://platform.deepseek.com/"
+        },
+        {
+          "label": "API 价格",
+          "url": "https://api-docs.deepseek.com/quick_start/pricing"
+        }
+      ]
+    },
+    {
+      "name": "Google AI Studio",
+      "region": "外区",
+      "network": "需外网",
+      "focus": "Gemini 免费层、新模型免费额度、AI Studio 限时活动",
+      "urls": [
+        {
+          "label": "AI Studio",
+          "url": "https://aistudio.google.com/"
+        },
+        {
+          "label": "Gemini API 免费层/限额",
+          "url": "https://aistudio.google.com/docs/rate-limits"
+        }
+      ]
+    },
+    {
+      "name": "OpenRouter",
+      "region": "外区",
+      "network": "需外网",
+      "focus": "free 模型、免费额度、限时免费活动",
+      "urls": [
+        {
+          "label": "免费模型列表",
+          "url": "https://openrouter.ai/models?max_price=0"
+        },
+        {
+          "label": "免费额度/限额",
+          "url": "https://openrouter.ai/docs/api_reference/limits"
+        }
+      ]
+    },
+    {
+      "name": "Groq",
+      "region": "外区",
+      "network": "需外网",
+      "focus": "免费层、模型限时免费、rate limits",
+      "urls": [
+        {
+          "label": "控制台",
+          "url": "https://console.groq.com/"
+        },
+        {
+          "label": "免费层限额",
+          "url": "https://console.groq.com/docs/rate-limits"
+        }
+      ]
+    },
+    {
+      "name": "GitHub Models",
+      "region": "外区",
+      "network": "需外网",
+      "focus": "免费模型、rate limits、限时活动",
+      "urls": [
+        {
+          "label": "模型市场",
+          "url": "https://github.com/marketplace?type=models"
+        },
+        {
+          "label": "免费层/限额文档",
+          "url": "https://docs.github.com/en/github-models"
+        }
+      ]
+    },
+    {
+      "name": "Cloudflare Workers AI",
+      "region": "外区",
+      "network": "需外网",
+      "focus": "每日免费额度、新模型、限时活动",
+      "urls": [
+        {
+          "label": "Workers AI",
+          "url": "https://developers.cloudflare.com/workers-ai/"
+        },
+        {
+          "label": "价格/免费额度",
+          "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+        }
+      ]
+    },
+    {
+      "name": "Perplexity",
+      "region": "外区",
+      "network": "需外网",
+      "focus": "免费 Pro/限时活动、API 免费额度",
+      "urls": [
+        {
+          "label": "官网",
+          "url": "https://www.perplexity.ai/"
+        },
+        {
+          "label": "API 价格/免费额度",
+          "url": "https://docs.perplexity.ai/docs/getting-started/pricing"
+        }
+      ]
+    },
+    {
+      "name": "Windsurf",
+      "region": "外区",
+      "network": "需外网",
+      "focus": "限时免费/折扣、免费额度（现跳转 Devin）",
+      "urls": [
+        {
+          "label": "价格/活动（现跳转 Devin）",
+          "url": "https://windsurf.com/pricing"
+        }
+      ]
+    },
+    {
+      "name": "Cursor",
+      "region": "外区",
+      "network": "需外网",
+      "focus": "免费 plan、限时活动、学生优惠",
+      "urls": [
+        {
+          "label": "价格/免费 plan",
+          "url": "https://cursor.com/pricing"
+        }
+      ]
+    },
+    {
+      "name": "v0",
+      "region": "外区",
+      "network": "需外网",
+      "focus": "免费 credits、限时活动",
+      "urls": [
+        {
+          "label": "价格/免费额度",
+          "url": "https://v0.app/pricing"
+        }
+      ]
+    }
+  ]
+}
