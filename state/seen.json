@@ -1,5 +1,62 @@
-﻿{
+{
   "schema_version": 2,
-  "news_items": {},
-  "trending_repos": {}
+  "news_items": {
+    "06c468d10ca7c97e5bc190224fdd4691f2ff1ea5": {
+      "date": "2026-11-26",
+      "title": "英伟达开源300亿参数生图模型",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
+    },
+    "ca7efd0c9bb94d7717e5e3ef24c48e722e36636e": {
+      "date": "2026-11-26",
+      "title": "5.9GB小模型能跑出全精度九成实力",
+      "url": "https://prismml.com/news/bonsai-2-5-27b"
+    },
+    "e55362f3820b925cc04a09f3b4d21fcda32203c7": {
+      "date": "2026-11-26",
+      "title": "国产开源视频模型每秒只要5毛",
+      "url": "https://www.qbitai.com/2026/11/512916.html"
+    },
+    "244a3e8cb4f170fa443cbaebc171763c980673d3": {
+      "date": "2026-11-26",
+      "title": "OpenAI收紧GPT-6.2额度引热议",
+      "url": "https://twitter.com/thsottiaux/status/2125784147889393806"
+    },
+    "c0f2de19f05669ce83a2b699586c6f80f7cb4c34": {
+      "date": "2026-11-26",
+      "title": "42州检察长阻止Character.AI卖聊天记录",
+      "url": "https://www.theverge.com/policy/1042620/character-ai-sale-state-ags-block-selling-users-chats"
+    },
+    "6b1c4ab3d056003c48be90a75c210421413d0b4d": {
+      "date": "2026-11-26",
+      "title": "Nothing新耳机充电盒能录音转写总结",
+      "url": "https://www.theverge.com/gadgets/1042162/nothing-ear-note-ai-earbuds-reveal"
+    },
+    "ec18c15544985141649031b5c382a1725395152b": {
+      "date": "2026-11-26",
+      "title": "安卓开源LLM聊天工具Agora",
+      "url": "https://sspai.com/post/116773"
+    }
+  },
+  "trending_repos": {
+    "jingyaogong/minimind": {
+      "last_date": "2026-11-26",
+      "title": "3块钱两小时训出你自己的小模型",
+      "count": 1
+    },
+    "zhouxiaoka/autoclip": {
+      "last_date": "2026-11-26",
+      "title": "开源版OpusClip，一个链接自动出片",
+      "count": 1
+    },
+    "mvanhorn/last30days-skill": {
+      "last_date": "2026-11-26",
+      "title": "让AI帮你扒遍全网近30天真实讨论",
+      "count": 1
+    },
+    "cathrynlavery/diagram-design": {
+      "last_date": "2026-11-26",
+      "title": "一句话让AI画出专业信息图",
+      "count": 1
+    }
+  }
 }

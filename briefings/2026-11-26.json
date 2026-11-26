@@ -1,0 +1,165 @@
+{
+  "date": "2026-11-26",
+  "date_cn": "2026年11月26日 · 周四",
+  "intro": "英伟达开源生图模型，小模型两小时就能自己训一个。",
+  "ai_news": [
+    {
+      "id": "N6",
+      "title": "英伟达开源300亿参数生图模型",
+      "summary": "英伟达把自家生图模型 Nemotron-Labs-Image-30B-A3B 的权重免费开放了，总参数300亿、实际只激活30亿，跑起来更省算力。官方测试里它在长文字渲染和图像生成两项基准上都超过了 GPT Image 2，说明开源模型追得很紧。对普通人来说，这意味着以后会有更多免费或便宜的 AI 画图工具冒出来，文字海报、带字的图片可能不再糊成一团。",
+      "tag": "开源",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-11-26T01:08:42Z"
+    },
+    {
+      "id": "N7",
+      "title": "5.9GB小模型能跑出全精度九成实力",
+      "summary": "PrismML 开源了 Bonsai 2.5 27B，用“三值”压缩（权重只取三种简单数值）把模型体积压到5.9GB，只有原版全精度的九分之一。官方说它在工具调用测试里几乎追平全精度版本，写代码能力从上一代的63%提升到90%。好处是普通笔记本或消费级显卡也能本地跑一个能干活的 AI 助手，不用联网、不花订阅费。",
+      "tag": "新模型",
+      "url": "https://prismml.com/news/bonsai-2-5-27b",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-11-26T01:08:42Z"
+    },
+    {
+      "id": "N19",
+      "title": "国产开源视频模型每秒只要5毛",
+      "summary": "国内团队开源了一款商用级 AI 视频模型，号称生成成本低到每秒约5毛钱，还能30秒一镜到底、自动编排镜头。相比动辄按分钟计费的闭源视频工具，这个价格对做短视频、电商素材的人来说很有吸引力。开源意味着可以自己部署，数据不出门，适合想批量出片又控制成本的小团队和个人创作者。",
+      "tag": "开源",
+      "url": "https://www.qbitai.com/2026/11/512916.html",
+      "source": "量子位",
+      "published_at": "2026-11-26T06:41:23Z"
+    },
+    {
+      "id": "N22",
+      "title": "OpenAI收紧GPT-6.2额度引热议",
+      "summary": "OpenAI 承认此前部分 Codex 请求少扣了额度，现已修正，结果用户按原来的用法会更快撞到限额——有说法称 Astra 快40%、Sol 快25%。订阅价格没变，但实际可用量缩水，社区讨论很热烈。对重度用 AI 写代码的人来说，得重新盘算用量，或者准备备用模型，别到赶工时突然被限流。",
+      "tag": "行业",
+      "url": "https://twitter.com/thsottiaux/status/2125784147889393806",
+      "source": "Hacker News",
+      "published_at": "2026-11-26T03:36:58Z"
+    },
+    {
+      "id": "N16",
+      "title": "42州检察长阻止Character.AI卖聊天记录",
+      "summary": "Character.AI 进入破产程序后打算拍卖用户数据，42位美国州检察长联合发声明反对，称涉及超过2100万美国用户的私人聊天记录。这件事把“你和 AI 聊的私房话到底归谁”摆上了台面。对普通用户是个提醒：和 AI 倾诉的隐私内容，平台可能真的会拿去变现，敏感话题还是留个心眼。",
+      "tag": "行业",
+      "url": "https://www.theverge.com/policy/1042620/character-ai-sale-state-ags-block-selling-users-chats",
+      "source": "The Verge AI",
+      "published_at": "2026-11-26T09:54:40Z"
+    },
+    {
+      "id": "N30",
+      "title": "Nothing新耳机充电盒能录音转写总结",
+      "summary": "Nothing 公布了12月8日开卖的 AI 耳机 Ear Note，耳机能录通话，充电盒还带麦克风和“Talk”按钮，可以录下并转写、总结你面对面的对话。相当于把会议记录员塞进了口袋，聊完就有文字纪要。对经常开会、采访或上课的人来说很实用，但也意味着身边人说话可能被悄悄记录，隐私边界值得留意。",
+      "tag": "产品",
+      "url": "https://www.theverge.com/gadgets/1042162/nothing-ear-note-ai-earbuds-reveal",
+      "source": "The Verge AI",
+      "published_at": "2026-11-25T16:00:59Z"
+    },
+    {
+      "id": "N37",
+      "title": "安卓开源LLM聊天工具Agora",
+      "summary": "Agora 是一款开源的安卓大模型聊天客户端，你填入自己的 API Key，就能像用 Kimi 这类商业 App 一样顺手地聊天。它主打易用和开源，不绑定某一家模型，想换哪家就换哪家。适合已经在按量付费调用模型、又嫌官方客户端不好用的人，数据走自己的 Key，也更可控。",
+      "tag": "工具",
+      "url": "https://sspai.com/post/116773",
+      "source": "少数派",
+      "published_at": "2026-11-26T09:30:00Z"
+    }
+  ],
+  "github_trending": [
+    {
+      "id": "G4",
+      "repo": "jingyaogong/minimind",
+      "title": "3块钱两小时训出你自己的小模型",
+      "summary": "MiniMind 是一个从零手写大模型的开源教程项目，用一张3090显卡跑2小时、约3块钱租算力，就能训出一个6400万参数的迷你语言模型。它把预训练、微调、强化学习、工具调用等全流程代码都用原生 PyTorch 写清楚，不依赖黑盒库。想搞懂大模型到底怎么“炼”出来的普通人，可以拿它当最便宜的入门实验课。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/jingyaogong/minimind",
+      "language": "Python",
+      "total_stars": 71477,
+      "stars_today": 701
+    },
+    {
+      "id": "G16",
+      "repo": "zhouxiaoka/autoclip",
+      "title": "开源版OpusClip，一个链接自动出片",
+      "summary": "AutoClip 是开源的 AI 视频剪辑桌面工具，对标付费的 OpusClip：丢进一个播客、访谈或课程长视频链接，它自动剪成适合抖音、小红书、TikTok 的短视频，还生成字幕、封面和发布文案。本地运行、零订阅费，对做自媒体的人来说省下的是真金白银。适合想把长内容批量变成短切片、又不想月月交会员费的创作者。",
+      "usefulness": "普通人可直接用",
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "language": "Python",
+      "total_stars": 16709,
+      "stars_today": 770
+    },
+    {
+      "id": "G10",
+      "repo": "mvanhorn/last30days-skill",
+      "title": "让AI帮你扒遍全网近30天真实讨论",
+      "summary": "last30days 是一个给 AI 助手用的技能插件，你给个话题，它就去 Reddit、X、YouTube、Hacker News、Polymarket 等平台搜集近30天的讨论，再按点赞、互动和真金白银的赔率排序，汇总成一份有出处的摘要。相当于雇了个不靠编辑推荐、只看群众用脚投票的研究助理。做选题、买前调研、追热点时特别省事。",
+      "usefulness": "普通人可直接用",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "language": "Python",
+      "total_stars": 75513,
+      "stars_today": 755
+    },
+    {
+      "id": "G9",
+      "repo": "cathrynlavery/diagram-design",
+      "title": "一句话让AI画出专业信息图",
+      "summary": "diagram-design 是一个给 Claude Code、Cursor 等编程助手用的技能，你用大白话说“画个架构图”或“做个影响vs成本的象限图”，它就生成一个自带样式的 HTML+SVG 文件，双击就能打开，共支持52种图表类型。还能读取你网站的配色和字体，让图跟品牌统一。不会设计软件的人也能做出像杂志插图一样的图，汇报、做PPT很实用。",
+      "usefulness": "普通人可直接用",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "language": "HTML",
+      "total_stars": 73577,
+      "stars_today": 951
+    }
+  ],
+  "warnings": [],
+  "meta": {
+    "news": {
+      "date": "2026-11-26",
+      "ok_sources": [
+        "juya",
+        "openai_blog",
+        "google_ai",
+        "hf_blog",
+        "theverge_ai",
+        "mit_tr",
+        "simonwillison",
+        "hn_front",
+        "qbitai",
+        "jiqizhixin",
+        "sspai"
+      ],
+      "failed_sources": [],
+      "window_hours": 48,
+      "candidate_count": 40,
+      "raw_count": 2461,
+      "by_source": {
+        "Hugging Face Blog": 5,
+        "橘鸦 AI 早报": 5,
+        "Google AI Blog": 1,
+        "MIT Technology Review": 4,
+        "量子位": 5,
+        "The Verge AI": 4,
+        "Hacker News": 4,
+        "Simon Willison's Weblog": 4,
+        "机器之心": 4,
+        "少数派": 4
+      }
+    },
+    "trending": {
+      "date": "2026-11-26",
+      "mode": "trending",
+      "trending_url": "https://github.com/trending?since=daily",
+      "raw_count": 16,
+      "candidate_count": 16,
+      "readme_attempted": 12,
+      "readme_fetched": 12,
+      "relaxed_cooldown": false,
+      "error": "",
+      "fallback_error": ""
+    },
+    "model": "deepseek-chat",
+    "attempts": 1
+  }
+}
