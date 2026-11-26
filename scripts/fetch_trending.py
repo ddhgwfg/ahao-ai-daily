@@ -30,10 +30,12 @@ DEFAULT_TRENDING_URL = "https://github.com/trending?since=daily"
 GITHUB_SEARCH_API_URL = "https://api.github.com/search/repositories"
 DEFAULT_MAX_README_FETCH = 12
 DEFAULT_README_MAX_CHARS = 1000
+MAX_README_RAW_CHARS = 65536
 DEFAULT_COOLDOWN_DAYS = 7
 MIN_TRENDING_CANDIDATES = 6
 MAX_DESCRIPTION_LEN = 320
 README_CANDIDATE_FILENAMES = ("README.md", "readme.md", "Readme.md")
+TRENDING_REQUEST_HEADERS = {"Accept-Language": "en-US,en;q=0.9"}
 
 _VOID_HTML_TAGS = frozenset(
     {
@@ -51,6 +53,41 @@ _VOID_HTML_TAGS = frozenset(
         "source",
         "track",
         "wbr",
+    }
+)
+
+_P_CLOSING_BLOCK_TAGS = frozenset(
+    {
+        "address",
+        "article",
+        "aside",
+        "blockquote",
+        "details",
+        "div",
+        "dl",
+        "fieldset",
+        "figcaption",
+        "figure",
+        "footer",
+        "form",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "header",
+        "hgroup",
+        "hr",
+        "main",
+        "menu",
+        "nav",
+        "ol",
+        "p",
+        "pre",
+        "section",
+        "table",
+        "ul",
     }
 )
 
@@ -89,24 +126,24 @@ _RESERVED_GITHUB_OWNERS = frozenset(
     }
 )
 
-_STAR_NUMBER_RE = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*([kKmM])?")
+_VALID_SLUG_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+_NON_NEG_INT_STR_RE = re.compile(r"^\+?\d[\d,]*$")
+_STAR_NUMBER_RE = re.compile(r"(?<![-\w])(\d[\d,]*(?:\.\d+)?)\s*([kKmM])?(?![\w])")
 _STARS_PERIOD_RE = re.compile(
-    r"(\d[\d,]*(?:\.\d+)?)\s*([kKmM])?\s+stars?\s+(?:today|this\s+week|this\s+month)",
+    r"(?<![-\w])(\d[\d,]*(?:\.\d+)?)\s*([kKmM])?\s+stars?\s+(?:today|this\s+week|this\s+month)",
     flags=re.IGNORECASE,
 )
 _WHITESPACE_RE = re.compile(r"\s+")
 
 _FENCE_OPEN_RE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})")
-_HTML_COMMENT_RE = re.compile(r"<!--.*?-->", flags=re.DOTALL)
 _HTML_NONCONTENT_BLOCK_RE = re.compile(
-    r"<(script|style|svg|picture)\b[^>]*>.*?</\1>",
+    r"<(svg|picture)\b[^>]*>.*?</\1>",
     flags=re.IGNORECASE | re.DOTALL,
 )
 _HTML_BLOCK_BREAK_RE = re.compile(
     r"</?(?:p|div|br|li|ul|ol|tr|td|th|h[1-6]|blockquote|section|article|hr|header|footer|details|summary)\b[^>]*>",
     flags=re.IGNORECASE,
 )
-_HTML_ANY_TAG_RE = re.compile(r"</?[a-zA-Z][^>]*>|<!DOCTYPE[^>]*>", flags=re.IGNORECASE | re.DOTALL)
 
 # Markdown badge/image patterns (badge links first, then standalone images)
 _MD_BADGE_INLINE_RE = re.compile(
@@ -123,7 +160,10 @@ _MD_BADGE_REF_BOTH_RE = re.compile(
 )
 _MD_IMAGE_INLINE_RE = re.compile(r"!\[[^\]]*\]\([^)\n]*\)")
 _MD_IMAGE_REF_RE = re.compile(r"!\[[^\]]*\]\[[^\]]*\]")
-_MD_REF_DEF_RE = re.compile(r"^[ \t]*\[[^\]]+\]:[ \t]+\S+.*$", flags=re.MULTILINE)
+_MD_REF_DEF_RE = re.compile(
+    r"^[ \t]{0,3}\[[^\]]+\]:[ \t]*(?:<[^>\s]+>|(?:https?://|mailto:|/|#|\./|\.\./)\S+)(?:[ \t]+.*)?$",
+    flags=re.MULTILINE | re.IGNORECASE,
+)
 
 # Markdown inline/block formatting cleanup
 _MD_LINK_INLINE_RE = re.compile(r"\[([^\]]+)\]\([^)\n]+\)")
@@ -133,8 +173,10 @@ _MD_BLOCKQUOTE_PREFIX_RE = re.compile(r"^[ \t]*>[ \t]*")
 _MD_HR_RE = re.compile(r"^[ \t]*(?:[-*_][ \t]*){3,}$")
 _MD_TABLE_SEP_RE = re.compile(r"^[ \t]*\|?[\s:\-|+]+\|?[ \t]*$")
 _MD_BOLD_RE = re.compile(r"(\*\*|__)(.*?)\1")
-_MD_INLINE_CODE_RE = re.compile(r"`([^`\n]+)`")
+_MD_INLINE_CODE_RE = re.compile(r"(`+)([^`\n]+?)\1")
 _NOISE_ONLY_LINE_RE = re.compile(r"^[\s|\-*•·/\\=_~]+$")
+
+_NL_SENTINEL = "\x00NL\x00"
 
 
 def _coerce_date(value: date | datetime | str) -> date:
@@ -146,6 +188,47 @@ def _coerce_date(value: date | datetime | str) -> date:
 
 
 def _parse_non_negative_int(value: object, default: int = 0) -> int:
+    if isinstance(value, bool):
+        return default
+    if isinstance(value, int):
+        return value if value >= 0 else default
+    if isinstance(value, float):
+        return int(value) if value >= 0 else default
+    if isinstance(value, str):
+        stripped = value.strip()
+        if not stripped or not _NON_NEG_INT_STR_RE.match(stripped):
+            return default
+        try:
+            parsed = int(stripped.replace(",", ""))
+        except ValueError:
+            return default
+        return parsed if parsed >= 0 else default
+    return default
+
+
+def _parse_star_count(raw: str, default: int = 0) -> int:
+    if not isinstance(raw, str):
+        return default
+    stripped = raw.strip()
+    if not stripped or stripped.startswith("-"):
+        return default
+    match = _STAR_NUMBER_RE.search(stripped)
+    if not match:
+        return default
+    num_str = match.group(1).replace(",", "")
+    suffix = (match.group(2) or "").lower()
+    try:
+        val = float(num_str)
+    except ValueError:
+        return default
+    if suffix == "k":
+        val *= 1_000
+    elif suffix == "m":
+        val *= 1_000_000
+    return max(0, int(round(val)))
+
+
+def _parse_star_value(value: object, default: int = 0) -> int:
     if isinstance(value, bool):
         return default
     if isinstance(value, int):
@@ -168,23 +251,13 @@ def _clean_plain_text(raw: str, max_len: int = MAX_DESCRIPTION_LEN) -> str:
     return cleaned
 
 
-def _parse_star_count(raw: str, default: int = 0) -> int:
-    if not isinstance(raw, str):
-        return default
-    match = _STAR_NUMBER_RE.search(raw)
-    if not match:
-        return default
-    num_str = match.group(1).replace(",", "")
-    suffix = (match.group(2) or "").lower()
-    try:
-        val = float(num_str)
-    except ValueError:
-        return default
-    if suffix == "k":
-        val *= 1_000
-    elif suffix == "m":
-        val *= 1_000_000
-    return max(0, int(round(val)))
+def _is_valid_repo_slug(slug: str) -> bool:
+    if not isinstance(slug, str) or not _VALID_SLUG_RE.match(slug):
+        return False
+    owner, name = slug.split("/", 1)
+    if owner in (".", "..") or name in (".", ".."):
+        return False
+    return True
 
 
 def _extract_repo_slug(href: str) -> str:
@@ -194,7 +267,9 @@ def _extract_repo_slug(href: str) -> str:
     if not cleaned:
         return ""
     parsed = urllib.parse.urlsplit(cleaned)
-    if parsed.scheme and parsed.netloc.lower() not in ("github.com", "www.github.com"):
+    if parsed.scheme and parsed.scheme.lower() not in ("http", "https"):
+        return ""
+    if parsed.netloc and parsed.netloc.lower() not in ("github.com", "www.github.com"):
         return ""
     segments = [seg for seg in parsed.path.strip("/").split("/") if seg]
     if len(segments) != 2:
@@ -202,15 +277,21 @@ def _extract_repo_slug(href: str) -> str:
     owner, name = segments[0], segments[1]
     if owner.lower() in _RESERVED_GITHUB_OWNERS:
         return ""
-    if not owner or not name:
+    candidate = f"{owner}/{name}"
+    if not _is_valid_repo_slug(candidate):
         return ""
-    return f"{owner}/{name}"
+    return candidate
 
 
 def _is_stargazers_href(href: str) -> bool:
     if not isinstance(href, str) or not href.strip():
         return False
-    path = urllib.parse.urlsplit(href.strip()).path.rstrip("/").lower()
+    parsed = urllib.parse.urlsplit(href.strip())
+    if parsed.scheme and parsed.scheme.lower() not in ("http", "https"):
+        return False
+    if parsed.netloc and parsed.netloc.lower() not in ("github.com", "www.github.com"):
+        return False
+    path = parsed.path.rstrip("/").lower()
     return path.endswith("/stargazers")
 
 
@@ -233,12 +314,76 @@ class _GitHubTrendingParser(HTMLParser):
         self._p_parts: list[str] = []
 
         self._in_stargazers_a = False
-        self._stargazers_depth = 0
         self._stargazers_parts: list[str] = []
 
-        # Stack of open <span> elements inside an article: each item tracks
-        # (is_language_span, is_float_right_span, text_parts)
+        # Stack of open <span> elements inside an article
         self._span_stack: list[dict] = []
+
+    def _start_box_row_article(self) -> None:
+        self._in_article = True
+        self._article_depth = 1
+        self._current = {
+            "repo": "",
+            "description": "",
+            "language": "",
+            "total_stars": 0,
+            "stars_today": 0,
+            "_stars_today_from_float": False,
+        }
+        self._in_h2 = False
+        self._h2_depth = 0
+        self._in_p = False
+        self._p_depth = 0
+        self._p_parts = []
+        self._in_stargazers_a = False
+        self._stargazers_parts = []
+        self._span_stack = []
+
+    def _flush_current_p(self) -> None:
+        if not self._in_p:
+            return
+        if self._current is not None and not self._current["description"]:
+            desc = _clean_plain_text("".join(self._p_parts), max_len=MAX_DESCRIPTION_LEN)
+            if desc:
+                self._current["description"] = desc
+        self._in_p = False
+        self._p_depth = 0
+        self._p_parts = []
+
+    def _flush_stargazers_a(self) -> None:
+        if not self._in_stargazers_a:
+            return
+        if self._current is not None and self._current["total_stars"] == 0:
+            raw_stars = "".join(self._stargazers_parts)
+            self._current["total_stars"] = _parse_star_count(raw_stars, default=0)
+        self._in_stargazers_a = False
+        self._stargazers_parts = []
+
+    def _flush_current_article(self) -> None:
+        self._flush_current_p()
+        self._flush_stargazers_a()
+        if self._current is not None and self._current["repo"]:
+            self.repos.append(
+                {
+                    "repo": self._current["repo"],
+                    "url": f"https://github.com/{self._current['repo']}",
+                    "description": self._current["description"],
+                    "language": self._current["language"],
+                    "total_stars": self._current["total_stars"],
+                    "stars_today": self._current["stars_today"],
+                }
+            )
+        self._in_article = False
+        self._article_depth = 0
+        self._current = None
+        self._in_h2 = False
+        self._h2_depth = 0
+        self._span_stack = []
+
+    def close(self) -> None:
+        super().close()
+        if self._in_article:
+            self._flush_current_article()
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         tag_l = tag.lower()
@@ -252,83 +397,73 @@ class _GitHubTrendingParser(HTMLParser):
         if self._ignored_depth > 0:
             return
 
+        classes = {c.lower() for c in attr_map.get("class", "").split() if c}
+
         if not self._in_article:
-            if tag_l == "article":
-                classes = {c.lower() for c in attr_map.get("class", "").split() if c}
-                if "box-row" in classes:
-                    self._in_article = True
-                    self._article_depth = 1
-                    self._current = {
-                        "repo": "",
-                        "description": "",
-                        "language": "",
-                        "total_stars": 0,
-                        "stars_today": 0,
-                        "_stars_today_from_float": False,
-                    }
-                    self._in_h2 = False
-                    self._h2_depth = 0
-                    self._in_p = False
-                    self._p_depth = 0
-                    self._p_parts = []
-                    self._in_stargazers_a = False
-                    self._stargazers_depth = 0
-                    self._stargazers_parts = []
-                    self._span_stack = []
+            if tag_l == "article" and "box-row" in classes:
+                self._start_box_row_article()
             return
 
-        if not is_void:
-            self._article_depth += 1
+        # Handle nested or unclosed <article>
+        if tag_l == "article":
+            if "box-row" in classes:
+                self._flush_current_article()
+                self._start_box_row_article()
+            else:
+                self._article_depth += 1
+            return
 
         if self._current is None:
             return
 
-        # Track <h2> for repo slug link
-        if tag_l == "h2" and not self._in_h2:
-            self._in_h2 = True
-            self._h2_depth = 1
+        # Implicitly close unclosed <p> when a block-level tag starts
+        if self._in_p and tag_l in _P_CLOSING_BLOCK_TAGS:
+            self._flush_current_p()
+
+        # Implicitly close unclosed stargazers <a> on new <a> or block tag
+        if self._in_stargazers_a and (tag_l == "a" or tag_l in _P_CLOSING_BLOCK_TAGS):
+            self._flush_stargazers_a()
+
+        # Track <h2> strictly on tag_l == "h2"
+        if tag_l == "h2":
+            if not self._in_h2:
+                self._in_h2 = True
+                self._h2_depth = 1
+            else:
+                self._h2_depth += 1
             return
         if self._in_h2:
-            if not is_void:
-                self._h2_depth += 1
             if tag_l == "a" and not self._current["repo"]:
                 slug = _extract_repo_slug(attr_map.get("href", ""))
                 if slug:
                     self._current["repo"] = slug
             return
 
-        # Track <p> for description (first non-empty <p> inside article)
-        if tag_l == "p" and not self._in_p and not self._current["description"]:
-            self._in_p = True
-            self._p_depth = 1
-            self._p_parts = []
+        # Track <p> strictly on tag_l == "p"
+        if tag_l == "p":
+            if not self._in_p and not self._current["description"]:
+                self._in_p = True
+                self._p_depth = 1
+                self._p_parts = []
+            elif self._in_p:
+                self._p_depth += 1
             return
         if self._in_p:
-            if not is_void:
-                self._p_depth += 1
-            elif tag_l == "br":
+            if tag_l == "br":
                 self._p_parts.append(" ")
             return
 
-        # Track <a href=".../stargazers"> for total_stars
-        if (
-            tag_l == "a"
-            and not self._in_stargazers_a
-            and _is_stargazers_href(attr_map.get("href", ""))
-        ):
+        # Track <a href=".../stargazers"> strictly on tag_l == "a"
+        if tag_l == "a" and _is_stargazers_href(attr_map.get("href", "")):
             self._in_stargazers_a = True
-            self._stargazers_depth = 1
             self._stargazers_parts = []
             return
         if self._in_stargazers_a:
-            if not is_void:
-                self._stargazers_depth += 1
             return
 
         # Track <span> stack for language and stars_today
         if tag_l == "span":
             itemprop = attr_map.get("itemprop", "").strip().lower()
-            classes = {c.lower() for c in attr_map.get("class", "").split() if c}
             self._span_stack.append(
                 {
                     "is_lang": itemprop == "programminglanguage",
@@ -339,7 +474,6 @@ class _GitHubTrendingParser(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         tag_l = tag.lower()
-        is_void = tag_l in _VOID_HTML_TAGS
 
         if tag_l in ("script", "style", "svg"):
             if self._ignored_depth > 0:
@@ -348,32 +482,36 @@ class _GitHubTrendingParser(HTMLParser):
         if self._ignored_depth > 0 or not self._in_article:
             return
 
-        if self._in_h2 and not is_void:
+        if tag_l == "article":
+            self._article_depth -= 1
+            if self._article_depth <= 0:
+                self._flush_current_article()
+            return
+
+        if tag_l == "h2" and self._in_h2:
             self._h2_depth -= 1
             if self._h2_depth <= 0:
                 self._in_h2 = False
                 self._h2_depth = 0
+            return
 
-        if self._in_p and not is_void:
+        if tag_l == "p" and self._in_p:
             self._p_depth -= 1
             if self._p_depth <= 0:
-                if self._current is not None and not self._current["description"]:
-                    desc = _clean_plain_text("".join(self._p_parts), max_len=MAX_DESCRIPTION_LEN)
-                    if desc:
-                        self._current["description"] = desc
-                self._in_p = False
-                self._p_depth = 0
-                self._p_parts = []
-        elif self._in_stargazers_a and not is_void:
-            self._stargazers_depth -= 1
-            if self._stargazers_depth <= 0:
-                if self._current is not None and self._current["total_stars"] == 0:
-                    raw_stars = "".join(self._stargazers_parts)
-                    self._current["total_stars"] = _parse_star_count(raw_stars, default=0)
-                self._in_stargazers_a = False
-                self._stargazers_depth = 0
-                self._stargazers_parts = []
-        elif not self._in_h2 and tag_l == "span" and self._span_stack:
+                self._flush_current_p()
+            return
+
+        if tag_l == "a" and self._in_stargazers_a:
+            self._flush_stargazers_a()
+            return
+
+        if (
+            tag_l == "span"
+            and not self._in_h2
+            and not self._in_p
+            and not self._in_stargazers_a
+            and self._span_stack
+        ):
             span_ctx = self._span_stack.pop()
             text = _WHITESPACE_RE.sub(" ", "".join(span_ctx["parts"])).strip()
             if self._current is not None and text:
@@ -387,25 +525,6 @@ class _GitHubTrendingParser(HTMLParser):
                             self._current["stars_today"] = parsed_today
                             if span_ctx["is_float_right"]:
                                 self._current["_stars_today_from_float"] = True
-
-        if not is_void:
-            self._article_depth -= 1
-            if self._article_depth <= 0:
-                if self._current is not None and self._current["repo"]:
-                    self.repos.append(
-                        {
-                            "repo": self._current["repo"],
-                            "url": f"https://github.com/{self._current['repo']}",
-                            "description": self._current["description"],
-                            "language": self._current["language"],
-                            "total_stars": self._current["total_stars"],
-                            "stars_today": self._current["stars_today"],
-                        }
-                    )
-                self._in_article = False
-                self._article_depth = 0
-                self._current = None
-                self._span_stack = []
 
     def handle_data(self, data: str) -> None:
         if self._ignored_depth > 0 or not self._in_article or not data:
@@ -445,7 +564,7 @@ def parse_trending_html(html_text: str) -> list[dict]:
 
 
 def _strip_fenced_code_blocks(text: str) -> str:
-    """Remove ``` and ~~~ fenced code blocks line-by-line (handles unclosed fences safely)."""
+    """Remove ``` and ~~~ fenced code blocks line-by-line (CommonMark backtick rule)."""
     kept_lines: list[str] = []
     in_fence = False
     fence_char = ""
@@ -456,17 +575,20 @@ def _strip_fenced_code_blocks(text: str) -> str:
             match = _FENCE_OPEN_RE.match(line)
             if match:
                 marker = match.group(1)
-                fence_char = marker[0]
+                candidate_char = marker[0]
+                rest = line[match.end() :]
+                # CommonMark: backtick fence info string cannot contain backticks
+                if candidate_char == "`" and "`" in rest:
+                    kept_lines.append(line)
+                    continue
+                fence_char = candidate_char
                 fence_len = len(marker)
                 in_fence = True
                 continue
             kept_lines.append(line)
         else:
             stripped = line.strip()
-            if (
-                len(stripped) >= fence_len
-                and set(stripped) == {fence_char}
-            ):
+            if len(stripped) >= fence_len and set(stripped) == {fence_char}:
                 in_fence = False
                 fence_char = ""
                 fence_len = 0
@@ -480,16 +602,31 @@ def clean_readme_excerpt(markdown_text: str, max_chars: int = DEFAULT_README_MAX
     if not isinstance(markdown_text, str) or not markdown_text.strip():
         return ""
 
-    text = markdown_text.replace("\r\n", "\n").replace("\r", "\n")
+    effective_max_chars = (
+        max_chars
+        if isinstance(max_chars, int) and not isinstance(max_chars, bool) and max_chars > 0
+        else DEFAULT_README_MAX_CHARS
+    )
+
+    # Cap raw input before regex passes to guard against multi-MB awesome-* READMEs
+    raw = markdown_text[:MAX_README_RAW_CHARS]
+    text = raw.replace("\x00", "").replace("\r\n", "\n").replace("\r", "\n")
 
     # 1. Strip fenced code blocks first so HTML/markdown inside code is never leaked
     text = _strip_fenced_code_blocks(text)
 
-    # 2. Strip HTML comments and non-content blocks (<script>, <style>, <svg>, <picture>)
-    text = _HTML_COMMENT_RE.sub(" ", text)
-    text = _HTML_NONCONTENT_BLOCK_RE.sub(" ", text)
+    # 2. Protect inline code spans (e.g. `Vec<T>`) before HTML tag stripping
+    inline_codes: list[str] = []
 
-    # 3. Strip Markdown badge links and images before converting regular links
+    def _stash_inline_code(match: re.Match[str]) -> str:
+        code_body = match.group(2).strip()
+        idx = len(inline_codes)
+        inline_codes.append(code_body)
+        return f"\x00IC{idx}\x00"
+
+    text = _MD_INLINE_CODE_RE.sub(_stash_inline_code, text)
+
+    # 3. Strip Markdown badge links, images, and URL reference definitions
     text = _MD_BADGE_INLINE_RE.sub("", text)
     text = _MD_BADGE_REF_IMG_INLINE_LINK_RE.sub("", text)
     text = _MD_BADGE_INLINE_IMG_REF_LINK_RE.sub("", text)
@@ -498,33 +635,41 @@ def clean_readme_excerpt(markdown_text: str, max_chars: int = DEFAULT_README_MAX
     text = _MD_IMAGE_REF_RE.sub("", text)
     text = _MD_REF_DEF_RE.sub("", text)
 
-    # 4. Preserve paragraph boundaries from block HTML tags, then strip remaining HTML tags
+    # 4. Strip <svg>/<picture> blocks, encode line breaks, then run a single common.strip_html pass
+    text = _HTML_NONCONTENT_BLOCK_RE.sub(" ", text)
     text = _HTML_BLOCK_BREAK_RE.sub("\n", text)
-    text = _HTML_ANY_TAG_RE.sub("", text)
+    text = text.replace("\n", f" {_NL_SENTINEL} ")
+    text = strip_html(text, max_len=0)
 
-    # 5. Convert regular Markdown links to anchor text and simplify inline markdown
-    text = _MD_LINK_INLINE_RE.sub(r"\1", text)
-    text = _MD_LINK_REF_RE.sub(r"\1", text)
-    text = _MD_INLINE_CODE_RE.sub(r"\1", text)
-    text = _MD_BOLD_RE.sub(r"\2", text)
-
-    # 6. Clean line-by-line via common.strip_html (unescapes entities & normalizes whitespace)
+    # 5. Simplify remaining Markdown syntax, restore protected inline code, drop noise lines
     cleaned_lines: list[str] = []
-    for raw_line in text.split("\n"):
-        if _MD_HR_RE.match(raw_line) or _MD_TABLE_SEP_RE.match(raw_line):
+    for raw_line in text.split(_NL_SENTINEL):
+        line = raw_line.strip()
+        if not line:
             continue
-        line = _MD_HEADING_PREFIX_RE.sub("", raw_line)
+        if _MD_HR_RE.match(line) or _MD_TABLE_SEP_RE.match(line):
+            continue
+        line = _MD_LINK_INLINE_RE.sub(r"\1", line)
+        line = _MD_LINK_REF_RE.sub(r"\1", line)
+        line = _MD_BOLD_RE.sub(r"\2", line)
+        line = _MD_HEADING_PREFIX_RE.sub("", line)
         line = _MD_BLOCKQUOTE_PREFIX_RE.sub("", line)
-        line = strip_html(line, max_len=0)
+        if inline_codes:
+            line = re.sub(
+                r"\x00IC(\d+)\x00",
+                lambda m: inline_codes[int(m.group(1))],
+                line,
+            )
+        line = _WHITESPACE_RE.sub(" ", line).strip()
         if not line or _NOISE_ONLY_LINE_RE.match(line):
             continue
         cleaned_lines.append(line)
 
     result = "\n".join(cleaned_lines).strip()
-    if max_chars > 0 and len(result) > max_chars:
-        if max_chars == 1:
+    if len(result) > effective_max_chars:
+        if effective_max_chars == 1:
             return result[:1]
-        return result[: max_chars - 1].rstrip() + "…"
+        return result[: effective_max_chars - 1].rstrip() + "…"
     return result
 
 
@@ -563,13 +708,13 @@ def _normalize_repo_record(item: dict, *, recently_featured: bool) -> dict | Non
     if not isinstance(item, dict):
         return None
     repo = str(item.get("repo") or "").strip().strip("/")
-    if not repo or "/" not in repo:
+    if not _is_valid_repo_slug(repo):
         return None
     url = str(item.get("url") or "").strip() or f"https://github.com/{repo}"
     description = _clean_plain_text(str(item.get("description") or ""), max_len=MAX_DESCRIPTION_LEN)
     language = str(item.get("language") or "").strip()
-    total_stars = _parse_non_negative_int(item.get("total_stars"), default=0)
-    stars_today = _parse_non_negative_int(item.get("stars_today"), default=0)
+    total_stars = _parse_star_value(item.get("total_stars"), default=0)
+    stars_today = _parse_star_value(item.get("stars_today"), default=0)
     readme_excerpt = str(item.get("readme_excerpt") or "")
     return {
         "repo": repo,
@@ -639,57 +784,37 @@ def filter_trending_candidates(
     return numbered
 
 
-def fetch_fallback_github_search(today: date) -> list[dict]:
-    """Fallback to GitHub Search Repositories API (active in last 7 days, sorted by stars desc)."""
-    today_date = _coerce_date(today)
-    since_str = (today_date - timedelta(days=7)).isoformat()
+def _query_github_search(query: str, headers: dict[str, str]) -> list[dict]:
     params = urllib.parse.urlencode(
         {
-            "q": f"pushed:>={since_str} stars:>=50",
+            "q": query,
             "sort": "stars",
             "order": "desc",
             "per_page": 20,
         }
     )
     url = f"{GITHUB_SEARCH_API_URL}?{params}"
-
-    headers = {
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-    }
-    token = os.environ.get("GITHUB_TOKEN", "").strip()
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-
     raw_body = fetch_text(url, headers=headers)
     payload = json.loads(raw_body)
     items = payload.get("items") if isinstance(payload, dict) else None
     if not isinstance(items, list):
         return []
 
-    results: list[dict] = []
-    seen_slugs: set[str] = set()
+    parsed: list[dict] = []
     for entry in items:
         if not isinstance(entry, dict):
             continue
         full_name = str(entry.get("full_name") or "").strip().strip("/")
-        if not full_name or "/" not in full_name:
+        if not _is_valid_repo_slug(full_name):
             continue
-        slug_key = full_name.lower()
-        if slug_key in seen_slugs:
-            continue
-        seen_slugs.add(slug_key)
-
         html_url = str(entry.get("html_url") or "").strip() or f"https://github.com/{full_name}"
         description = _clean_plain_text(
             str(entry.get("description") or ""), max_len=MAX_DESCRIPTION_LEN
         )
         language = str(entry.get("language") or "").strip()
-        total_stars = _parse_non_negative_int(entry.get("stargazers_count"), default=0)
-
-        results.append(
+        total_stars = _parse_star_value(entry.get("stargazers_count"), default=0)
+        parsed.append(
             {
-                "id": f"G{len(results) + 1}",
                 "repo": full_name,
                 "url": html_url,
                 "description": description,
@@ -700,7 +825,57 @@ def fetch_fallback_github_search(today: date) -> list[dict]:
                 "recently_featured": False,
             }
         )
-    return results
+    return parsed
+
+
+def fetch_fallback_github_search(today: date) -> list[dict]:
+    """Fallback to GitHub Search API: prefer newly created (14d), backfill with recently pushed (7d)."""
+    today_date = _coerce_date(today)
+    created_since = (today_date - timedelta(days=14)).isoformat()
+    pushed_since = (today_date - timedelta(days=7)).isoformat()
+
+    headers: dict[str, str] = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    combined: list[dict] = []
+    seen_slugs: set[str] = set()
+
+    def _extend_unique(records: list[dict]) -> None:
+        for rec in records:
+            slug_key = rec["repo"].lower()
+            if slug_key in seen_slugs:
+                continue
+            seen_slugs.add(slug_key)
+            combined.append(rec)
+
+    primary = _query_github_search(f"created:>={created_since} stars:>=20", headers)
+    _extend_unique(primary)
+
+    if len(combined) < MIN_TRENDING_CANDIDATES:
+        try:
+            secondary = _query_github_search(f"pushed:>={pushed_since} stars:>=50", headers)
+        except urllib.error.HTTPError as exc:
+            if combined:
+                exc.close()
+                secondary = []
+            else:
+                raise
+        except Exception:
+            if combined:
+                secondary = []
+            else:
+                raise
+        _extend_unique(secondary)
+
+    return [
+        {"id": f"G{idx}", **rec}
+        for idx, rec in enumerate(combined, start=1)
+    ]
 
 
 def fetch_readme_excerpt(
@@ -709,20 +884,30 @@ def fetch_readme_excerpt(
 ) -> str:
     """Fetch and clean a repository's README from raw.githubusercontent.com without failing."""
     slug = str(repo or "").strip().strip("/")
-    if not slug or "/" not in slug:
+    if not _is_valid_repo_slug(slug):
         return ""
+
+    effective_max_chars = (
+        max_chars
+        if isinstance(max_chars, int) and not isinstance(max_chars, bool) and max_chars > 0
+        else DEFAULT_README_MAX_CHARS
+    )
 
     for filename in README_CANDIDATE_FILENAMES:
         raw_url = f"https://raw.githubusercontent.com/{slug}/HEAD/{filename}"
         try:
             content = fetch_text(raw_url, timeout=10, retries=1)
         except urllib.error.HTTPError as exc:
+            status_code = exc.code
             exc.close()
-            continue
+            if status_code == 404:
+                continue
+            break
         except Exception:
-            continue
+            break
         if isinstance(content, str) and content.strip():
-            return clean_readme_excerpt(content, max_chars=max_chars)
+            return clean_readme_excerpt(content, max_chars=effective_max_chars)
+        break
     return ""
 
 
@@ -738,6 +923,13 @@ def enrich_with_readmes(
     if limit == 0:
         return enriched, 0, 0
 
+    effective_max_chars = (
+        readme_max_chars
+        if isinstance(readme_max_chars, int)
+        and not isinstance(readme_max_chars, bool)
+        and readme_max_chars > 0
+        else DEFAULT_README_MAX_CHARS
+    )
     worker_count = min(max(1, max_workers), limit)
     fetched_count = 0
 
@@ -746,7 +938,7 @@ def enrich_with_readmes(
             executor.submit(
                 fetch_readme_excerpt,
                 enriched[idx]["repo"],
-                readme_max_chars,
+                effective_max_chars,
             ): idx
             for idx in range(limit)
         }
@@ -825,6 +1017,8 @@ def main(argv: list[str] | None = None) -> int:
     readme_max_chars = _parse_non_negative_int(
         trending_cfg.get("readme_max_chars"), default=DEFAULT_README_MAX_CHARS
     )
+    if readme_max_chars <= 0:
+        readme_max_chars = DEFAULT_README_MAX_CHARS
     cooldown_days = _parse_non_negative_int(
         trending_cfg.get("cooldown_days"), default=DEFAULT_COOLDOWN_DAYS
     )
@@ -836,12 +1030,15 @@ def main(argv: list[str] | None = None) -> int:
     fallback_error = ""
 
     try:
-        html_text = fetch_text(trending_url)
+        html_text = fetch_text(trending_url, headers=dict(TRENDING_REQUEST_HEADERS))
         raw_repos = parse_trending_html(html_text)
         if raw_repos:
             mode = "trending"
         else:
             trending_error = "Parsed 0 repositories from GitHub Trending HTML"
+    except urllib.error.HTTPError as exc:
+        trending_error = f"{type(exc).__name__}: {exc}"
+        exc.close()
     except Exception as exc:
         trending_error = f"{type(exc).__name__}: {exc}"
 
@@ -852,6 +1049,9 @@ def main(argv: list[str] | None = None) -> int:
                 mode = "fallback_search"
             else:
                 fallback_error = "GitHub Search API returned 0 repositories"
+        except urllib.error.HTTPError as exc:
+            fallback_error = f"{type(exc).__name__}: {exc}"
+            exc.close()
         except Exception as exc:
             fallback_error = f"{type(exc).__name__}: {exc}"
 

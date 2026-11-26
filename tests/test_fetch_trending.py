@@ -299,8 +299,9 @@ pip install should-be-removed
         self.assertFalse(short_clean.endswith("…"))
 
     def test_fallback_search_api_parsing(self) -> None:
-        api_payload = {
-            "total_count": 2,
+        # Case A: >= 6 results from primary created:>= query -> single API call only
+        primary_six = {
+            "total_count": 6,
             "items": [
                 {
                     "full_name": "openai/swarm-kit",
@@ -316,28 +317,45 @@ pip install should-be-removed
                     "language": None,
                     "stargazers_count": 8210,
                 },
+                {
+                    "full_name": "bad/../traversal",
+                    "html_url": "https://github.com/bad/../traversal",
+                    "description": "Must be rejected",
+                    "language": "Python",
+                    "stargazers_count": 99999,
+                },
+                *[
+                    {
+                        "full_name": f"emerging/repo-{i}",
+                        "html_url": f"https://github.com/emerging/repo-{i}",
+                        "description": f"Emerging {i}",
+                        "language": "Rust",
+                        "stargazers_count": 1000 - i,
+                    }
+                    for i in range(1, 5)
+                ],
             ],
         }
         captured_calls: list[tuple[str, dict | None]] = []
 
-        def fake_fetch_text(url: str, timeout: int = 15, retries: int = 2, headers: dict | None = None) -> str:
+        def fake_primary_enough(url: str, timeout: int = 15, retries: int = 2, headers: dict | None = None) -> str:
             captured_calls.append((url, headers))
-            return json.dumps(api_payload)
+            return json.dumps(primary_six)
 
         with mock.patch.dict(os.environ, {"GITHUB_TOKEN": "ghp_test_token_123"}, clear=False):
-            with mock.patch.object(fetch_trending, "fetch_text", side_effect=fake_fetch_text):
+            with mock.patch.object(fetch_trending, "fetch_text", side_effect=fake_primary_enough):
                 results = fetch_trending.fetch_fallback_github_search(date(2026, 11, 26))
 
         self.assertEqual(len(captured_calls), 1)
         called_url, called_headers = captured_calls[0]
         self.assertIn("https://api.github.com/search/repositories", called_url)
-        self.assertIn("2026-11-19", called_url)
+        self.assertIn("created%3A%3E%3D2026-11-12", called_url)
         self.assertIn("sort=stars", called_url)
         self.assertIsNotNone(called_headers)
         assert called_headers is not None
         self.assertEqual(called_headers.get("Authorization"), "Bearer ghp_test_token_123")
 
-        self.assertEqual(len(results), 2)
+        self.assertEqual(len(results), 6)
         self.assertEqual(
             results[0],
             {
@@ -356,15 +374,63 @@ pip install should-be-removed
         self.assertEqual(results[1]["description"], "")
         self.assertEqual(results[1]["language"], "")
         self.assertEqual(results[1]["total_stars"], 8210)
+        self.assertNotIn("bad/../traversal", [r["repo"] for r in results])
 
-        # Without GITHUB_TOKEN, Authorization header must be omitted
+        # Case B: < 6 results from created query -> backfills with pushed:>= query and dedupes
         captured_calls.clear()
+
+        def fake_primary_sparse_then_pushed(
+            url: str, timeout: int = 15, retries: int = 2, headers: dict | None = None
+        ) -> str:
+            captured_calls.append((url, headers))
+            if "created" in url:
+                return json.dumps(
+                    {
+                        "items": [
+                            {
+                                "full_name": "new/project-1",
+                                "html_url": "https://github.com/new/project-1",
+                                "description": "Newly created",
+                                "language": "Python",
+                                "stargazers_count": 300,
+                            }
+                        ]
+                    }
+                )
+            return json.dumps(
+                {
+                    "items": [
+                        {
+                            "full_name": "new/project-1",
+                            "html_url": "https://github.com/new/project-1",
+                            "description": "Duplicate from pushed",
+                            "language": "Python",
+                            "stargazers_count": 300,
+                        },
+                        {
+                            "full_name": "active/project-2",
+                            "html_url": "https://github.com/active/project-2",
+                            "description": "Recently pushed",
+                            "language": "Go",
+                            "stargazers_count": 4200,
+                        },
+                    ]
+                }
+            )
+
         env_without_token = {k: v for k, v in os.environ.items() if k != "GITHUB_TOKEN"}
         with mock.patch.dict(os.environ, env_without_token, clear=True):
-            with mock.patch.object(fetch_trending, "fetch_text", side_effect=fake_fetch_text):
-                fetch_trending.fetch_fallback_github_search(date(2026, 11, 26))
-        self.assertEqual(len(captured_calls), 1)
+            with mock.patch.object(
+                fetch_trending, "fetch_text", side_effect=fake_primary_sparse_then_pushed
+            ):
+                backfilled = fetch_trending.fetch_fallback_github_search(date(2026, 11, 26))
+
+        self.assertEqual(len(captured_calls), 2)
+        self.assertIn("created%3A%3E%3D2026-11-12", captured_calls[0][0])
+        self.assertIn("pushed%3A%3E%3D2026-11-19", captured_calls[1][0])
         self.assertNotIn("Authorization", captured_calls[0][1] or {})
+        self.assertEqual([r["repo"] for r in backfilled], ["new/project-1", "active/project-2"])
+        self.assertEqual([r["id"] for r in backfilled], ["G1", "G2"])
 
     def test_readme_fetch_fallback_filenames_and_limit(self) -> None:
         requested_urls: list[str] = []
@@ -636,6 +702,255 @@ pip install should-be-removed
                 json.loads(meta_path.read_text(encoding="utf-8"))["date"],
                 "2026-11-26",
             )
+
+    def test_parse_trending_html_malformed_tags_k_stars_and_slug_security(self) -> None:
+        malformed_html = """
+        <article class="Box-row">
+          <h2 class="h3"><a href="/valid-org/first-repo">valid-org / first-repo</a></h2>
+          <p class="col-9">Description with unclosed p tag
+          <div class="f6">
+            <span itemprop="programmingLanguage">Rust</span></span></span>
+            <a href="/valid-org/first-repo/stargazers">1.2k</a>
+            <span class="float-sm-right">250 stars today</span>
+          </div>
+        </article>
+        <article class="Box-row">
+          <h2 class="h3"><a href="//evil.com/phish/repo">evil</a></h2>
+          <p>Should be rejected due to external netloc</p>
+        </article>
+        <article class="Box-row">
+          <h2 class="h3"><a href="javascript:alert(1)/a/b">js</a></h2>
+        </article>
+        <article class="Box-row">
+          <h2 class="h3"><a href="/org/../etc">traversal</a></h2>
+        </article>
+        <article class="Box-row">
+          <h2 class="h3"><a href="/valid-org/second-repo">second</a></h2>
+          <p>Recovered even if previous or current article is unclosed
+          <div class="f6">
+            <span itemprop="programmingLanguage">Go</span>
+            <a href="/valid-org/second-repo/stargazers">3,400</a>
+            <span class="float-sm-right">42 stars today</span>
+          </div>
+        """
+        repos = fetch_trending.parse_trending_html(malformed_html)
+        self.assertEqual([r["repo"] for r in repos], ["valid-org/first-repo", "valid-org/second-repo"])
+        self.assertEqual(repos[0]["description"], "Description with unclosed p tag")
+        self.assertEqual(repos[0]["language"], "Rust")
+        self.assertEqual(repos[0]["total_stars"], 1200)
+        self.assertEqual(repos[0]["stars_today"], 250)
+        self.assertEqual(repos[1]["description"], "Recovered even if previous or current article is unclosed")
+        self.assertEqual(repos[1]["language"], "Go")
+        self.assertEqual(repos[1]["total_stars"], 3400)
+        self.assertEqual(repos[1]["stars_today"], 42)
+
+        # Direct slug validation helpers
+        self.assertEqual(fetch_trending._extract_repo_slug("//evil.com/a/b"), "")
+        self.assertEqual(fetch_trending._extract_repo_slug("/org/../etc"), "")
+        self.assertFalse(fetch_trending._is_valid_repo_slug("org/../etc"))
+        self.assertFalse(fetch_trending._is_valid_repo_slug("org/.."))
+        self.assertTrue(fetch_trending._is_valid_repo_slug("org.name/repo_1-beta"))
+
+    def test_clean_readme_excerpt_inline_triple_backticks_generics_prose_and_size_cap(self) -> None:
+        md = """
+# Generic Toolkit
+
+```foo``` is an inline example that must not swallow following paragraphs.
+
+Supports `Vec<T>` and `HashMap<String, Vec<u8>>` zero-copy buffers.
+
+[Note]: This prose line must NOT be stripped as a reference link definition.
+[badge-ref]: https://img.shields.io/badge/build-passing-green.svg
+
+Regular paragraph after inline backticks stays visible.
+"""
+        cleaned = fetch_trending.clean_readme_excerpt(md, max_chars=500)
+        self.assertIn("foo is an inline example", cleaned)
+        self.assertIn("Vec<T>", cleaned)
+        self.assertIn("HashMap<String, Vec<u8>>", cleaned)
+        self.assertIn("[Note]: This prose line must NOT be stripped", cleaned)
+        self.assertNotIn("img.shields.io", cleaned)
+        self.assertIn("Regular paragraph after inline backticks stays visible.", cleaned)
+
+        # max_chars <= 0 falls back to DEFAULT_README_MAX_CHARS (never unbounded)
+        huge_md = "Hello world. " * 20000
+        bounded = fetch_trending.clean_readme_excerpt(huge_md, max_chars=0)
+        self.assertLessEqual(len(bounded), fetch_trending.DEFAULT_README_MAX_CHARS)
+        self.assertEqual(fetch_trending._parse_non_negative_int("-5", default=7), 7)
+        self.assertEqual(fetch_trending._parse_star_count("-5", default=0), 0)
+
+    def test_readme_fetch_non_404_short_circuits_and_rejects_bad_slug(self) -> None:
+        called_urls: list[str] = []
+
+        def fake_429(url: str, **kwargs) -> str:
+            called_urls.append(url)
+            raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
+
+        with mock.patch.object(fetch_trending, "fetch_text", side_effect=fake_429):
+            result = fetch_trending.fetch_readme_excerpt("org/rate-limited")
+        self.assertEqual(result, "")
+        self.assertEqual(len(called_urls), 1)
+        self.assertTrue(called_urls[0].endswith("/README.md"))
+
+        called_urls.clear()
+
+        def fake_timeout(url: str, **kwargs) -> str:
+            called_urls.append(url)
+            raise TimeoutError("timed out")
+
+        with mock.patch.object(fetch_trending, "fetch_text", side_effect=fake_timeout):
+            result = fetch_trending.fetch_readme_excerpt("org/slow-repo")
+        self.assertEqual(result, "")
+        self.assertEqual(len(called_urls), 1)
+
+        called_urls.clear()
+        with mock.patch.object(fetch_trending, "fetch_text", side_effect=fake_429):
+            self.assertEqual(fetch_trending.fetch_readme_excerpt("org/../etc"), "")
+        self.assertEqual(called_urls, [])
+
+    def test_cli_fallback_disabled_seen_state_and_headers(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            sources_path = tmp / "sources.json"
+            state_path = tmp / "seen.json"
+            out_path = tmp / "candidates_trending.json"
+            meta_path = tmp / "trending_meta.json"
+
+            # 1. fallback_search: false + HTTP 503 -> must not call Search API and must close HTTPError
+            sources_path.write_text(
+                json.dumps(
+                    {
+                        "news_sources": [],
+                        "github_trending": {
+                            "url": "https://github.com/trending?since=daily",
+                            "max_readme_fetch": 2,
+                            "readme_max_chars": 0,
+                            "cooldown_days": "-5",
+                            "fallback_search": False,
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            state_path.write_text(
+                json.dumps({"schema_version": 2, "news_items": {}, "trending_repos": {}}),
+                encoding="utf-8",
+            )
+
+            seen_requests: list[tuple[str, dict | None]] = []
+
+            def fake_503(url: str, headers: dict | None = None, **kwargs) -> str:
+                seen_requests.append((url, headers))
+                raise urllib.error.HTTPError(url, 503, "Service Unavailable", {}, None)
+
+            with mock.patch.object(fetch_trending, "fetch_text", side_effect=fake_503):
+                rc = fetch_trending.main(
+                    [
+                        "--date",
+                        "2026-11-26",
+                        "--sources",
+                        str(sources_path),
+                        "--state",
+                        str(state_path),
+                        "--out",
+                        str(out_path),
+                        "--meta-out",
+                        str(meta_path),
+                    ]
+                )
+
+            self.assertEqual(rc, 0)
+            self.assertEqual(len(seen_requests), 1)
+            self.assertEqual(
+                (seen_requests[0][1] or {}).get("Accept-Language"),
+                "en-US,en;q=0.9",
+            )
+            self.assertEqual(json.loads(meta_path.read_text(encoding="utf-8"))["mode"], "empty")
+            self.assertEqual(json.loads(out_path.read_text(encoding="utf-8")), [])
+
+            # 2. fallback_search: true + non-empty seen.json applies 7-day cooldown to fallback results
+            sources_path.write_text(
+                json.dumps(
+                    {
+                        "news_sources": [],
+                        "github_trending": {
+                            "url": "https://github.com/trending?since=daily",
+                            "max_readme_fetch": 1,
+                            "readme_max_chars": 200,
+                            "cooldown_days": 7,
+                            "fallback_search": True,
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            state_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 2,
+                        "news_items": {},
+                        "trending_repos": {
+                            "org/cooled-fb": {"last_date": "2026-11-25"},
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            def fake_trending_down_fallback_with_seen(url: str, **kwargs) -> str:
+                if "github.com/trending" in url:
+                    raise urllib.error.URLError("down")
+                if "api.github.com/search/repositories" in url:
+                    return json.dumps(
+                        {
+                            "items": [
+                                {
+                                    "full_name": "org/cooled-fb",
+                                    "html_url": "https://github.com/org/cooled-fb",
+                                    "description": "Recently featured",
+                                    "language": "Python",
+                                    "stargazers_count": 900,
+                                },
+                                *[
+                                    {
+                                        "full_name": f"org/fresh-fb-{i}",
+                                        "html_url": f"https://github.com/org/fresh-fb-{i}",
+                                        "description": f"Fresh {i}",
+                                        "language": "Rust",
+                                        "stargazers_count": 800 - i,
+                                    }
+                                    for i in range(1, 7)
+                                ],
+                            ]
+                        }
+                    )
+                raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+
+            with mock.patch.object(
+                fetch_trending, "fetch_text", side_effect=fake_trending_down_fallback_with_seen
+            ):
+                rc = fetch_trending.main(
+                    [
+                        "--date",
+                        "2026-11-26",
+                        "--sources",
+                        str(sources_path),
+                        "--state",
+                        str(state_path),
+                        "--out",
+                        str(out_path),
+                        "--meta-out",
+                        str(meta_path),
+                    ]
+                )
+
+            self.assertEqual(rc, 0)
+            candidates_out = json.loads(out_path.read_text(encoding="utf-8"))
+            meta_out = json.loads(meta_path.read_text(encoding="utf-8"))
+            self.assertEqual(meta_out["mode"], "fallback_search")
+            self.assertFalse(meta_out["relaxed_cooldown"])
+            self.assertEqual(len(candidates_out), 6)
+            self.assertNotIn("org/cooled-fb", [c["repo"] for c in candidates_out])
 
 
 if __name__ == "__main__":
