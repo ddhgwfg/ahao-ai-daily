@@ -164,6 +164,40 @@ class TestPushWechat(unittest.TestCase):
         self.assertEqual(rendered.count("今日有 3 个资讯源访问超时，已自动跳过。"), 1)
         self.assertIn("提示包含 &lt;script&gt;bad()&lt;/script&gt; &amp; 特殊符号。", rendered)
 
+        # Compact payload guard: a full 12-item briefing must stay well below PushPlus's 20,000-char limit
+        full_doc = {
+            "date": "2026-11-26",
+            "date_cn": "2026年11月26日 · 周四",
+            "intro": "今日看点：前沿 AI 新模型发布与 GitHub 开源工具热度齐升。",
+            "ai_news": [
+                {
+                    "id": f"N{i}",
+                    "title": f"测试 AI 前沿资讯第 {i} 条标题示例内容",
+                    "summary": "这是一条约一百五十字的大白话测试总结，用来验证满载十二条内容时生成的手机卡片 HTML 总字符数远低于 PushPlus 免费版两万字符的硬性上限，确保绝不会因为样式重复触发服务端验证错误。",
+                    "tag": "新模型",
+                    "url": f"https://example.com/news/{i}",
+                    "source": "测试信源",
+                }
+                for i in range(1, 8)
+            ],
+            "github_trending": [
+                {
+                    "id": f"G{i}",
+                    "repo": f"owner/repo-{i}",
+                    "title": f"测试开源热门项目第 {i} 条标题",
+                    "summary": "这是一个用于测试的开源项目大白话解读，讲清楚它是干嘛的、为什么今天突然爆火、以及普通人能不能直接上手体验。",
+                    "usefulness": "普通人可直接用",
+                    "url": f"https://github.com/owner/repo-{i}",
+                    "language": "Python",
+                    "total_stars": 12345,
+                    "stars_today": 567,
+                }
+                for i in range(1, 6)
+            ],
+            "warnings": [],
+        }
+        self.assertLess(len(push_wechat.render_wechat_html(full_doc)), 15000)
+
     def test_render_wechat_html_handles_empty_trending_section(self) -> None:
         doc = {
             "date": "2026-11-26",

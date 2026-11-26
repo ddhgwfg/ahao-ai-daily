@@ -150,22 +150,59 @@ def _resolve_date_cn(daily_doc: dict) -> str:
     return ""
 
 
+_CARD_STYLE_BLOCK = (
+    "<style>"
+    ".aw{background:#f5f7fa;padding:12px 10px 22px;margin:0;"
+    "font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;"
+    "color:#1f2937;word-break:break-word;overflow-wrap:anywhere}"
+    ".ai{max-width:600px;margin:0 auto}"
+    ".ah{background:#1e293b;background-image:linear-gradient(135deg,#1e293b 0%,#312e81 55%,#1e40af 100%);"
+    "border-radius:14px;padding:18px 16px;color:#fff;margin-bottom:14px}"
+    ".aht{font-size:20px;font-weight:700;line-height:1.35}"
+    ".ahd{font-size:13px;color:#cbd5e1;margin-top:5px}"
+    ".ahi{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);"
+    "border-radius:10px;padding:9px 11px;margin-top:11px;font-size:13.5px;line-height:1.65;color:#f1f5f9}"
+    ".as{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 9px}"
+    ".asl{display:flex;align-items:center}"
+    ".asb{display:inline-block;width:4px;height:15px;border-radius:4px;margin-right:8px}"
+    ".ast{font-size:15.5px;font-weight:700;color:#0f172a}"
+    ".asc{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px}"
+    ".ac{background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:14px 14px 12px;margin-bottom:11px}"
+    ".ach{display:flex;align-items:flex-start;gap:8px}"
+    ".an{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;"
+    "font-size:12px;font-weight:700;color:#fff;border-radius:6px;flex-shrink:0;margin-top:1px}"
+    ".an1{background:#3730a3}.an2{background:#0f766e}"
+    ".at{font-size:15.5px;font-weight:700;line-height:1.45;color:#0f172a}"
+    ".ap{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}"
+    ".ag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px}"
+    ".ag1{color:#4338ca;background:#eef2ff;border:1px solid #e0e7ff}"
+    ".ag2{color:#9a3412;background:#fff7ed;border:1px solid #fed7aa}"
+    ".ag3{color:#475569;background:#f8fafc;border:1px solid #e2e8f0;font-weight:500}"
+    ".ag4{color:#047857;background:#ecfdf5;border:1px solid #a7f3d0}"
+    ".am{font-size:14.5px;line-height:1.75;color:#334155;margin:9px 0 11px}"
+    ".af{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;"
+    "border-top:1px solid #f1f5f9;padding-top:9px;font-size:12.5px;color:#64748b}"
+    ".asrc{font-weight:600;color:#475569}.ahost{color:#94a3b8}"
+    ".arepo{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#334155;font-weight:600}"
+    ".al1{color:#2563eb;text-decoration:none;font-weight:600;white-space:nowrap}"
+    ".al2{color:#0f766e;text-decoration:none;font-weight:600;white-space:nowrap}"
+    ".ae{background:#fff;border:1px dashed #cbd5e1;border-radius:12px;padding:13px;"
+    "margin-bottom:11px;font-size:13.5px;color:#64748b;text-align:center}"
+    ".awn{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 13px;"
+    "margin-top:13px;font-size:12.5px;line-height:1.65;color:#92400e}"
+    ".aft{text-align:center;font-size:11.5px;color:#94a3b8;margin-top:14px}"
+    "</style>"
+)
+
+
 def _render_section_header(title: str, count: int, accent_color: str, badge_bg: str) -> str:
     escaped_title = html.escape(title, quote=True)
     count_label = f"{count} 条" if count > 0 else "暂无"
     return (
-        '<div style="display:flex;align-items:center;justify-content:space-between;'
-        'margin:18px 2px 10px;">'
-        '<div style="display:flex;align-items:center;">'
-        f'<span style="display:inline-block;width:4px;height:16px;border-radius:4px;'
-        f'background:{accent_color};margin-right:8px;vertical-align:middle;"></span>'
-        f'<span style="font-size:15.5px;font-weight:700;color:#0f172a;'
-        f'letter-spacing:0.2px;">{escaped_title}</span>'
-        "</div>"
-        f'<span style="display:inline-block;font-size:11.5px;font-weight:600;'
-        f'color:{accent_color};background:{badge_bg};padding:2px 9px;'
-        f'border-radius:999px;">{count_label}</span>'
-        "</div>"
+        '<div class="as"><div class="asl">'
+        f'<span class="asb" style="background:{accent_color}"></span>'
+        f'<span class="ast">{escaped_title}</span></div>'
+        f'<span class="asc" style="color:{accent_color};background:{badge_bg}">{count_label}</span></div>'
     )
 
 
@@ -177,62 +214,27 @@ def _render_news_card(idx: int, item: dict) -> str:
     raw_url = str(item.get("url") or "").strip()
     has_safe_url = _is_safe_http_url(raw_url)
 
-    tag_pill = ""
-    if tag_html:
-        tag_pill = (
-            '<div style="margin-top:8px;">'
-            '<span style="display:inline-block;font-size:11.5px;font-weight:600;'
-            'color:#4338ca;background:#eef2ff;border:1px solid #e0e7ff;'
-            f'padding:2px 8px;border-radius:999px;">{tag_html}</span>'
-            "</div>"
-        )
-
-    summary_block = ""
-    if summary_html:
-        summary_block = (
-            '<div style="font-size:14.5px;line-height:1.75;color:#334155;'
-            f'margin:10px 0 12px;">{summary_html}</div>'
-        )
+    tag_pill = f'<div class="ap"><span class="ag ag1">{tag_html}</span></div>' if tag_html else ""
+    summary_block = f'<div class="am">{summary_html}</div>' if summary_html else ""
 
     left_parts: list[str] = []
     if source_html:
-        left_parts.append(f'<span style="font-weight:600;color:#475569;">{source_html}</span>')
+        left_parts.append(f'<span class="asrc">{source_html}</span>')
     if has_safe_url:
         host_html = html.escape(_display_host(raw_url), quote=True)
         if host_html:
-            left_parts.append(f'<span style="color:#94a3b8;">{host_html}</span>')
-    left_meta = " · ".join(left_parts) if left_parts else '<span style="color:#94a3b8;">AI 资讯</span>'
+            left_parts.append(f'<span class="ahost">{host_html}</span>')
+    left_meta = " · ".join(left_parts) if left_parts else '<span class="ahost">AI 资讯</span>'
 
     link_html = ""
     if has_safe_url:
         safe_href = html.escape(raw_url, quote=True)
-        link_html = (
-            f'<a href="{safe_href}" target="_blank" rel="noopener noreferrer" '
-            'style="color:#2563eb;text-decoration:none;font-weight:600;'
-            'white-space:nowrap;">查看原文 →</a>'
-        )
+        link_html = f'<a class="al1" href="{safe_href}" target="_blank" rel="noopener noreferrer">查看原文 →</a>'
 
     return (
-        '<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;'
-        'padding:15px 15px 13px;margin-bottom:12px;'
-        'box-shadow:0 1px 3px rgba(15,23,42,0.04);">'
-        '<div style="display:flex;align-items:flex-start;gap:9px;">'
-        '<span style="display:inline-block;min-width:22px;height:22px;line-height:22px;'
-        'text-align:center;font-size:12px;font-weight:700;color:#ffffff;'
-        'background:#3730a3;border-radius:7px;flex-shrink:0;margin-top:1px;">'
-        f"{idx}</span>"
-        '<div style="font-size:16px;font-weight:700;line-height:1.45;color:#0f172a;">'
-        f"{title_html}</div>"
-        "</div>"
-        f"{tag_pill}"
-        f"{summary_block}"
-        '<div style="display:flex;align-items:center;justify-content:space-between;'
-        'flex-wrap:wrap;gap:6px;border-top:1px solid #f1f5f9;padding-top:10px;'
-        'font-size:12.5px;line-height:1.4;">'
-        f'<div style="color:#64748b;">{left_meta}</div>'
-        f"{link_html}"
-        "</div>"
-        "</div>"
+        f'<div class="ac"><div class="ach"><span class="an an1">{idx}</span>'
+        f'<div class="at">{title_html}</div></div>{tag_pill}{summary_block}'
+        f'<div class="af"><div>{left_meta}</div>{link_html}</div></div>'
     )
 
 
@@ -257,100 +259,44 @@ def _render_trending_card(idx: int, item: dict) -> str:
     if language_html:
         star_parts.append(language_html)
     if star_parts:
-        star_label = " · ".join(star_parts)
-        pills.append(
-            '<span style="display:inline-block;font-size:11.5px;font-weight:600;'
-            'color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;'
-            f'padding:2px 8px;border-radius:999px;">{star_label}</span>'
-        )
+        pills.append(f'<span class="ag ag2">{" · ".join(star_parts)}</span>')
     if stars_today > 0 and total_stars > 0:
-        pills.append(
-            '<span style="display:inline-block;font-size:11.5px;font-weight:500;'
-            'color:#475569;background:#f8fafc;border:1px solid #e2e8f0;'
-            f'padding:2px 8px;border-radius:999px;">总星 {total_stars:,}</span>'
-        )
+        pills.append(f'<span class="ag ag3">总星 {total_stars:,}</span>')
     if usefulness_html:
         is_direct_use = "普通人" in usefulness_raw or "直接" in usefulness_raw
-        u_color = "#047857" if is_direct_use else "#475569"
-        u_bg = "#ecfdf5" if is_direct_use else "#f1f5f9"
-        u_border = "#a7f3d0" if is_direct_use else "#e2e8f0"
-        pills.append(
-            f'<span style="display:inline-block;font-size:11.5px;font-weight:600;'
-            f'color:{u_color};background:{u_bg};border:1px solid {u_border};'
-            f'padding:2px 8px;border-radius:999px;">{usefulness_html}</span>'
-        )
+        u_cls = "ag4" if is_direct_use else "ag3"
+        pills.append(f'<span class="ag {u_cls}">{usefulness_html}</span>')
 
-    pills_block = ""
-    if pills:
-        pills_block = (
-            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;">'
-            + "".join(pills)
-            + "</div>"
-        )
-
-    summary_block = ""
-    if summary_html:
-        summary_block = (
-            '<div style="font-size:14.5px;line-height:1.75;color:#334155;'
-            f'margin:10px 0 12px;">{summary_html}</div>'
-        )
+    pills_block = f'<div class="ap">{"".join(pills)}</div>' if pills else ""
+    summary_block = f'<div class="am">{summary_html}</div>' if summary_html else ""
 
     left_parts: list[str] = []
     if repo_html:
-        left_parts.append(
-            '<span style="font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'
-            f'monospace;font-size:12px;color:#334155;font-weight:600;">{repo_html}</span>'
-        )
+        left_parts.append(f'<span class="arepo">{repo_html}</span>')
     if has_safe_url:
         host_html = html.escape(_display_host(raw_url), quote=True)
         if host_html:
-            left_parts.append(f'<span style="color:#94a3b8;">{host_html}</span>')
-    left_meta = " · ".join(left_parts) if left_parts else '<span style="color:#94a3b8;">GitHub</span>'
+            left_parts.append(f'<span class="ahost">{host_html}</span>')
+    left_meta = " · ".join(left_parts) if left_parts else '<span class="ahost">GitHub</span>'
 
     link_html = ""
     if has_safe_url:
         safe_href = html.escape(raw_url, quote=True)
-        link_html = (
-            f'<a href="{safe_href}" target="_blank" rel="noopener noreferrer" '
-            'style="color:#0f766e;text-decoration:none;font-weight:600;'
-            'white-space:nowrap;">访问仓库 →</a>'
-        )
+        link_html = f'<a class="al2" href="{safe_href}" target="_blank" rel="noopener noreferrer">访问仓库 →</a>'
 
     return (
-        '<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;'
-        'padding:15px 15px 13px;margin-bottom:12px;'
-        'box-shadow:0 1px 3px rgba(15,23,42,0.04);">'
-        '<div style="display:flex;align-items:flex-start;gap:9px;">'
-        '<span style="display:inline-block;min-width:22px;height:22px;line-height:22px;'
-        'text-align:center;font-size:12px;font-weight:700;color:#ffffff;'
-        'background:#0f766e;border-radius:7px;flex-shrink:0;margin-top:1px;">'
-        f"{idx}</span>"
-        '<div style="font-size:16px;font-weight:700;line-height:1.45;color:#0f172a;">'
-        f"{title_html}</div>"
-        "</div>"
-        f"{pills_block}"
-        f"{summary_block}"
-        '<div style="display:flex;align-items:center;justify-content:space-between;'
-        'flex-wrap:wrap;gap:6px;border-top:1px solid #f1f5f9;padding-top:10px;'
-        'font-size:12.5px;line-height:1.4;">'
-        f'<div style="color:#64748b;">{left_meta}</div>'
-        f"{link_html}"
-        "</div>"
-        "</div>"
+        f'<div class="ac"><div class="ach"><span class="an an2">{idx}</span>'
+        f'<div class="at">{title_html}</div></div>{pills_block}{summary_block}'
+        f'<div class="af"><div>{left_meta}</div>{link_html}</div></div>'
     )
 
 
 def _render_empty_card(message: str) -> str:
-    escaped = html.escape(message, quote=True)
-    return (
-        '<div style="background:#ffffff;border:1px dashed #cbd5e1;border-radius:12px;'
-        'padding:14px 15px;margin-bottom:12px;font-size:13.5px;line-height:1.6;'
-        f'color:#64748b;text-align:center;">{escaped}</div>'
-    )
+    return f'<div class="ae">{html.escape(message, quote=True)}</div>'
 
 
 def render_wechat_html(daily_doc: dict) -> str:
-    """Render structured daily briefing JSON into WeChat-friendly mobile card HTML."""
+    """Render structured daily briefing JSON into compact WeChat-friendly mobile card HTML."""
     doc = daily_doc if isinstance(daily_doc, dict) else {}
     date_cn_html = html.escape(_resolve_date_cn(doc), quote=True)
     intro_html = _escape(doc.get("intro"))
@@ -365,7 +311,6 @@ def render_wechat_html(daily_doc: dict) -> str:
         else []
     )
 
-    # Deduplicate warnings while preserving original order
     raw_warnings = doc.get("warnings")
     unique_warnings: list[str] = []
     if isinstance(raw_warnings, list):
@@ -374,41 +319,16 @@ def render_wechat_html(daily_doc: dict) -> str:
             if cleaned and cleaned not in unique_warnings:
                 unique_warnings.append(cleaned)
 
-    parts: list[str] = []
+    parts: list[str] = [_CARD_STYLE_BLOCK, '<div class="aw"><div class="ai">']
 
-    # Outer mobile-first neutral gray canvas (375px friendly, inline CSS only)
-    parts.append(
-        '<div style="background:#f5f7fa;padding:14px 10px 24px;margin:0;'
-        "font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB',"
-        "'Microsoft YaHei','Helvetica Neue',Arial,sans-serif;color:#1f2937;"
-        '-webkit-font-smoothing:antialiased;word-break:break-word;overflow-wrap:anywhere;">'
-        '<div style="max-width:600px;margin:0 auto;">'
-    )
-
-    # Header gradient banner card
-    header_parts = [
-        '<div style="background:#1e293b;'
-        'background-image:linear-gradient(135deg,#1e293b 0%,#312e81 55%,#1e40af 100%);'
-        'border-radius:16px;padding:20px 18px;color:#ffffff;margin-bottom:14px;'
-        'box-shadow:0 6px 18px rgba(30,41,59,0.16);">',
-        '<div style="font-size:21px;font-weight:700;line-height:1.35;'
-        'letter-spacing:0.3px;margin:0;">🗞️ 阿浩的AI日报</div>',
-    ]
+    header_parts = ['<div class="ah"><div class="aht">🗞️ 阿浩的AI日报</div>']
     if date_cn_html:
-        header_parts.append(
-            '<div style="font-size:13px;line-height:1.5;color:#cbd5e1;'
-            f'margin-top:6px;">{date_cn_html}</div>'
-        )
+        header_parts.append(f'<div class="ahd">{date_cn_html}</div>')
     if intro_html:
-        header_parts.append(
-            '<div style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.16);'
-            'border-radius:10px;padding:10px 12px;margin-top:12px;'
-            f'font-size:13.5px;line-height:1.65;color:#f1f5f9;">{intro_html}</div>'
-        )
+        header_parts.append(f'<div class="ahi">{intro_html}</div>')
     header_parts.append("</div>")
     parts.append("".join(header_parts))
 
-    # Section 1: AI News
     parts.append(_render_section_header("一、AI 前沿动态", len(news_items), "#3730a3", "#eef2ff"))
     if news_items:
         for idx, item in enumerate(news_items, start=1):
@@ -416,7 +336,6 @@ def render_wechat_html(daily_doc: dict) -> str:
     else:
         parts.append(_render_empty_card("今日暂无 AI 前沿动态入选。"))
 
-    # Section 2: GitHub Trending
     parts.append(_render_section_header("二、GitHub 今日热榜", len(trending_items), "#0f766e", "#ecfdf5"))
     if trending_items:
         for idx, item in enumerate(trending_items, start=1):
@@ -424,33 +343,16 @@ def render_wechat_html(daily_doc: dict) -> str:
     else:
         parts.append(_render_empty_card("今日暂无 GitHub 热榜项目入选。"))
 
-    # Gentle footer notice card when deduplicated warnings exist
     if unique_warnings:
         warning_lines = "".join(
-            '<div style="margin-top:4px;">• '
-            + html.escape(w, quote=True)
-            + "</div>"
+            f'<div style="margin-top:4px">• {html.escape(w, quote=True)}</div>'
             for w in unique_warnings
         )
         parts.append(
-            '<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;'
-            'padding:11px 14px;margin-top:14px;font-size:12.5px;line-height:1.65;'
-            'color:#92400e;">'
-            '<div style="font-weight:700;margin-bottom:2px;">ℹ️ 本期小贴士</div>'
-            f"{warning_lines}"
-            "</div>"
+            f'<div class="awn"><div style="font-weight:700;margin-bottom:2px">ℹ️ 本期小贴士</div>{warning_lines}</div>'
         )
 
-    # Subtle footer credit
-    parts.append(
-        '<div style="text-align:center;font-size:11.5px;line-height:1.6;'
-        'color:#94a3b8;margin-top:16px;padding:0 6px;">'
-        "《阿浩的AI日报》自动精选 · 所有链接直达原始来源"
-        "</div>"
-        "</div>"
-        "</div>"
-    )
-
+    parts.append('<div class="aft">《阿浩的AI日报》自动精选 · 所有链接直达原始来源</div></div></div>')
     return "\n".join(parts)
 
 
@@ -567,7 +469,9 @@ def send_pushplus(
 
     if data.get("code") != 200:
         err_msg = _redact_token(str(data.get("msg") or ""), secret_token)
-        raise RuntimeError(f"PushPlus API returned code={data.get('code')} msg={err_msg}")
+        err_data = _redact_token(str(data.get("data") or ""), secret_token)
+        detail_suffix = f" data={err_data}" if err_data else ""
+        raise RuntimeError(f"PushPlus API returned code={data.get('code')} msg={err_msg}{detail_suffix}")
 
     return data
 
