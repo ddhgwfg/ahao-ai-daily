@@ -28,6 +28,7 @@ from common import (  # noqa: E402
     strip_html,
 )
 
+BEIJING_TZ = timezone(timedelta(hours=8))
 SEEN_LOOKBACK_DAYS = 60
 PRIMARY_WINDOW_HOURS = 48
 RELAXED_WINDOW_HOURS = 72
@@ -66,18 +67,18 @@ _CONTENT_BLOCK_TAGS = frozenset({"p", "li", "blockquote"})
 
 _AI_EN_PATTERN = re.compile(
     r"(?<![A-Za-z0-9])("
-    r"ai|agi|asi|llm|llms|vlm|vlms|rag|mcp|rlhf|lora|qlora|moe|tpu|npu|gpu|cuda|"
+    r"ai|agi|asi|llms?|vlms?|rag|mcp|rlhf|q?lora|moe|tpu|npu|gpu|cuda|"
     r"vllm|ollama|gguf|onnx|pytorch|tensorflow|jax|"
     r"artificial\s+intelligence|machine\s+learning|deep\s+learning|"
-    r"neural\s+network(?:s)?|transformer(?:s)?|diffusion|generative|"
-    r"foundation\s+model(?:s)?|language\s+model(?:s)?|reasoning\s+model(?:s)?|"
-    r"multimodal|agentic|ai\s+agent(?:s)?|coding\s+agent(?:s)?|agent(?:s)?|"
-    r"copilot|chatbot(?:s)?|prompt(?:s|ing)?|embedding(?:s)?|"
-    r"fine-?tuning|inference|token(?:s|izer)?|benchmark(?:s)?|alignment|hallucination|"
+    r"neural\s+networks?|transformers?|diffusion|generative|"
+    r"foundation\s+models?|language\s+models?|reasoning\s+models?|"
+    r"multimodal|agentic|ai\s+agents?|coding\s+agents?|multi-?agent|"
+    r"copilot|chatbots?|prompt\s+engineering|system\s+prompt|embeddings?|"
+    r"fine-?tuning|inference|tokenizers?|ai\s+alignment|hallucination|"
     r"openai|anthropic|claude|chatgpt|gpt-?\d[\w.-]*|openai\s+o[134]|o[134]-?(?:mini|pro|preview)|"
     r"gemini|deepmind|gemma|llama|mistral|deepseek|qwen|kimi|moonshot|zhipu|glm-?\d[\w.-]*|"
-    r"minimax|doubao|grok|xai|perplexity|hugging\s*face|huggingface|"
-    r"cursor|windsurf|codex|sora|midjourney|stable\s+diffusion|flux|comfyui|"
+    r"minimax|doubao|grok|xai|perplexity|hugging\s*face|"
+    r"cursor|windsurf|codex|sora|midjourney|stable\s+diffusion|comfyui|"
     r"langchain|langgraph|autogen|crewai|openclaw|manus|notebooklm|nvidia|blackwell"
     r")(?![A-Za-z0-9])",
     flags=re.IGNORECASE,
@@ -101,7 +102,7 @@ _AI_ZH_KEYWORDS = (
     "图生视频",
     "语音合成",
     "知识图谱",
-    "微调",
+    "模型微调",
     "提示词",
     "向量数据库",
     "向量检索",
@@ -171,13 +172,31 @@ def _resolve_http_url(raw_url: str, base_url: str = "") -> str:
     return normalize_url(candidate)
 
 
-def _first_raw_child_text(elem: ET.Element, names: tuple[str, ...]) -> str:
+def _parse_positive_int(value: object, default: int) -> int:
+    if isinstance(value, bool):
+        return default
+    if isinstance(value, int):
+        return value if value > 0 else default
+    if isinstance(value, str):
+        text = value.strip()
+        if text.isdigit():
+            parsed = int(text)
+            return parsed if parsed > 0 else default
+    return default
+
+
+def _collect_child_texts(elem: ET.Element) -> dict[str, list[str]]:
     by_name: dict[str, list[str]] = {}
     for child in elem:
         lname = _local_name(child.tag).lower()
         text = "".join(child.itertext()).strip()
         if text:
             by_name.setdefault(lname, []).append(text)
+    return by_name
+
+
+def _first_raw_child_text(elem: ET.Element, names: tuple[str, ...]) -> str:
+    by_name = _collect_child_texts(elem)
     for name in names:
         values = by_name.get(name.lower())
         if values:
@@ -190,12 +209,7 @@ def _first_clean_child_text(
     names: tuple[str, ...],
     max_len: int,
 ) -> str:
-    by_name: dict[str, list[str]] = {}
-    for child in elem:
-        lname = _local_name(child.tag).lower()
-        text = "".join(child.itertext()).strip()
-        if text:
-            by_name.setdefault(lname, []).append(text)
+    by_name = _collect_child_texts(elem)
     for name in names:
         for raw in by_name.get(name.lower(), ()):
             cleaned = strip_html(raw, max_len=max_len)
@@ -262,7 +276,7 @@ def _extract_atom_url(entry_elem: ET.Element, base_url: str) -> str:
             if text.lower().startswith(("http://", "https://")):
                 id_links.append(text)
 
-    for raw in preferred_html + alternate_any + other_links + fallback_links + id_links:
+    for raw in preferred_html + alternate_any + other_links + id_links + fallback_links:
         resolved = _resolve_http_url(raw, base_url)
         if resolved:
             return resolved
@@ -285,8 +299,8 @@ def _build_raw_item(
         "lang": str(source_cfg.get("lang") or "en"),
         "published_at": published_at,
         "summary": summary,
-        "priority": int(source_cfg.get("priority", 2)),
-        "quota": int(source_cfg.get("quota", DEFAULT_SOURCE_QUOTA)),
+        "priority": _parse_positive_int(source_cfg.get("priority"), 2),
+        "quota": _parse_positive_int(source_cfg.get("quota"), DEFAULT_SOURCE_QUOTA),
         "ai_keywords_only": bool(source_cfg.get("ai_keywords_only", False)),
     }
 
@@ -374,12 +388,15 @@ class _JuyaIssueParser(HTMLParser):
         self.sections: dict[str, list[str]] = {}
 
         self._ignored_depth = 0
+        self._dom_depth = 0
         self._in_overview_li = False
         self._overview_li_depth = 0
         self._current_item: dict | None = None
         self._current_link: dict | None = None
 
         self._active_section_id: str | None = None
+        self._active_heading_level: int | None = None
+        self._section_parent_depth: int | None = None
         self._section_container_depth: int | None = None
         self._block_depth = 0
         self._current_block_parts: list[str] = []
@@ -394,6 +411,10 @@ class _JuyaIssueParser(HTMLParser):
             return
         if self._ignored_depth > 0:
             return
+
+        parent_depth = self._dom_depth
+        if not is_void:
+            self._dom_depth += 1
 
         elem_id = attr_map.get("id", "").strip()
 
@@ -425,25 +446,43 @@ class _JuyaIssueParser(HTMLParser):
         if self._section_container_depth is not None and not is_void:
             self._section_container_depth += 1
 
-        # Detail section transitions
+        # Detail section transitions on headings
         if tag_l in _HEADING_TAGS:
+            level = int(tag_l[1])
             self._flush_block()
+            if self._active_heading_level is not None and level > self._active_heading_level:
+                # Subheading (e.g. <h4> inside an <h3 id="s9"> section): stay in active section
+                return
             if elem_id and not elem_id.startswith("overview-item-"):
                 self._active_section_id = elem_id
+                self._active_heading_level = level
+                self._section_parent_depth = parent_depth
                 self._section_container_depth = None
             elif self._section_container_depth is None:
                 self._active_section_id = None
+                self._active_heading_level = None
+                self._section_parent_depth = None
             return
 
         if tag_l == "hr":
             self._flush_block()
             if self._section_container_depth is None:
                 self._active_section_id = None
+                self._active_heading_level = None
+                self._section_parent_depth = None
             return
 
-        if tag_l in _SECTION_CONTAINER_TAGS and elem_id and not elem_id.startswith("overview-item-"):
+        # Container-started section only when no section is currently active
+        if (
+            self._active_section_id is None
+            and tag_l in _SECTION_CONTAINER_TAGS
+            and elem_id
+            and not elem_id.startswith("overview-item-")
+        ):
             self._flush_block()
             self._active_section_id = elem_id
+            self._active_heading_level = None
+            self._section_parent_depth = None
             self._section_container_depth = 1 if not is_void else None
             return
 
@@ -460,6 +499,7 @@ class _JuyaIssueParser(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         tag_l = tag.lower()
+        is_void = tag_l in _VOID_HTML_TAGS
 
         if tag_l in ("script", "style"):
             if self._ignored_depth > 0:
@@ -467,6 +507,9 @@ class _JuyaIssueParser(HTMLParser):
             return
         if self._ignored_depth > 0:
             return
+
+        if not is_void and self._dom_depth > 0:
+            self._dom_depth -= 1
 
         if self._in_overview_li:
             if tag_l == "a" and self._current_link is not None and self._current_item is not None:
@@ -480,6 +523,12 @@ class _JuyaIssueParser(HTMLParser):
                     if href.startswith("#") and len(href) > 1:
                         if "article-ref" in classes or not self._current_item["anchor_id"]:
                             self._current_item["anchor_id"] = href[1:].strip()
+                    if (
+                        "article-ref" not in classes
+                        and link_text
+                        and not _ICON_ONLY_LINK_RE.match(link_text)
+                    ):
+                        self._current_item["title_parts"].append(f" {link_text} ")
                 elif href.lower().startswith(("http://", "https://")):
                     self._current_item["external_links"].append(href)
                     if link_text and not _ICON_ONLY_LINK_RE.match(link_text):
@@ -488,7 +537,7 @@ class _JuyaIssueParser(HTMLParser):
                     if link_text and not _ICON_ONLY_LINK_RE.match(link_text):
                         self._current_item["title_parts"].append(f" {link_text} ")
 
-            if tag_l not in _VOID_HTML_TAGS:
+            if not is_void:
                 self._overview_li_depth -= 1
                 if self._overview_li_depth <= 0:
                     if self._current_item is not None:
@@ -499,20 +548,26 @@ class _JuyaIssueParser(HTMLParser):
                     self._current_link = None
             return
 
-        if self._block_depth > 0 and tag_l not in _VOID_HTML_TAGS:
+        if self._block_depth > 0 and not is_void:
             self._block_depth -= 1
             if self._block_depth == 0:
                 self._flush_block()
 
-        if self._section_container_depth is not None and tag_l not in _VOID_HTML_TAGS:
+        if self._section_container_depth is not None and not is_void:
             self._section_container_depth -= 1
             if self._section_container_depth <= 0:
                 self._flush_block()
                 self._active_section_id = None
                 self._section_container_depth = None
-        elif self._active_section_id and tag_l in ("section", "article", "main"):
+        elif (
+            self._active_heading_level is not None
+            and self._section_parent_depth is not None
+            and self._dom_depth < self._section_parent_depth
+        ):
             self._flush_block()
             self._active_section_id = None
+            self._active_heading_level = None
+            self._section_parent_depth = None
 
     def handle_data(self, data: str) -> None:
         if self._ignored_depth > 0 or not data:
@@ -619,8 +674,10 @@ def _coerce_date(value: date | datetime | str) -> date:
 
 
 def _window_cutoff(today: date, window_hours: int) -> datetime:
-    day_end = datetime.combine(today + timedelta(days=1), dt_time.min, tzinfo=timezone.utc)
-    return day_end - timedelta(hours=window_hours)
+    beijing_day_end = datetime.combine(
+        today + timedelta(days=1), dt_time.min, tzinfo=BEIJING_TZ
+    )
+    return (beijing_day_end - timedelta(hours=window_hours)).astimezone(timezone.utc)
 
 
 def fetch_source_items(source_cfg: dict, today: date) -> list[dict]:
@@ -660,8 +717,8 @@ def fetch_source_items(source_cfg: dict, today: date) -> list[dict]:
     source_name = str(source_cfg.get("name") or source_cfg.get("id") or "橘鸦 AI 早报")
     source_id = str(source_cfg.get("id") or "juya")
     lang = str(source_cfg.get("lang") or "zh")
-    priority = int(source_cfg.get("priority", 1))
-    quota = int(source_cfg.get("quota", 10))
+    priority = _parse_positive_int(source_cfg.get("priority"), 1)
+    quota = _parse_positive_int(source_cfg.get("quota"), 10)
     ai_only = bool(source_cfg.get("ai_keywords_only", False))
 
     enriched: list[dict] = []
@@ -762,13 +819,8 @@ def _select_within_window(
         if is_similar_title(title, seen_titles):
             continue
 
-        priority = int(item.get("priority", 2))
-        raw_quota = item.get("quota")
-        quota = (
-            int(raw_quota)
-            if isinstance(raw_quota, int) and not isinstance(raw_quota, bool) and raw_quota > 0
-            else DEFAULT_SOURCE_QUOTA
-        )
+        priority = _parse_positive_int(item.get("priority"), 2)
+        quota = _parse_positive_int(item.get("quota"), DEFAULT_SOURCE_QUOTA)
 
         source_name = str(item.get("source") or item.get("source_id") or "")
         source_key = str(item.get("source_id") or source_name or "unknown")
@@ -814,34 +866,68 @@ def _select_within_window(
     chosen: list[dict] = []
     chosen_per_source: dict[str, int] = {sk: 0 for sk in ordered_sources}
     cursor: dict[str, int] = {sk: 0 for sk in ordered_sources}
-    batch_urls: set[str] = set()
-    batch_titles: list[str] = []
 
-    while len(chosen) < max_total:
+    def _find_collisions(cand: dict) -> list[int]:
+        hits: list[int] = []
+        cand_url = cand["url"]
+        cand_title = cand["title"]
+        for i, existing in enumerate(chosen):
+            if existing["url"] == cand_url or is_similar_title(
+                cand_title, [existing["title"]]
+            ):
+                hits.append(i)
+        return hits
+
+    while True:
         progressed = False
         for sk in ordered_sources:
-            if len(chosen) >= max_total:
-                break
             quota_limit = bucket_meta[sk][2]
             if chosen_per_source[sk] >= quota_limit:
                 continue
 
             queue = buckets[sk]
             pos = cursor[sk]
-            while pos < len(queue):
-                candidate = queue[pos]
-                pos += 1
-                if candidate["url"] in batch_urls:
+            if len(chosen) < max_total:
+                while pos < len(queue):
+                    candidate = queue[pos]
+                    pos += 1
+                    collisions = _find_collisions(candidate)
+                    if not collisions:
+                        chosen.append(candidate)
+                        chosen_per_source[sk] += 1
+                        progressed = True
+                        break
+                    if all(
+                        candidate["priority"] < chosen[i]["priority"]
+                        for i in collisions
+                    ):
+                        for i in reversed(collisions):
+                            removed = chosen.pop(i)
+                            chosen_per_source[removed["source_key"]] -= 1
+                        chosen.append(candidate)
+                        chosen_per_source[sk] += 1
+                        progressed = True
+                        break
+                cursor[sk] = pos
+            else:
+                max_chosen_prio = max((e["priority"] for e in chosen), default=0)
+                if bucket_meta[sk][0] >= max_chosen_prio:
                     continue
-                if is_similar_title(candidate["title"], batch_titles):
-                    continue
-                chosen.append(candidate)
-                chosen_per_source[sk] += 1
-                batch_urls.add(candidate["url"])
-                batch_titles.append(candidate["title"])
-                progressed = True
-                break
-            cursor[sk] = pos
+                for idx_in_q in range(pos, len(queue)):
+                    candidate = queue[idx_in_q]
+                    collisions = _find_collisions(candidate)
+                    if collisions and all(
+                        candidate["priority"] < chosen[i]["priority"]
+                        for i in collisions
+                    ):
+                        queue.pop(idx_in_q)
+                        for i in reversed(collisions):
+                            removed = chosen.pop(i)
+                            chosen_per_source[removed["source_key"]] -= 1
+                        chosen.append(candidate)
+                        chosen_per_source[sk] += 1
+                        progressed = True
+                        break
 
         if not progressed:
             break
@@ -928,7 +1014,9 @@ def fetch_all_sources(
     if not enabled_sources:
         return [], [], []
 
-    order_index = {src["id"]: idx for idx, src in enumerate(enabled_sources)}
+    order_index = {
+        str(src.get("id") or ""): idx for idx, src in enumerate(enabled_sources)
+    }
     raw_items: list[dict] = []
     ok_sources: list[str] = []
     failed_sources: list[dict] = []
@@ -977,8 +1065,8 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--date",
-        default=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-        help="Target date in YYYY-MM-DD format.",
+        default=None,
+        help="Target date in YYYY-MM-DD format (defaults to current Beijing date).",
     )
     parser.add_argument(
         "--sources",
@@ -1013,7 +1101,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = _build_arg_parser()
     args = parser.parse_args(argv)
 
-    target_date = _coerce_date(args.date)
+    target_date = (
+        _coerce_date(args.date)
+        if args.date
+        else datetime.now(BEIJING_TZ).date()
+    )
     sources_cfg = load_sources_config(args.sources)
     seen_state = load_seen_state(args.state)
 

@@ -82,6 +82,13 @@ class TestFetchNews(unittest.TestCase):
             <updated>2026-11-25T18:00:00Z</updated>
             <content type="html"><![CDATA[<p>Detailed coverage of multimodal models.</p>]]></content>
           </entry>
+          <entry>
+            <title>Entry prefers HTTP id over self link</title>
+            <link rel="self" type="application/atom+xml" href="https://www.theverge.com/api/entry/3" />
+            <id>https://www.theverge.com/ai/canonical-from-id/</id>
+            <updated>2026-11-25T19:00:00Z</updated>
+            <summary>Atom id canonical link fallback.</summary>
+          </entry>
         </feed>
         """
         # Intentionally pass mismatched type="rss" to verify XML auto-detection
@@ -96,7 +103,7 @@ class TestFetchNews(unittest.TestCase):
             "ai_keywords_only": False,
         }
         atom_items = fetch_news.parse_feed_xml(atom_xml, atom_cfg)
-        self.assertEqual(len(atom_items), 2)
+        self.assertEqual(len(atom_items), 3)
         self.assertEqual(atom_items[0]["title"], "Anthropic releases Claude 4.5 for developers")
         self.assertEqual(atom_items[0]["url"], "https://www.theverge.com/ai/claude-45")
         self.assertEqual(atom_items[0]["published_at"], "2026-11-26T02:15:00Z")
@@ -108,6 +115,8 @@ class TestFetchNews(unittest.TestCase):
         self.assertEqual(atom_items[1]["url"], "https://www.theverge.com/ai/relative-post")
         self.assertEqual(atom_items[1]["published_at"], "2026-11-25T18:00:00Z")
         self.assertEqual(atom_items[1]["summary"], "Detailed coverage of multimodal models.")
+
+        self.assertEqual(atom_items[2]["url"], "https://www.theverge.com/ai/canonical-from-id")
 
     def test_parse_juya_issue_html_extracts_items_and_primary_links(self) -> None:
         html_text = """<!DOCTYPE html>
@@ -561,10 +570,28 @@ class TestFetchNews(unittest.TestCase):
               <description>Sports recap from London.</description>
             </item>
             <item>
+              <title>OAuth token security</title>
+              <link>https://example.com/oauth-token-security</link>
+              <pubDate>Thu, 26 Nov 2026 02:50:00 GMT</pubDate>
+              <description>Best practices for rotating bearer tokens and refresh flows.</description>
+            </item>
+            <item>
+              <title>PostgreSQL benchmark results</title>
+              <link>https://example.com/postgres-benchmark</link>
+              <pubDate>Thu, 26 Nov 2026 02:40:00 GMT</pubDate>
+              <description>Disk throughput comparison across NVMe RAID setups.</description>
+            </item>
+            <item>
+              <title>SSH agent forwarding</title>
+              <link>https://example.com/ssh-agent-forwarding</link>
+              <pubDate>Thu, 26 Nov 2026 02:30:00 GMT</pubDate>
+              <description>Hardening bastion jump hosts on Linux servers.</description>
+            </item>
+            <item>
               <title>Building a local coding Agent with open-weight LLM models</title>
               <link>https://example.com/coding-agent-llm</link>
               <pubDate>Thu, 26 Nov 2026 02:00:00 GMT</pubDate>
-              <description>Tool calling benchmarks across quantized checkpoints.</description>
+              <description>Tool calling evaluations across quantized checkpoints.</description>
             </item>
             <item>
               <title>Show HN: Fast MCP server for semantic code search</title>
@@ -606,6 +633,12 @@ class TestFetchNews(unittest.TestCase):
               <description>三款主流手机的实拍样张对比。</description>
             </item>
             <item>
+              <title>摄影调色微调技巧</title>
+              <link>https://sspai.com/post/photo-grading</link>
+              <pubDate>Thu, 26 Nov 2026 04:30:00 GMT</pubDate>
+              <description>用 Lightroom 曲线微调胶片色彩与白平衡。</description>
+            </item>
+            <item>
               <title>用开源大模型搭建私人知识库工作流实战</title>
               <link>https://sspai.com/post/local-llm-kb</link>
               <pubDate>Thu, 26 Nov 2026 04:00:00 GMT</pubDate>
@@ -616,6 +649,12 @@ class TestFetchNews(unittest.TestCase):
               <link>https://sspai.com/post/cjk-ai-no-space</link>
               <pubDate>Thu, 26 Nov 2026 03:30:00 GMT</pubDate>
               <description>无需写代码即可上手的效率方案。</description>
+            </item>
+            <item>
+              <title>消费级显卡上手模型微调入门指南</title>
+              <link>https://sspai.com/post/model-finetuning</link>
+              <pubDate>Thu, 26 Nov 2026 03:00:00 GMT</pubDate>
+              <description>介绍常见数据准备与训练步骤。</description>
             </item>
           </channel>
         </rss>
@@ -636,6 +675,7 @@ class TestFetchNews(unittest.TestCase):
             [
                 "https://sspai.com/post/local-llm-kb",
                 "https://sspai.com/post/cjk-ai-no-space",
+                "https://sspai.com/post/model-finetuning",
             ],
         )
 
@@ -735,6 +775,325 @@ class TestFetchNews(unittest.TestCase):
             self.assertIn("timed out", meta["failed_sources"][0]["error"])
             self.assertEqual(meta["candidate_count"], 1)
             self.assertIn(meta["window_hours"], (48, 72))
+
+    def test_select_candidates_higher_priority_wins_intrabatch_collision(self) -> None:
+        today = date(2026, 11, 26)
+        raw_items = [
+            # Priority 1 source: 1st item is unique, 2nd & 3rd collide with priority 3 source's 1st & 2nd items
+            {
+                "title": "Anthropic Launches Sparse Attention Kernel Library",
+                "url": "https://anthropic.com/news/sparse-attention",
+                "source": "Anthropic",
+                "source_id": "anthropic",
+                "lang": "en",
+                "published_at": "2026-11-26T09:00:00Z",
+                "summary": "Authoritative item 1.",
+                "priority": 1,
+                "quota": 5,
+            },
+            {
+                "title": "OpenAI Unveils Realtime Code Sandbox Architecture",
+                "url": "https://openai.com/news/realtime-sandbox",
+                "source": "OpenAI News",
+                "source_id": "anthropic",
+                "lang": "en",
+                "published_at": "2026-11-26T08:00:00Z",
+                "summary": "Authoritative item 2 (URL collision with priority 3).",
+                "priority": 1,
+                "quota": 5,
+            },
+            {
+                "title": "Google DeepMind Releases Gemini Audio Synthesizer v2",
+                "url": "https://deepmind.google/gemini-audio-v2",
+                "source": "DeepMind",
+                "source_id": "anthropic",
+                "lang": "en",
+                "published_at": "2026-11-26T07:00:00Z",
+                "summary": "Authoritative item 3 (similar title collision with priority 3).",
+                "priority": 1,
+                "quota": 5,
+            },
+            # Priority 3 source: 1st collides on URL with p1#2, 2nd collides on title with p1#3, 3rd is unique
+            {
+                "title": "Reposted Coverage of Realtime Sandbox",
+                "url": "https://openai.com/news/realtime-sandbox/?utm_source=repost",
+                "source": "LowPrio Aggregator",
+                "source_id": "low_prio",
+                "lang": "en",
+                "published_at": "2026-11-26T10:00:00Z",
+                "summary": "Lower priority duplicate URL.",
+                "priority": 3,
+                "quota": 2,
+            },
+            {
+                "title": "Google DeepMind Releases Gemini Audio Synthesizer v2!",
+                "url": "https://aggregator.example.com/gemini-audio-v2-repost",
+                "source": "LowPrio Aggregator",
+                "source_id": "low_prio",
+                "lang": "en",
+                "published_at": "2026-11-26T09:30:00Z",
+                "summary": "Lower priority similar title.",
+                "priority": 3,
+                "quota": 2,
+            },
+            {
+                "title": "Independent Robotics Simulation Benchmark Suite Announced",
+                "url": "https://aggregator.example.com/unique-robotics-suite",
+                "source": "LowPrio Aggregator",
+                "source_id": "low_prio",
+                "lang": "en",
+                "published_at": "2026-11-26T06:00:00Z",
+                "summary": "Unique item that should backfill after replacement.",
+                "priority": 3,
+                "quota": 2,
+            },
+        ]
+
+        selected, _ = fetch_news.select_candidates(
+            raw_items,
+            today=today,
+            seen_state={"schema_version": 2, "news_items": {}},
+            max_total=10,
+        )
+        by_url = {item["url"]: item for item in selected}
+        # Priority 1 items must win both collisions
+        self.assertIn("https://openai.com/news/realtime-sandbox", by_url)
+        self.assertEqual(by_url["https://openai.com/news/realtime-sandbox"]["source"], "OpenAI News")
+        self.assertIn("https://deepmind.google/gemini-audio-v2", by_url)
+        self.assertNotIn("https://aggregator.example.com/gemini-audio-v2-repost", by_url)
+        # Replaced low-priority source's quota was refunded so its unique item made it in
+        self.assertIn("https://aggregator.example.com/unique-robotics-suite", by_url)
+
+        # Even at tight capacity (max_total=2), p1's 2nd item replaces colliding p3's 1st item
+        tight_selected, _ = fetch_news.select_candidates(
+            raw_items[:2] + [raw_items[3], raw_items[5]],
+            today=today,
+            seen_state={"schema_version": 2, "news_items": {}},
+            max_total=2,
+        )
+        self.assertEqual(len(tight_selected), 2)
+        tight_by_url = {item["url"]: item for item in tight_selected}
+        self.assertEqual(
+            tight_by_url["https://openai.com/news/realtime-sandbox"]["source"],
+            "OpenAI News",
+        )
+
+    def test_parse_juya_issue_html_nested_sections_and_wrapped_anchor_title(self) -> None:
+        html_text = """<!DOCTYPE html>
+        <html>
+        <body>
+          <section class="overview">
+            <ol>
+              <li id="overview-item-1">
+                深度解析新一代代码模型
+                <a href="https://example.com/code-model" rel="noopener noreferrer">↗</a>
+                <a class="article-ref" href="#s9"><code>#1</code></a>
+              </li>
+              <li id="overview-item-2">
+                <a href="#s12">标题完整包裹在站内锚点链接中</a>
+                <a href="https://example.com/wrapped-anchor" rel="noopener noreferrer">↗</a>
+              </li>
+            </ol>
+          </section>
+          <main id="details">
+            <h3 id="s9">深度解析新一代代码模型</h3>
+            <p>第一段核心摘要。</p>
+            <div id="callout-box" class="callout">
+              <p>提示框里的关键数据点。</p>
+            </div>
+            <h4 id="sub-perf">性能对比</h4>
+            <p>子标题后的性能实测段落。</p>
+            <section id="nested-note">
+              <p>内嵌区块的补充说明。</p>
+            </section>
+            <p>内嵌区块闭合后的延续段落。</p>
+            <h3 id="s12">标题完整包裹在站内锚点链接中</h3>
+            <p>这是第十二节的正文摘要。</p>
+            <h2>下一大类标题</h2>
+            <p>不应混入 s12 的段落。</p>
+          </main>
+        </body>
+        </html>
+        """
+        pub_dt = datetime(2026, 11, 26, 0, 30, 0, tzinfo=timezone.utc)
+        items = fetch_news.parse_juya_issue_html(
+            html_text,
+            "https://daily.juya.uk/issues/2026-11-26/",
+            pub_dt,
+        )
+        self.assertEqual(len(items), 2)
+
+        first = items[0]
+        self.assertEqual(first["title"], "深度解析新一代代码模型")
+        self.assertIn("第一段核心摘要", first["summary"])
+        self.assertIn("提示框里的关键数据点", first["summary"])
+        self.assertIn("子标题后的性能实测段落", first["summary"])
+        self.assertIn("内嵌区块的补充说明", first["summary"])
+        self.assertIn("内嵌区块闭合后的延续段落", first["summary"])
+        self.assertNotIn("第十二节的正文摘要", first["summary"])
+
+        second = items[1]
+        self.assertEqual(second["title"], "标题完整包裹在站内锚点链接中")
+        self.assertEqual(second["url"], "https://example.com/wrapped-anchor")
+        self.assertIn("这是第十二节的正文摘要", second["summary"])
+        self.assertNotIn("不应混入 s12", second["summary"])
+
+    def test_window_cutoff_uses_beijing_day_end(self) -> None:
+        today = date(2026, 11, 26)
+        # Beijing day end is 2026-11-27 00:00+08:00 = 2026-11-26 16:00:00Z
+        # 48h cutoff = 2026-11-24 16:00:00Z (= 2026-11-25 00:00:00+08:00)
+        # 72h cutoff = 2026-11-23 16:00:00Z (= 2026-11-24 00:00:00+08:00)
+        self.assertEqual(
+            fetch_news._window_cutoff(today, 48),
+            datetime(2026, 11, 24, 16, 0, 0, tzinfo=timezone.utc),
+        )
+        self.assertEqual(
+            fetch_news._window_cutoff(today, 72),
+            datetime(2026, 11, 23, 16, 0, 0, tzinfo=timezone.utc),
+        )
+
+        # Verify late-UTC item (22:00Z), exact 48h boundary (16:00Z), 72h-only (15:59Z), and too-old (< 72h)
+        items = [
+            {
+                "title": "Late UTC Same Day AI Release",
+                "url": "https://example.com/late-utc",
+                "source": "SrcA",
+                "source_id": "src_a",
+                "lang": "en",
+                "published_at": "2026-11-26T22:00:00Z",
+                "summary": "No upper cap on late UTC.",
+                "priority": 1,
+                "quota": 5,
+            },
+            {
+                "title": "Exact Beijing 48h Start Boundary",
+                "url": "https://example.com/exact-48h",
+                "source": "SrcB",
+                "source_id": "src_b",
+                "lang": "en",
+                "published_at": "2026-11-24T16:00:00Z",
+                "summary": "Yesterday 00:00 CST.",
+                "priority": 1,
+                "quota": 5,
+            },
+            {
+                "title": "Just Before Beijing 48h Window Only In 72h",
+                "url": "https://example.com/only-72h",
+                "source": "SrcC",
+                "source_id": "src_c",
+                "lang": "en",
+                "published_at": "2026-11-24T15:59:59Z",
+                "summary": "23:59:59 CST two days ago.",
+                "priority": 1,
+                "quota": 5,
+            },
+            {
+                "title": "Older Than Beijing 72h Cutoff",
+                "url": "https://example.com/older-72h",
+                "source": "SrcD",
+                "source_id": "src_d",
+                "lang": "en",
+                "published_at": "2026-11-23T15:59:59Z",
+                "summary": "Should be excluded.",
+                "priority": 1,
+                "quota": 5,
+            },
+        ]
+        # max_total=2: 2 items pass 48h cutoff so stays on 48h and excludes 15:59:59Z
+        selected_48, meta_48 = fetch_news.select_candidates(
+            items, today=today, seen_state={}, max_total=2
+        )
+        self.assertEqual(meta_48["window_hours"], 48)
+        self.assertEqual(
+            {item["url"] for item in selected_48},
+            {"https://example.com/late-utc", "https://example.com/exact-48h"},
+        )
+
+        # max_total=10: < 10 in 48h so relaxes to 72h, picks 15:59:59Z, excludes 23T15:59:59Z
+        selected_72, meta_72 = fetch_news.select_candidates(
+            items, today=today, seen_state={}, max_total=10
+        )
+        self.assertEqual(meta_72["window_hours"], 72)
+        self.assertEqual(
+            {item["url"] for item in selected_72},
+            {
+                "https://example.com/late-utc",
+                "https://example.com/exact-48h",
+                "https://example.com/only-72h",
+            },
+        )
+
+    def test_fetch_all_sources_isolates_malformed_xml_and_expands_juya_issue(self) -> None:
+        juya_rss = """<?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0"><channel>
+          <item>
+            <title>橘鸦 AI 早报 2026-11-26</title>
+            <link>https://daily.juya.uk/issues/2026-11-26/</link>
+            <pubDate>Thu, 26 Nov 2026 01:00:00 GMT</pubDate>
+            <description>每日汇总</description>
+          </item>
+        </channel></rss>
+        """
+        juya_html = """<!DOCTYPE html><html><body>
+          <ol>
+            <li id="overview-item-1">开源视觉语言模型升级 <a href="https://example.com/vlm-v2">↗</a> <a class="article-ref" href="#s1">#1</a></li>
+            <li id="overview-item-2">端侧推理引擎发布 <a href="https://example.com/edge-engine">↗</a> <a class="article-ref" href="#s2">#2</a></li>
+          </ol>
+          <h3 id="s1">开源视觉语言模型升级</h3><p>支持高分辨率文档理解。</p>
+          <h3 id="s2">端侧推理引擎发布</h3><p>内存占用降低 50%。</p>
+        </body></html>"""
+
+        sources = [
+            {
+                "id": "juya",
+                "name": "橘鸦 AI 早报",
+                "type": "juya_issue",
+                "url": "https://daily.juya.uk/rss.xml",
+                "lang": "zh",
+                "enabled": True,
+                "priority": True,  # Invalid bool priority should safely fall back
+                "quota": 10,
+                "ai_keywords_only": False,
+            },
+            {
+                "id": "malformed_feed",
+                "name": "Malformed XML Feed",
+                "type": "rss",
+                "url": "https://badxml.example.com/rss.xml",
+                "lang": "en",
+                "enabled": True,
+                "priority": "not-an-int",
+                "quota": 5,
+                "ai_keywords_only": False,
+            },
+        ]
+
+        def fake_fetch(url: str, **kwargs) -> str:
+            if url == "https://daily.juya.uk/rss.xml":
+                return juya_rss
+            if url == "https://daily.juya.uk/issues/2026-11-26":
+                return juya_html
+            if url == "https://badxml.example.com/rss.xml":
+                return "<rss><channel><item><title>Unclosed tag"
+            raise AssertionError(f"Unexpected URL: {url}")
+
+        with mock.patch.object(fetch_news, "fetch_text", side_effect=fake_fetch):
+            raw_items, ok_sources, failed_sources = fetch_news.fetch_all_sources(
+                sources, today=date(2026, 11, 26)
+            )
+
+        self.assertEqual(ok_sources, ["juya"])
+        self.assertEqual(len(failed_sources), 1)
+        self.assertEqual(failed_sources[0]["id"], "malformed_feed")
+        self.assertIn("ParseError", failed_sources[0]["error"])
+
+        self.assertEqual(len(raw_items), 2)
+        self.assertEqual(raw_items[0]["url"], "https://example.com/vlm-v2")
+        self.assertEqual(raw_items[0]["source"], "橘鸦 AI 早报")
+        self.assertEqual(raw_items[0]["priority"], 1)
+        self.assertIn("高分辨率文档理解", raw_items[0]["summary"])
+        self.assertEqual(raw_items[1]["url"], "https://example.com/edge-engine")
+        self.assertIn("内存占用降低 50%", raw_items[1]["summary"])
 
 
 if __name__ == "__main__":
