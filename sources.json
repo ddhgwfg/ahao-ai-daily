@@ -1,0 +1,132 @@
+{
+  "news_sources": [
+    {
+      "id": "juya",
+      "name": "橘鸦 AI 早报",
+      "type": "juya_issue",
+      "url": "https://daily.juya.uk/rss.xml",
+      "lang": "zh",
+      "enabled": true,
+      "priority": 1,
+      "quota": 10,
+      "ai_keywords_only": false
+    },
+    {
+      "id": "openai_blog",
+      "name": "OpenAI News",
+      "type": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "lang": "en",
+      "enabled": true,
+      "priority": 1,
+      "quota": 5,
+      "ai_keywords_only": false
+    },
+    {
+      "id": "google_ai",
+      "name": "Google AI Blog",
+      "type": "rss",
+      "url": "https://blog.google/technology/ai/rss/",
+      "lang": "en",
+      "enabled": true,
+      "priority": 1,
+      "quota": 5,
+      "ai_keywords_only": false
+    },
+    {
+      "id": "hf_blog",
+      "name": "Hugging Face Blog",
+      "type": "rss",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "lang": "en",
+      "enabled": true,
+      "priority": 1,
+      "quota": 5,
+      "ai_keywords_only": false
+    },
+    {
+      "id": "theverge_ai",
+      "name": "The Verge AI",
+      "type": "atom",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "lang": "en",
+      "enabled": true,
+      "priority": 2,
+      "quota": 5,
+      "ai_keywords_only": false
+    },
+    {
+      "id": "mit_tr",
+      "name": "MIT Technology Review",
+      "type": "rss",
+      "url": "https://www.technologyreview.com/feed/",
+      "lang": "en",
+      "enabled": true,
+      "priority": 2,
+      "quota": 4,
+      "ai_keywords_only": false
+    },
+    {
+      "id": "simonwillison",
+      "name": "Simon Willison's Weblog",
+      "type": "atom",
+      "url": "https://simonwillison.net/atom/everything/",
+      "lang": "en",
+      "enabled": true,
+      "priority": 2,
+      "quota": 4,
+      "ai_keywords_only": false
+    },
+    {
+      "id": "hn_front",
+      "name": "Hacker News",
+      "type": "rss",
+      "url": "https://hnrss.org/frontpage",
+      "lang": "en",
+      "enabled": true,
+      "priority": 2,
+      "quota": 5,
+      "ai_keywords_only": true
+    },
+    {
+      "id": "qbitai",
+      "name": "量子位",
+      "type": "rss",
+      "url": "https://www.qbitai.com/feed",
+      "lang": "zh",
+      "enabled": true,
+      "priority": 2,
+      "quota": 5,
+      "ai_keywords_only": false
+    },
+    {
+      "id": "jiqizhixin",
+      "name": "机器之心",
+      "type": "rss",
+      "url": "https://decemberpei.cyou/rssbox/wechat-jiqizhixin.xml",
+      "lang": "zh",
+      "enabled": true,
+      "priority": 2,
+      "quota": 5,
+      "ai_keywords_only": false
+    },
+    {
+      "id": "sspai",
+      "name": "少数派",
+      "type": "rss",
+      "url": "https://sspai.com/feed",
+      "lang": "zh",
+      "enabled": true,
+      "priority": 3,
+      "quota": 4,
+      "ai_keywords_only": true
+    }
+  ],
+  "github_trending": {
+    "url": "https://github.com/trending?since=daily",
+    "max_readme_fetch": 12,
+    "readme_max_chars": 1000,
+    "cooldown_days": 7,
+    "fallback_search": true
+  }
+}
