@@ -1,105 +1,125 @@
-name: AI Wool Daily
+name: Ahao AI Daily
 
 on:
   schedule:
-    # 00:30 UTC = 08:30 Asia/Shanghai
-    - cron: "30 0 * * *"
+    # 12:00 UTC = 20:00 Asia/Shanghai
+    - cron: "0 12 * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "试跑模式：生成日报和 HTML 预览，但不推送到微信、不更新去重状态"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
 
 concurrency:
-  group: ai-wool-daily
+  group: ahao-ai-daily
   cancel-in-progress: false
 
 jobs:
-  wool:
+  daily:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
-          node-version: "24"
+          python-version: "3.11"
 
-      - name: Install DSH
-        run: |
-          sudo npm install -g @deepseek-ai/dsh@0.2.2-rc.3
-          dsh --version
-
-      - name: Compute dates
+      - name: Compute Beijing date
         id: dates
         run: |
           echo "today=$(TZ=Asia/Shanghai date +%F)" >> "$GITHUB_OUTPUT"
 
-      - name: Fetch candidates
+      - name: Fetch AI news candidates
         run: |
-          python3 scripts/fetch_candidates.py --date "${{ steps.dates.outputs.today }}" --out candidates.json --meta-out source_meta.json
+          python3 scripts/fetch_news.py \
+            --date "${{ steps.dates.outputs.today }}" \
+            --sources sources.json \
+            --state state/seen.json \
+            --out candidates_news.json \
+            --meta-out source_meta.json
 
-      - name: Check candidates
-        id: cand
+      - name: Fetch GitHub Trending candidates
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          count=$(python3 -c "import json;print(len(json.load(open('candidates.json'))))")
-          mode=$(python3 -c "import json;print(json.load(open('source_meta.json')).get('mode','upstream'))")
-          echo "count=$count" >> "$GITHUB_OUTPUT"
-          echo "mode=$mode" >> "$GITHUB_OUTPUT"
-          echo "candidates=$count mode=$mode"
+          python3 scripts/fetch_trending.py \
+            --date "${{ steps.dates.outputs.today }}" \
+            --sources sources.json \
+            --state state/seen.json \
+            --out candidates_trending.json \
+            --meta-out trending_meta.json
 
-      - name: Render prompt
-        run: |
-          python3 scripts/render_prompt.py --date "${{ steps.dates.outputs.today }}" --candidates candidates.json --source-meta source_meta.json --out prompt.txt
-          head -n 12 prompt.txt
-
-      - name: Generate and clean
-        id: clean
+      - name: Generate daily briefing via DeepSeek
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
           mkdir -p briefings
-          dsh --profile headless --permission-mode workspace-write --approval-policy never - \
-            < prompt.txt > "briefings/${{ steps.dates.outputs.today }}.md"
-          python3 scripts/clean_brief.py --file "briefings/${{ steps.dates.outputs.today }}.md" --min-items 2 --source-meta source_meta.json --seen state/seen.json
+          python3 scripts/generate_daily.py \
+            --date "${{ steps.dates.outputs.today }}" \
+            --news candidates_news.json \
+            --trending candidates_trending.json \
+            --news-meta source_meta.json \
+            --trending-meta trending_meta.json \
+            --state state/seen.json \
+            --template prompt.template.md \
+            --out-json "briefings/${{ steps.dates.outputs.today }}.json" \
+            --out-md "briefings/${{ steps.dates.outputs.today }}.md"
 
-      - name: Push to WeChat
-        if: steps.clean.outputs.skip != 'true'
+      - name: Render WeChat preview (dry-run)
+        if: ${{ inputs.dry_run == true }}
+        run: |
+          python3 scripts/push_wechat.py \
+            --json "briefings/${{ steps.dates.outputs.today }}.json" \
+            --dry-run \
+            --preview-out "preview-${{ steps.dates.outputs.today }}.html"
+
+      - name: Push to WeChat via PushPlus
+        if: ${{ inputs.dry_run != true }}
         env:
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
         run: |
-          python3 scripts/push-wechat.py --file "briefings/${{ steps.dates.outputs.today }}.md"
+          python3 scripts/push_wechat.py \
+            --json "briefings/${{ steps.dates.outputs.today }}.json" \
+            --preview-out "preview-${{ steps.dates.outputs.today }}.html"
 
-      - name: Update state
-        if: steps.clean.outputs.skip != 'true'
+      - name: Update dedup state
+        if: ${{ inputs.dry_run != true }}
         run: |
           python3 scripts/update_state.py \
-            --date "${{ steps.dates.outputs.today }}" \
-            --brief "briefings/${{ steps.dates.outputs.today }}.md" \
+            --json "briefings/${{ steps.dates.outputs.today }}.json" \
             --state state/seen.json
 
-      - name: Archive
+      - name: Archive briefings and state
+        if: ${{ inputs.dry_run != true }}
         run: |
-          git config user.name "ai-wool-bot"
-          git config user.email "ai-wool-bot@users.noreply.github.com"
+          git config user.name "ahao-daily-bot"
+          git config user.email "ahao-daily-bot@users.noreply.github.com"
           git add briefings state
           if git diff --cached --quiet; then
             echo "no changes to commit"
           else
-            git commit -m "wool: ${{ steps.dates.outputs.today }}"
+            git commit -m "daily: ${{ steps.dates.outputs.today }}"
             git push
           fi
 
-      - name: Upload debug artifact
+      - name: Upload preview and debug artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: wool-${{ steps.dates.outputs.today }}-${{ github.run_id }}
+          name: ahao-daily-${{ steps.dates.outputs.today }}-${{ github.run_id }}
           path: |
             briefings/
-            candidates.json
+            preview-*.html
+            candidates_news.json
+            candidates_trending.json
             source_meta.json
-            prompt.txt
-            state/upstream_cache.json
+            trending_meta.json
           retention-days: 7
