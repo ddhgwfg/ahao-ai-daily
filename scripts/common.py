@@ -8,6 +8,7 @@ from email.utils import parsedate_to_datetime
 import gzip
 import hashlib
 import html
+import http.client
 import json
 import os
 from pathlib import Path
@@ -18,6 +19,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (compatible; AhaoAIDaily/1.0; +https://github.com/)"
@@ -43,7 +45,10 @@ _BLOCK_TAG_RE = re.compile(
     r"</?(?:p|div|br|li|ul|ol|tr|td|th|h[1-6]|blockquote|section|article|hr)\b[^>]*>",
     flags=re.IGNORECASE,
 )
-_ANY_TAG_RE = re.compile(r"<[^>]+>")
+_ANY_TAG_RE = re.compile(
+    r"</?[a-zA-Z][^>]*>|<!DOCTYPE[^>]*>",
+    flags=re.IGNORECASE,
+)
 _WHITESPACE_RE = re.compile(r"\s+")
 _FINGERPRINT_KEEP_RE = re.compile(r"[^a-z0-9\u4e00-\u9fff]+")
 
@@ -79,7 +84,11 @@ def fetch_text(
     retries: int = 2,
     headers: dict | None = None,
 ) -> str:
-    """Fetch a URL and return decoded text with User-Agent and exponential backoff."""
+    """Fetch an HTTP(S) URL and return decoded text with User-Agent and exponential backoff."""
+    scheme = urllib.parse.urlsplit(url).scheme.lower() if isinstance(url, str) else ""
+    if scheme not in ("http", "https"):
+        raise ValueError(f"Unsupported URL scheme for fetch_text: {url!r}")
+
     merged_headers: dict[str, str] = {
         "User-Agent": DEFAULT_USER_AGENT,
         "Accept": "*/*",
@@ -103,11 +112,8 @@ def fetch_text(
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 raw = resp.read()
                 content_encoding = (resp.headers.get("Content-Encoding") or "").lower()
-                if "gzip" in content_encoding and raw:
-                    try:
-                        raw = gzip.decompress(raw)
-                    except OSError:
-                        pass
+                if "gzip" in content_encoding and raw and raw.startswith(b"\x1f\x8b"):
+                    raw = gzip.decompress(raw)
                 charset = resp.headers.get_content_charset()
                 return _decode_bytes(raw, charset)
         except urllib.error.HTTPError as exc:
@@ -115,7 +121,16 @@ def fetch_text(
             # Do not retry client errors except Request Timeout (408) and Too Many Requests (429)
             if 400 <= exc.code < 500 and exc.code not in (408, 429):
                 raise
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            if attempt < max_attempts - 1:
+                exc.close()
+        except (
+            urllib.error.URLError,
+            http.client.HTTPException,
+            TimeoutError,
+            OSError,
+            EOFError,
+            zlib.error,
+        ) as exc:
             last_exc = exc
 
         if attempt < max_attempts - 1:
@@ -150,6 +165,7 @@ def normalize_url(url: str) -> str:
             if lower_key.startswith("utm_") or lower_key in _TRACKING_QUERY_KEYS:
                 continue
             filtered_query.append((key, value))
+    filtered_query.sort()
     query = urllib.parse.urlencode(filtered_query, doseq=True)
 
     return urllib.parse.urlunsplit((scheme, netloc, path, query, ""))
@@ -289,13 +305,19 @@ def load_seen_state(path: str) -> dict:
                 if norm_url
                 else str(key)
             )
-            migrated_news[target_key] = {
-                "date": item.get("date", "") if isinstance(item.get("date"), str) else "",
+            candidate_date = (
+                item.get("date", "") if isinstance(item.get("date"), str) else ""
+            )
+            candidate = {
+                "date": candidate_date,
                 "title": (
                     item.get("title", "") if isinstance(item.get("title"), str) else ""
                 ),
                 "url": norm_url or raw_url,
             }
+            existing = migrated_news.get(target_key)
+            if existing is None or candidate_date > existing.get("date", ""):
+                migrated_news[target_key] = candidate
 
     return {
         "schema_version": 2,
@@ -356,10 +378,27 @@ def load_sources_config(path: str) -> dict:
     data = json.loads(content)
     if not isinstance(data, dict):
         raise ValueError("sources config root must be a JSON object")
-    if not isinstance(data.get("news_sources"), list):
+    news_sources = data.get("news_sources")
+    if not isinstance(news_sources, list):
         raise ValueError("sources config must contain a 'news_sources' list")
     if not isinstance(data.get("github_trending"), dict):
         raise ValueError("sources config must contain a 'github_trending' object")
+
+    seen_ids: set[str] = set()
+    for idx, source in enumerate(news_sources):
+        if not isinstance(source, dict):
+            raise ValueError(f"news_sources[{idx}] must be a JSON object")
+        for field in ("id", "url", "type"):
+            val = source.get(field)
+            if not isinstance(val, str) or not val.strip():
+                raise ValueError(
+                    f"news_sources[{idx}] must contain a non-empty string '{field}'"
+                )
+        src_id = source["id"].strip()
+        if src_id in seen_ids:
+            raise ValueError(f"Duplicate news source id: {src_id!r}")
+        seen_ids.add(src_id)
+
     return data
 
 
