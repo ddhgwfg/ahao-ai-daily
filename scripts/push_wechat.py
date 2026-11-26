@@ -48,10 +48,21 @@ def _escape_multiline(value: object) -> str:
     if not normalized:
         return ""
     lines = [_WHITESPACE_RE.sub(" ", line).strip() for line in normalized.split("\n")]
-    non_empty = [html.escape(line, quote=True) for line in lines if line]
+    non_empty = [line for line in lines if line]
     if len(non_empty) <= 1:
-        return non_empty[0] if non_empty else ""
-    return "".join(f'<p class="apg">{line}</p>' for line in non_empty)
+        if not non_empty:
+            return ""
+        single = non_empty[0]
+        escaped = html.escape(single, quote=True)
+        return f'<div class="atip">{escaped}</div>' if single.startswith("💡") else escaped
+    rendered: list[str] = []
+    for line in non_empty:
+        escaped = html.escape(line, quote=True)
+        if line.startswith("💡"):
+            rendered.append(f'<div class="atip">{escaped}</div>')
+        else:
+            rendered.append(f'<p class="apg">{escaped}</p>')
+    return "".join(rendered)
 
 
 def _safe_int(value: object, default: int = 0) -> int:
@@ -183,6 +194,8 @@ _CARD_STYLE_BLOCK = (
     ".ag4{color:#047857;background:#ecfdf5;border:1px solid #a7f3d0}"
     ".am{font-size:14.5px;line-height:1.75;color:#334155;margin:9px 0 11px}"
     ".apg{margin:0 0 8px}.apg:last-child{margin-bottom:0}"
+    ".atip{background:#f8fafc;border-left:3px solid #6366f1;border-radius:0 8px 8px 0;"
+    "padding:7px 10px;margin-top:8px;font-size:13.5px;line-height:1.65;color:#334155}"
     ".af{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;"
     "border-top:1px solid #f1f5f9;padding-top:9px;font-size:12.5px;color:#64748b}"
     ".asrc{font-weight:600;color:#475569}.ahost{color:#94a3b8}"
