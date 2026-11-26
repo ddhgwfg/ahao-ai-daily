@@ -49,7 +49,9 @@ def _escape_multiline(value: object) -> str:
         return ""
     lines = [_WHITESPACE_RE.sub(" ", line).strip() for line in normalized.split("\n")]
     non_empty = [html.escape(line, quote=True) for line in lines if line]
-    return "<br>".join(non_empty)
+    if len(non_empty) <= 1:
+        return non_empty[0] if non_empty else ""
+    return "".join(f'<p class="apg">{line}</p>' for line in non_empty)
 
 
 def _safe_int(value: object, default: int = 0) -> int:
@@ -180,6 +182,7 @@ _CARD_STYLE_BLOCK = (
     ".ag3{color:#475569;background:#f8fafc;border:1px solid #e2e8f0;font-weight:500}"
     ".ag4{color:#047857;background:#ecfdf5;border:1px solid #a7f3d0}"
     ".am{font-size:14.5px;line-height:1.75;color:#334155;margin:9px 0 11px}"
+    ".apg{margin:0 0 8px}.apg:last-child{margin-bottom:0}"
     ".af{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;"
     "border-top:1px solid #f1f5f9;padding-top:9px;font-size:12.5px;color:#64748b}"
     ".asrc{font-weight:600;color:#475569}.ahost{color:#94a3b8}"

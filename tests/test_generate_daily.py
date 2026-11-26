@@ -522,7 +522,7 @@ class TestGenerateDaily(unittest.TestCase):
         self.assertEqual(result, '{"intro": "ok"}')
         self.assertEqual(captured_req["auth"], "Bearer sk-secret999999")
         self.assertEqual(captured_req["body"]["response_format"], {"type": "json_object"})
-        self.assertEqual(captured_req["body"]["temperature"], 0.55)
+        self.assertEqual(captured_req["body"]["temperature"], 0.3)
 
         # 3. Corrupt gzip response raises RetryableAPIError
         with mock.patch(

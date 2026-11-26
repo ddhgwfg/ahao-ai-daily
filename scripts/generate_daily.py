@@ -83,6 +83,16 @@ def _clean_single_line(value: object) -> str:
     return _WHITESPACE_RE.sub(" ", value).strip()
 
 
+def _clean_multiline(value: object) -> str:
+    if not isinstance(value, str):
+        return ""
+    normalized = value.replace("\r\n", "\n").replace("\r", "\n").strip()
+    if not normalized:
+        return ""
+    paragraphs = [_WHITESPACE_RE.sub(" ", line).strip() for line in normalized.split("\n")]
+    return "\n".join(p for p in paragraphs if p)
+
+
 def _safe_int(value: object, default: int = 0) -> int:
     if isinstance(value, bool):
         return default
@@ -621,7 +631,7 @@ def call_deepseek_api(
     payload = {
         "model": model or DEFAULT_MODEL,
         "messages": messages,
-        "temperature": 0.55,
+        "temperature": 0.3,
         "response_format": {"type": "json_object"},
     }
     body_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -824,7 +834,7 @@ def hydrate_and_validate(
             seen_urls.add(norm_url)
 
         title = _clean_single_line(entry.get("title"))
-        summary = _clean_single_line(entry.get("summary"))
+        summary = _clean_multiline(entry.get("summary"))
         tag = _clean_single_line(entry.get("tag")) or "AI动态"
 
         if not title:
@@ -891,7 +901,7 @@ def hydrate_and_validate(
             seen_repos.add(real_repo.lower())
 
         title = _clean_single_line(entry.get("title"))
-        summary = _clean_single_line(entry.get("summary"))
+        summary = _clean_multiline(entry.get("summary"))
         usefulness = _clean_single_line(entry.get("usefulness")) or "偏开发者了解趋势"
 
         if not title:
@@ -1114,7 +1124,7 @@ def render_markdown(daily_doc: dict) -> str:
                 continue
             title = _clean_single_line(item.get("title"))
             tag = _clean_single_line(item.get("tag"))
-            summary = _clean_single_line(item.get("summary"))
+            summary = _clean_multiline(item.get("summary"))
             source = _clean_single_line(item.get("source"))
             url = str(item.get("url") or "").strip()
 
@@ -1122,7 +1132,7 @@ def render_markdown(daily_doc: dict) -> str:
             lines.append(f"### {idx}. {title}{tag_suffix}")
             lines.append("")
             if summary:
-                lines.append(summary)
+                lines.append(summary.replace("\n", "\n\n"))
                 lines.append("")
             meta_parts: list[str] = []
             if source:
@@ -1142,7 +1152,7 @@ def render_markdown(daily_doc: dict) -> str:
                 continue
             title = _clean_single_line(item.get("title"))
             repo = _clean_single_line(item.get("repo"))
-            summary = _clean_single_line(item.get("summary"))
+            summary = _clean_multiline(item.get("summary"))
             usefulness = _clean_single_line(item.get("usefulness"))
             language = _clean_single_line(item.get("language"))
             total_stars = _safe_int(item.get("total_stars"), 0)
@@ -1167,7 +1177,7 @@ def render_markdown(daily_doc: dict) -> str:
                 lines.append("")
 
             if summary:
-                lines.append(summary)
+                lines.append(summary.replace("\n", "\n\n"))
                 lines.append("")
             if url:
                 lines.append(f"🔗 [访问仓库](<{url}>)")
