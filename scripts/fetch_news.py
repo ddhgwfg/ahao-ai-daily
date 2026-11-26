@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, time as dt_time, timedelta, timezone
 import hashlib
 from html.parser import HTMLParser
@@ -11,6 +10,8 @@ import json
 from pathlib import Path
 import re
 import sys
+import threading
+import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 
@@ -683,7 +684,7 @@ def _window_cutoff(today: date, window_hours: int) -> datetime:
 def fetch_source_items(source_cfg: dict, today: date) -> list[dict]:
     """Fetch and parse items for a single configured news source."""
     today_date = _coerce_date(today)
-    feed_xml = fetch_text(source_cfg["url"])
+    feed_xml = fetch_text(source_cfg["url"], timeout=12, retries=1)
     feed_items = parse_feed_xml(feed_xml, source_cfg)
 
     if str(source_cfg.get("type", "")).lower() != "juya_issue":
@@ -706,7 +707,7 @@ def fetch_source_items(source_cfg: dict, today: date) -> list[dict]:
         return []
 
     try:
-        issue_html = fetch_text(latest_issue["url"])
+        issue_html = fetch_text(latest_issue["url"], timeout=12, retries=1)
         extracted = parse_juya_issue_html(issue_html, latest_issue["url"], issue_dt)
     except Exception:
         extracted = []
@@ -1008,8 +1009,9 @@ def fetch_all_sources(
     news_sources: list[dict],
     today: date,
     max_workers: int = 6,
+    total_timeout: float = 45.0,
 ) -> tuple[list[dict], list[str], list[dict]]:
-    """Concurrently fetch all enabled news sources, capturing per-source failures cleanly."""
+    """Concurrently fetch all enabled news sources with a hard wall-clock cap."""
     enabled_sources = [src for src in news_sources if src.get("enabled", True) is True]
     if not enabled_sources:
         return [], [], []
@@ -1017,32 +1019,70 @@ def fetch_all_sources(
     order_index = {
         str(src.get("id") or ""): idx for idx, src in enumerate(enabled_sources)
     }
+    results_lock = threading.Lock()
+    results_by_idx: dict[int, tuple[bool, list[dict] | str]] = {}
+    worker_count = min(max(1, max_workers), len(enabled_sources))
+    semaphore = threading.BoundedSemaphore(worker_count)
+
+    def _run_one(idx: int, src: dict) -> None:
+        with semaphore:
+            try:
+                items = fetch_source_items(src, today)
+                with results_lock:
+                    results_by_idx[idx] = (True, items)
+            except Exception as exc:
+                with results_lock:
+                    results_by_idx[idx] = (False, f"{type(exc).__name__}: {exc}")
+
+    threads: list[tuple[int, dict, threading.Thread]] = []
+    for idx, src in enumerate(enabled_sources):
+        thread = threading.Thread(
+            target=_run_one,
+            args=(idx, src),
+            name=f"fetch-news-{idx}",
+            daemon=True,
+        )
+        thread.start()
+        threads.append((idx, src, thread))
+
+    deadline = time.monotonic() + max(1.0, float(total_timeout))
+    for _, _, thread in threads:
+        remaining = deadline - time.monotonic()
+        if remaining > 0:
+            thread.join(timeout=remaining)
+
     raw_items: list[dict] = []
     ok_sources: list[str] = []
     failed_sources: list[dict] = []
 
-    worker_count = min(max(1, max_workers), len(enabled_sources))
-    with ThreadPoolExecutor(max_workers=worker_count) as executor:
-        future_map = {
-            executor.submit(fetch_source_items, src, today): src
-            for src in enabled_sources
-        }
-        for future in as_completed(future_map):
-            src = future_map[future]
-            src_id = str(src.get("id") or "")
-            src_name = str(src.get("name") or src_id)
-            try:
-                items = future.result()
-                ok_sources.append(src_id)
-                raw_items.extend(items)
-            except Exception as exc:
-                failed_sources.append(
-                    {
-                        "id": src_id,
-                        "name": src_name,
-                        "error": f"{type(exc).__name__}: {exc}",
-                    }
-                )
+    with results_lock:
+        snapshot = dict(results_by_idx)
+
+    for idx, src, _ in threads:
+        src_id = str(src.get("id") or "")
+        src_name = str(src.get("name") or src_id)
+        outcome = snapshot.get(idx)
+        if outcome is None:
+            failed_sources.append(
+                {
+                    "id": src_id,
+                    "name": src_name,
+                    "error": f"TimeoutError: Source fetch timed out after {int(total_timeout)}s",
+                }
+            )
+            continue
+        ok, payload = outcome
+        if ok:
+            ok_sources.append(src_id)
+            raw_items.extend(payload)  # type: ignore[arg-type]
+        else:
+            failed_sources.append(
+                {
+                    "id": src_id,
+                    "name": src_name,
+                    "error": str(payload),
+                }
+            )
 
     ok_sources.sort(key=lambda sid: order_index.get(sid, 0))
     failed_sources.sort(key=lambda entry: order_index.get(entry["id"], 0))

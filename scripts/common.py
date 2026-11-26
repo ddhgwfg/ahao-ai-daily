@@ -105,12 +105,33 @@ def fetch_text(
 
     max_attempts = max(0, retries) + 1
     last_exc: Exception | None = None
+    max_read_bytes = 12 * 1024 * 1024
+    read_chunk_size = 65536
 
     for attempt in range(max_attempts):
         req = urllib.request.Request(url, headers=merged_headers)
+        attempt_deadline = time.monotonic() + max(timeout, 5) + 10
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                raw = resp.read()
+                chunks: list[bytes] = []
+                total_bytes = 0
+                while True:
+                    if time.monotonic() > attempt_deadline:
+                        raise TimeoutError(f"Response read exceeded total deadline for {url}")
+                    try:
+                        chunk = resp.read(read_chunk_size)
+                    except TypeError:
+                        chunk = resp.read()
+                        if chunk:
+                            chunks.append(chunk)
+                        break
+                    if not chunk:
+                        break
+                    total_bytes += len(chunk)
+                    if total_bytes > max_read_bytes:
+                        raise ValueError(f"Response exceeded {max_read_bytes} bytes limit for {url}")
+                    chunks.append(chunk)
+                raw = b"".join(chunks)
                 content_encoding = (resp.headers.get("Content-Encoding") or "").lower()
                 if "gzip" in content_encoding and raw and raw.startswith(b"\x1f\x8b"):
                     raw = gzip.decompress(raw)

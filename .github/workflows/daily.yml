@@ -38,6 +38,7 @@ jobs:
           echo "today=$(TZ=Asia/Shanghai date +%F)" >> "$GITHUB_OUTPUT"
 
       - name: Fetch AI news candidates
+        timeout-minutes: 2
         run: |
           python3 scripts/fetch_news.py \
             --date "${{ steps.dates.outputs.today }}" \
@@ -47,6 +48,7 @@ jobs:
             --meta-out source_meta.json
 
       - name: Fetch GitHub Trending candidates
+        timeout-minutes: 2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -58,6 +60,7 @@ jobs:
             --meta-out trending_meta.json
 
       - name: Generate daily briefing via DeepSeek
+        timeout-minutes: 5
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
