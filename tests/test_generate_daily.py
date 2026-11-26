@@ -22,10 +22,12 @@ if str(SCRIPTS_DIR) not in sys.path:
 import generate_daily  # noqa: E402
 
 
-VALID_SUMMARY = (
-    "这是一个面向普通人的大白话测试总结，用三到四句话把核心变化、为什么值得关注、"
-    "以及普通人怎么零门槛上手体验全部讲清楚，字数稳稳落在九十到一百六十字的舒适区间里。"
+VALID_FACTS = (
+    "该公司正式发布新一代多模态推理模型，支持文本、图像与音频联合输入，API 定价下调 30%。"
+    "官方公布的基准测试中，该模型在工具调用与代码评测中均较上一代提升超过 15 个百分点。"
 )
+VALID_TAKEAWAY = "普通用户可以直接在网页端免费体验基础版，重度调用 API 的成本也会明显下降。"
+VALID_SUMMARY = f"{VALID_FACTS}\n💡 {VALID_TAKEAWAY}"
 
 
 def _make_news_candidates(count: int = 10) -> list[dict]:
@@ -64,7 +66,10 @@ def _make_model_payload(
     news_ids: list[str],
     trending_ids: list[str],
     *,
-    summary: str = VALID_SUMMARY,
+    facts: str = VALID_FACTS,
+    takeaway: str = VALID_TAKEAWAY,
+    tag: str = "新模型",
+    usefulness: str = "普通人可直接用",
     intro: str = "今天重点看大模型推理提速与本地开源 AI 助手爆火。",
 ) -> dict:
     return {
@@ -73,8 +78,9 @@ def _make_model_payload(
             {
                 "id": nid,
                 "title": f"中文短标题 {nid}",
-                "summary": summary,
-                "tag": "新模型",
+                "facts": facts,
+                "takeaway": takeaway,
+                "tag": tag,
             }
             for nid in news_ids
         ],
@@ -82,8 +88,9 @@ def _make_model_payload(
             {
                 "id": gid,
                 "title": f"热榜解读 {gid}",
-                "summary": summary,
-                "usefulness": "普通人可直接用",
+                "facts": facts,
+                "takeaway": takeaway,
+                "usefulness": usefulness,
             }
             for gid in trending_ids
         ],
@@ -137,7 +144,8 @@ class TestGenerateDaily(unittest.TestCase):
                 {
                     "id": "N1",
                     "title": "模型改写的新闻标题 1",
-                    "summary": VALID_SUMMARY,
+                    "facts": VALID_FACTS,
+                    "takeaway": f"💡 {VALID_TAKEAWAY}",
                     "tag": "新模型",
                     "url": "https://evil.fake/hallucinated-url",
                     "source": "Fake Source",
@@ -146,21 +154,24 @@ class TestGenerateDaily(unittest.TestCase):
                 {
                     "id": "N99",
                     "title": "编造的不存在新闻",
-                    "summary": VALID_SUMMARY,
+                    "facts": VALID_FACTS,
+                    "takeaway": VALID_TAKEAWAY,
                     "tag": "行业",
                     "url": "https://evil.fake/n99",
                 },
                 {
                     "id": "N1",
                     "title": "重复的 N1",
-                    "summary": VALID_SUMMARY,
+                    "facts": VALID_FACTS,
+                    "takeaway": VALID_TAKEAWAY,
                     "tag": "新模型",
                 },
                 *[
                     {
                         "id": f"N{i}",
                         "title": f"新闻标题 {i}",
-                        "summary": VALID_SUMMARY,
+                        "facts": VALID_FACTS,
+                        "takeaway": VALID_TAKEAWAY,
                         "tag": "产品",
                     }
                     for i in range(2, 7)
@@ -170,7 +181,8 @@ class TestGenerateDaily(unittest.TestCase):
                 {
                     "id": "G1",
                     "title": "热榜项目 1",
-                    "summary": VALID_SUMMARY,
+                    "facts": VALID_FACTS,
+                    "takeaway": VALID_TAKEAWAY,
                     "usefulness": "普通人可直接用",
                     "repo": "fake/forged-repo",
                     "url": "https://github.com/fake/forged-repo",
@@ -181,20 +193,23 @@ class TestGenerateDaily(unittest.TestCase):
                 {
                     "id": "G1",
                     "title": "重复的 G1",
-                    "summary": VALID_SUMMARY,
+                    "facts": VALID_FACTS,
+                    "takeaway": VALID_TAKEAWAY,
                     "usefulness": "普通人可直接用",
                 },
                 {
                     "id": "G99",
                     "title": "编造的 G99",
-                    "summary": VALID_SUMMARY,
+                    "facts": VALID_FACTS,
+                    "takeaway": VALID_TAKEAWAY,
                     "usefulness": "偏开发者了解趋势",
                 },
                 *[
                     {
                         "id": f"G{i}",
                         "title": f"热榜项目 {i}",
-                        "summary": VALID_SUMMARY,
+                        "facts": VALID_FACTS,
+                        "takeaway": VALID_TAKEAWAY,
                         "usefulness": "偏开发者了解趋势",
                     }
                     for i in range(2, 5)
@@ -231,6 +246,10 @@ class TestGenerateDaily(unittest.TestCase):
         self.assertEqual(first_news["url"], "https://news.example.com/article-1")
         self.assertEqual(first_news["source"], "Source 1")
         self.assertEqual(first_news["published_at"], "2026-11-26T01:00:00Z")
+        self.assertEqual(first_news["facts"], VALID_FACTS)
+        # Leading 💡 in model takeaway is normalized away cleanly
+        self.assertEqual(first_news["takeaway"], VALID_TAKEAWAY)
+        self.assertEqual(first_news["summary"], f"{VALID_FACTS}\n💡 {VALID_TAKEAWAY}")
 
         first_repo = doc["github_trending"][0]
         self.assertEqual(first_repo["repo"], "owner1/project-1")
@@ -367,37 +386,57 @@ class TestGenerateDaily(unittest.TestCase):
         self.assertTrue(any("N99" in err for err in errors))
         self.assertTrue(any("N1" in err for err in errors))
 
-        # 2. Summary too short (< 45 chars)
-        short_summary = _make_model_payload(
+        # 2. Facts too short (< 35 chars)
+        short_facts = _make_model_payload(
             ["N1", "N2", "N3", "N4", "N5", "N6"],
             ["G1", "G2", "G3", "G4"],
-            summary="太短了，只有十几个字。",
+            facts="太短了，只有十几个字。",
         )
         doc, errors = generate_daily.hydrate_and_validate(
-            json.dumps(short_summary, ensure_ascii=False),
+            json.dumps(short_facts, ensure_ascii=False),
             news_cands,
             trending_cands,
             "2026-11-26",
             {},
         )
         self.assertIsNone(doc)
-        self.assertTrue(any("summary" in err for err in errors))
+        self.assertTrue(any("facts" in err for err in errors))
 
-        # 3. Summary too long (> 280 chars)
-        long_summary = _make_model_payload(
+        # 3. Missing takeaway, invalid tag, and invalid usefulness are strictly rejected
+        bad_schema = _make_model_payload(
             ["N1", "N2", "N3", "N4", "N5", "N6"],
             ["G1", "G2", "G3", "G4"],
-            summary="超长总结" * 80,
+            takeaway="",
+            tag="随便编的标签",
+            usefulness="随便填的程度",
         )
         doc, errors = generate_daily.hydrate_and_validate(
-            json.dumps(long_summary, ensure_ascii=False),
+            json.dumps(bad_schema, ensure_ascii=False),
             news_cands,
             trending_cands,
             "2026-11-26",
             {},
         )
         self.assertIsNone(doc)
-        self.assertTrue(errors)
+        self.assertTrue(any("takeaway" in err for err in errors))
+        self.assertTrue(any("tag=" in err for err in errors))
+        self.assertTrue(any("usefulness=" in err for err in errors))
+
+        # 4. Facts too long (> 240 chars)
+        long_facts = _make_model_payload(
+            ["N1", "N2", "N3", "N4", "N5", "N6"],
+            ["G1", "G2", "G3", "G4"],
+            facts="超长客观新闻内容" * 40,
+        )
+        doc, errors = generate_daily.hydrate_and_validate(
+            json.dumps(long_facts, ensure_ascii=False),
+            news_cands,
+            trending_cands,
+            "2026-11-26",
+            {},
+        )
+        self.assertIsNone(doc)
+        self.assertTrue(any("facts" in err for err in errors))
 
     def test_degraded_boundary_matrix_and_zero_api_calls_when_insufficient(self) -> None:
         # (4, 3): scarce_both, allows headroom (e.g. 3 news + 2 trending = 5)
@@ -776,7 +815,8 @@ class TestGenerateDaily(unittest.TestCase):
         self.assertIn("acme/smart-notes", md)
         self.assertIn("[访问仓库](<https://github.com/acme/smart-notes>)", md)
         self.assertIn("510", md)
-        self.assertIn(VALID_SUMMARY, md)
+        self.assertIn(VALID_FACTS, md)
+        self.assertIn(f"\n\n💡 {VALID_TAKEAWAY}", md)
         self.assertIn("部分资讯源今日临时超时", md)
 
     def test_build_messages_includes_candidates_date_seen_and_consistent_quota(self) -> None:
@@ -815,6 +855,48 @@ class TestGenerateDaily(unittest.TestCase):
         self.assertIn("3~4 条", combined)
         self.assertIn("2~3 条", combined)
         self.assertIn("5~7 条", combined)
+
+    def test_reasoner_model_payload_and_usage_tracking(self) -> None:
+        captured_bodies: list[dict] = []
+        valid_payload = _make_model_payload(
+            ["N1", "N2", "N3", "N4", "N5", "N6"],
+            ["G1", "G2", "G3", "G4"],
+        )
+
+        def _fake_urlopen(req, timeout=120):
+            body = json.loads(req.data.decode("utf-8"))
+            captured_bodies.append(body)
+            resp_obj = {
+                "choices": [
+                    {"message": {"content": json.dumps(valid_payload, ensure_ascii=False)}}
+                ],
+                "usage": {
+                    "prompt_tokens": 1200,
+                    "completion_tokens": 450,
+                    "total_tokens": 1650,
+                },
+            }
+            return _FakeHTTPResponse(json.dumps(resp_obj, ensure_ascii=False).encode("utf-8"))
+
+        with mock.patch("urllib.request.urlopen", side_effect=_fake_urlopen):
+            doc = generate_daily.generate_daily_briefing(
+                date_str="2026-11-26",
+                news_candidates=_make_news_candidates(8),
+                trending_candidates=_make_trending_candidates(6),
+                seen_state={"schema_version": 2, "news_items": {}, "trending_repos": {}},
+                template_path=str(ROOT_DIR / "prompt.template.md"),
+                api_key="sk-test-reasoner",
+                model="deepseek-reasoner",
+            )
+
+        self.assertEqual(len(captured_bodies), 1)
+        self.assertEqual(captured_bodies[0]["model"], "deepseek-reasoner")
+        self.assertNotIn("temperature", captured_bodies[0])
+        self.assertEqual(captured_bodies[0]["max_tokens"], generate_daily.REASONER_MAX_TOKENS)
+        self.assertEqual(
+            doc["meta"]["usage"],
+            {"prompt_tokens": 1200, "completion_tokens": 450, "total_tokens": 1650},
+        )
 
 
 if __name__ == "__main__":

@@ -222,10 +222,61 @@ def _render_section_header(title: str, count: int, accent_color: str, badge_bg: 
     )
 
 
+def _strip_tip_prefix(value: object) -> str:
+    cleaned = _clean_single_line(value)
+    while cleaned.startswith("💡"):
+        cleaned = cleaned[1:].lstrip(" ：:-—\t ")
+    return cleaned
+
+
+def _render_item_body_html(item: dict) -> str:
+    raw_facts = item.get("facts")
+    raw_takeaway = item.get("takeaway")
+    facts_str = raw_facts if isinstance(raw_facts, str) else ""
+    takeaway_clean = _strip_tip_prefix(raw_takeaway)
+
+    if facts_str.strip() or takeaway_clean:
+        rendered: list[str] = []
+        if facts_str.strip():
+            normalized = facts_str.replace("\r\n", "\n").replace("\r", "\n").strip()
+            lines = [_WHITESPACE_RE.sub(" ", line).strip() for line in normalized.split("\n")]
+            for line in lines:
+                if line:
+                    rendered.append(f'<p class="apg">{html.escape(line, quote=True)}</p>')
+        if takeaway_clean:
+            rendered.append(f'<div class="atip">💡 {html.escape(takeaway_clean, quote=True)}</div>')
+        return "".join(rendered)
+    return _escape_multiline(item.get("summary"))
+
+
+def render_alert_html(title: str, message: str, url: str = "") -> str:
+    """Render a compact WeChat failure-alert card HTML."""
+    title_html = _escape(title) or "⚠️ 阿浩的AI日报运行异常"
+    msg_html = _escape_multiline(message) or "今日日报流程执行失败，请前往 GitHub Actions 查看日志。"
+    raw_url = str(url or "").strip()
+    link_html = ""
+    if _is_safe_http_url(raw_url):
+        safe_href = html.escape(raw_url, quote=True)
+        link_html = (
+            f'<div style="margin-top:12px;padding-top:10px;border-top:1px solid #fee2e2">'
+            f'<a href="{safe_href}" target="_blank" rel="noopener noreferrer" '
+            f'style="color:#b91c1c;font-weight:700;text-decoration:none">查看 GitHub Actions 运行日志 →</a></div>'
+        )
+    return (
+        '<div style="background:#f5f7fa;padding:14px 12px;font-family:-apple-system,BlinkMacSystemFont,'
+        "'PingFang SC','Microsoft YaHei',sans-serif;color:#1f2937\">"
+        '<div style="max-width:600px;margin:0 auto;background:#fff;border:1px solid #fecaca;'
+        'border-left:4px solid #dc2626;border-radius:12px;padding:16px">'
+        f'<div style="font-size:16px;font-weight:700;color:#991b1b;margin-bottom:8px">{title_html}</div>'
+        f'<div style="font-size:14px;line-height:1.7;color:#334155">{msg_html}</div>'
+        f"{link_html}</div></div>"
+    )
+
+
 def _render_news_card(idx: int, item: dict) -> str:
     title_html = _escape(item.get("title")) or "未命名资讯"
     tag_html = _escape(item.get("tag"))
-    summary_html = _escape_multiline(item.get("summary"))
+    summary_html = _render_item_body_html(item)
     source_html = _escape(item.get("source"))
     raw_url = str(item.get("url") or "").strip()
     has_safe_url = _is_safe_http_url(raw_url)
@@ -260,7 +311,7 @@ def _render_trending_card(idx: int, item: dict) -> str:
     language_html = _escape(item.get("language"))
     usefulness_raw = _clean_single_line(item.get("usefulness"))
     usefulness_html = html.escape(usefulness_raw, quote=True)
-    summary_html = _escape_multiline(item.get("summary"))
+    summary_html = _render_item_body_html(item)
     stars_today = _safe_int(item.get("stars_today"), 0)
     total_stars = _safe_int(item.get("total_stars"), 0)
     raw_url = str(item.get("url") or "").strip()
@@ -528,9 +579,24 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--json",
-        required=True,
+        default=None,
         dest="json_path",
         help="Path to structured daily briefing JSON (briefings/YYYY-MM-DD.json).",
+    )
+    parser.add_argument(
+        "--alert-title",
+        default=None,
+        help="Alert notification title (enables failure-alert mode without --json).",
+    )
+    parser.add_argument(
+        "--alert-message",
+        default=None,
+        help="Alert notification message body (enables failure-alert mode without --json).",
+    )
+    parser.add_argument(
+        "--alert-url",
+        default=None,
+        help="Optional http/https link (e.g. GitHub Actions run URL) for failure-alert mode.",
     )
     parser.add_argument(
         "--title",
@@ -559,31 +625,45 @@ def main(argv: list[str] | None = None) -> int:
     parser = _build_arg_parser()
     args = parser.parse_args(argv)
 
-    input_path = Path(args.json_path)
-    if not input_path.exists():
-        print(f"ERROR: briefing JSON not found: {input_path}", file=sys.stderr)
-        return 2
+    is_alert_mode = bool(args.alert_title or args.alert_message)
+    if is_alert_mode:
+        title = _clean_single_line(args.alert_title) or _clean_single_line(args.title) or "⚠️ 阿浩的AI日报运行异常"
+        message = (args.alert_message or "").strip() or "今日日报任务执行失败，请查看 GitHub Actions 日志。"
+        html_fragment = render_alert_html(title, message, args.alert_url or "")
+        if args.preview_out:
+            _write_text_atomic(args.preview_out, html_fragment)
+            print(f"preview_out={args.preview_out} preview_chars={len(html_fragment)}")
+        print(f"alert=true title={title} html_chars={len(html_fragment)}")
+    else:
+        if not args.json_path:
+            print("ERROR: --json is required unless using --alert-title/--alert-message", file=sys.stderr)
+            return 2
 
-    try:
-        raw_text = input_path.read_text(encoding="utf-8")
-        daily_doc = json.loads(raw_text)
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-        print(f"ERROR: failed to read briefing JSON: {exc}", file=sys.stderr)
-        return 2
+        input_path = Path(args.json_path)
+        if not input_path.exists():
+            print(f"ERROR: briefing JSON not found: {input_path}", file=sys.stderr)
+            return 2
 
-    if not isinstance(daily_doc, dict):
-        print("ERROR: briefing JSON root must be an object", file=sys.stderr)
-        return 2
+        try:
+            raw_text = input_path.read_text(encoding="utf-8")
+            daily_doc = json.loads(raw_text)
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            print(f"ERROR: failed to read briefing JSON: {exc}", file=sys.stderr)
+            return 2
 
-    title = _clean_single_line(args.title) or build_push_title(daily_doc)
-    html_fragment = render_wechat_html(daily_doc)
+        if not isinstance(daily_doc, dict):
+            print("ERROR: briefing JSON root must be an object", file=sys.stderr)
+            return 2
 
-    if args.preview_out:
-        standalone_html = render_preview_document(daily_doc, title=title)
-        _write_text_atomic(args.preview_out, standalone_html)
-        print(f"preview_out={args.preview_out} preview_chars={len(standalone_html)}")
+        title = _clean_single_line(args.title) or build_push_title(daily_doc)
+        html_fragment = render_wechat_html(daily_doc)
 
-    print(f"title={title} html_chars={len(html_fragment)}")
+        if args.preview_out:
+            standalone_html = render_preview_document(daily_doc, title=title)
+            _write_text_atomic(args.preview_out, standalone_html)
+            print(f"preview_out={args.preview_out} preview_chars={len(standalone_html)}")
+
+        print(f"title={title} html_chars={len(html_fragment)}")
 
     if args.dry_run:
         print("OK: dry-run mode, skipped PushPlus delivery")

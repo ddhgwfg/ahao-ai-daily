@@ -1095,6 +1095,80 @@ class TestFetchNews(unittest.TestCase):
         self.assertEqual(raw_items[1]["url"], "https://example.com/edge-engine")
         self.assertIn("内存占用降低 50%", raw_items[1]["summary"])
 
+    def test_enrich_short_summaries_extracts_article_body_and_skips_long_or_social(
+        self,
+    ) -> None:
+        article_html = """<!DOCTYPE html>
+        <html>
+          <head><title>Article</title><style>.x{color:red}</style></head>
+          <body>
+            <header><p>顶部导航栏文字不应该被抓取进新闻正文摘要里面。</p></header>
+            <article>
+              <p>智谱与合作团队今日正式开源视频生成模型 CogVideo-Pro，总参数 180 亿，支持 1080p 30 秒带声视频输出。</p>
+              <p>官方测算显示，单秒推理成本低至 0.07 美元，约合人民币 5 毛钱，权重采用 Apache 2.0 协议开放商用。</p>
+            </article>
+            <footer><p>版权所有文本不应该混入正文摘要。</p></footer>
+          </body>
+        </html>
+        """
+        candidates = [
+            {
+                "id": "N1",
+                "title": "国产开源视频模型每秒5毛",
+                "url": "https://www.qbitai.com/2026/11/video-model.html",
+                "source": "量子位",
+                "lang": "zh",
+                "published_at": "2026-11-26T05:00:00Z",
+                "summary": "成本低到每秒5毛，还能30秒一镜到底。",
+            },
+            {
+                "id": "N2",
+                "title": "社交媒体链接应跳过补抓",
+                "url": "https://x.com/openai/status/12345",
+                "source": "Hacker News",
+                "lang": "en",
+                "published_at": "2026-11-26T04:00:00Z",
+                "summary": "Short tweet summary.",
+            },
+            {
+                "id": "N3",
+                "title": "摘要已经足够长无需重抓",
+                "url": "https://blog.google/technology/ai/long-summary/",
+                "source": "Google AI Blog",
+                "lang": "en",
+                "published_at": "2026-11-26T03:00:00Z",
+                "summary": "A" * 160,
+            },
+            {
+                "id": "N4",
+                "title": "抓取失败时保留原摘要",
+                "url": "https://example.com/fail-403",
+                "source": "Example",
+                "lang": "en",
+                "published_at": "2026-11-26T02:00:00Z",
+                "summary": "Original short summary.",
+            },
+        ]
+        fetched_urls: list[str] = []
+
+        def fake_fetch(url: str, **kwargs) -> str:
+            fetched_urls.append(url)
+            if "qbitai.com" in url:
+                return article_html
+            raise TimeoutError("403 blocked")
+
+        with mock.patch.object(fetch_news, "fetch_text", side_effect=fake_fetch):
+            out, count = fetch_news.enrich_short_summaries(candidates, total_timeout=5.0)
+
+        self.assertEqual(count, 1)
+        self.assertIn("https://www.qbitai.com/2026/11/video-model.html", fetched_urls)
+        self.assertNotIn("https://x.com/openai/status/12345", fetched_urls)
+        self.assertNotIn("https://blog.google/technology/ai/long-summary/", fetched_urls)
+        self.assertIn("CogVideo-Pro", out[0]["summary"])
+        self.assertIn("Apache 2.0", out[0]["summary"])
+        self.assertNotIn("顶部导航栏文字", out[0]["summary"])
+        self.assertEqual(out[3]["summary"], "Original short summary.")
+
 
 if __name__ == "__main__":
     unittest.main()

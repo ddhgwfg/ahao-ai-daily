@@ -37,6 +37,23 @@ MIN_CANDIDATES_FOR_PRIMARY_WINDOW = 15
 DEFAULT_SOURCE_QUOTA = 8
 MAX_SUMMARY_LEN = 650
 MAX_TITLE_LEN = 240
+SHORT_SUMMARY_THRESHOLD = 120
+MAX_SHORT_SUMMARY_ENRICH = 8
+ENRICH_HTML_MAX_BYTES = 262144
+ENRICH_TOTAL_TIMEOUT = 12.0
+_SKIP_ENRICH_HOSTS = frozenset(
+    {
+        "x.com",
+        "twitter.com",
+        "t.co",
+        "youtube.com",
+        "youtu.be",
+        "reddit.com",
+        "news.ycombinator.com",
+        "mp.weixin.qq.com",
+        "github.com",
+    }
+)
 
 _XML_ILLEGAL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 _WHITESPACE_RE = re.compile(r"\s+")
@@ -702,8 +719,8 @@ def fetch_source_items(source_cfg: dict, today: date) -> list[dict]:
 
     latest_issue = max(feed_items, key=_sort_key)
     issue_dt = parse_pub_date(latest_issue.get("published_at", ""))
-    cutoff_48h = _window_cutoff(today_date, PRIMARY_WINDOW_HOURS)
-    if issue_dt is not None and issue_dt < cutoff_48h:
+    cutoff_relaxed = _window_cutoff(today_date, RELAXED_WINDOW_HOURS)
+    if issue_dt is not None and issue_dt < cutoff_relaxed:
         return []
 
     try:
@@ -1089,6 +1106,185 @@ def fetch_all_sources(
     return raw_items, ok_sources, failed_sources
 
 
+class _ArticleParagraphExtractor(HTMLParser):
+    """Lightweight stdlib HTML paragraph extractor preferring <article>/<main> text."""
+
+    _IGNORE_TAGS = frozenset(
+        {"script", "style", "noscript", "nav", "header", "footer", "aside", "form", "svg"}
+    )
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self._ignore_depth = 0
+        self._main_depth = 0
+        self._in_p = False
+        self._p_in_main = False
+        self._buf: list[str] = []
+        self.main_paragraphs: list[str] = []
+        self.all_paragraphs: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        lower = tag.lower()
+        if lower in self._IGNORE_TAGS:
+            self._ignore_depth += 1
+            return
+        if self._ignore_depth > 0:
+            return
+        if lower in ("article", "main"):
+            self._main_depth += 1
+        elif lower == "p" and not self._in_p:
+            self._in_p = True
+            self._p_in_main = self._main_depth > 0
+            self._buf = []
+
+    def handle_endtag(self, tag: str) -> None:
+        lower = tag.lower()
+        if lower in self._IGNORE_TAGS:
+            if self._ignore_depth > 0:
+                self._ignore_depth -= 1
+            return
+        if self._ignore_depth > 0:
+            return
+        if lower in ("article", "main") and self._main_depth > 0:
+            self._main_depth -= 1
+        elif lower == "p" and self._in_p:
+            text = _WHITESPACE_RE.sub(" ", "".join(self._buf)).strip()
+            if len(text) >= 20:
+                self.all_paragraphs.append(text)
+                if self._p_in_main:
+                    self.main_paragraphs.append(text)
+            self._in_p = False
+            self._p_in_main = False
+            self._buf = []
+
+    def handle_data(self, data: str) -> None:
+        if self._ignore_depth == 0 and self._in_p:
+            self._buf.append(data)
+
+
+def extract_article_excerpt(html_text: str, max_chars: int = MAX_SUMMARY_LEN) -> str:
+    """Extract a clean leading body excerpt from an article HTML page."""
+    if not isinstance(html_text, str) or not html_text.strip():
+        return ""
+    parser = _ArticleParagraphExtractor()
+    try:
+        parser.feed(html_text[:ENRICH_HTML_MAX_BYTES])
+        parser.close()
+    except Exception:
+        return ""
+
+    paragraphs = parser.main_paragraphs if parser.main_paragraphs else parser.all_paragraphs
+    if not paragraphs:
+        return ""
+
+    parts: list[str] = []
+    total = 0
+    for para in paragraphs:
+        if para in parts:
+            continue
+        sep = 1 if parts else 0
+        if total + sep + len(para) <= max_chars:
+            parts.append(para)
+            total += sep + len(para)
+        else:
+            remaining = max_chars - total - sep
+            if remaining >= 40:
+                parts.append(para[: remaining - 1].rstrip() + "…")
+            break
+    return " ".join(parts).strip()
+
+
+def _should_enrich_url(url: str) -> bool:
+    if not isinstance(url, str) or not url.strip():
+        return False
+    parsed = urllib.parse.urlsplit(url.strip())
+    if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc:
+        return False
+    host = (parsed.hostname or "").lower()
+    if host.startswith("www.") and len(host) > 4:
+        host = host[4:]
+    if host in _SKIP_ENRICH_HOSTS or any(
+        host.endswith("." + blocked) for blocked in _SKIP_ENRICH_HOSTS
+    ):
+        return False
+    return True
+
+
+def enrich_short_summaries(
+    candidates: list[dict],
+    *,
+    short_threshold: int = SHORT_SUMMARY_THRESHOLD,
+    max_enrich: int = MAX_SHORT_SUMMARY_ENRICH,
+    max_chars: int = MAX_SUMMARY_LEN,
+    per_request_timeout: int = 6,
+    total_timeout: float = ENRICH_TOTAL_TIMEOUT,
+    max_workers: int = 4,
+) -> tuple[list[dict], int]:
+    """Best-effort concurrent body-excerpt enrichment for short RSS summaries."""
+    enriched = [dict(item) for item in candidates]
+    targets: list[tuple[int, str, str]] = []
+    for idx, item in enumerate(enriched):
+        summary = str(item.get("summary") or "").strip()
+        url = str(item.get("url") or "").strip()
+        if len(summary) < short_threshold and _should_enrich_url(url):
+            targets.append((idx, url, summary))
+            if len(targets) >= max(0, int(max_enrich)):
+                break
+
+    if not targets:
+        return enriched, 0
+
+    results_lock = threading.Lock()
+    excerpts_by_idx: dict[int, str] = {}
+    worker_count = min(max(1, int(max_workers)), len(targets))
+    semaphore = threading.BoundedSemaphore(worker_count)
+
+    def _run_one(idx: int, url: str) -> None:
+        with semaphore:
+            try:
+                page_html = fetch_text(
+                    url,
+                    timeout=per_request_timeout,
+                    retries=0,
+                    max_bytes=ENRICH_HTML_MAX_BYTES,
+                )
+                excerpt = extract_article_excerpt(page_html, max_chars=max_chars)
+                if excerpt:
+                    with results_lock:
+                        excerpts_by_idx[idx] = excerpt
+            except Exception:
+                return
+
+    threads: list[threading.Thread] = []
+    for idx, url, _ in targets:
+        thread = threading.Thread(
+            target=_run_one,
+            args=(idx, url),
+            name=f"enrich-summary-{idx}",
+            daemon=True,
+        )
+        thread.start()
+        threads.append(thread)
+
+    deadline = time.monotonic() + max(1.0, float(total_timeout))
+    for thread in threads:
+        remaining = deadline - time.monotonic()
+        if remaining > 0:
+            thread.join(timeout=remaining)
+
+    with results_lock:
+        snapshot = dict(excerpts_by_idx)
+
+    enriched_count = 0
+    for idx, _, orig_summary in targets:
+        excerpt = snapshot.get(idx, "")
+        if len(excerpt) >= max(80, len(orig_summary) + 30):
+            enriched[idx]["summary"] = excerpt
+            enriched_count += 1
+
+    return enriched, enriched_count
+
+
 def _write_json(path: str, payload: object) -> None:
     target = Path(path)
     if str(target.parent):
@@ -1159,6 +1355,7 @@ def main(argv: list[str] | None = None) -> int:
         seen_state=seen_state,
         max_total=args.max_total,
     )
+    candidates, enriched_count = enrich_short_summaries(candidates)
 
     meta_payload = {
         "date": target_date.isoformat(),
@@ -1167,6 +1364,7 @@ def main(argv: list[str] | None = None) -> int:
         "window_hours": select_meta["window_hours"],
         "candidate_count": select_meta["candidate_count"],
         "raw_count": len(raw_items),
+        "enriched_short_summaries": enriched_count,
         "by_source": select_meta["by_source"],
     }
 

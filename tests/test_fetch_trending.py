@@ -952,6 +952,34 @@ Regular paragraph after inline backticks stays visible.
             self.assertEqual(len(candidates_out), 6)
             self.assertNotIn("org/cooled-fb", [c["repo"] for c in candidates_out])
 
+    def test_enrich_with_readmes_enforces_wall_clock_total_timeout(self) -> None:
+        import time as _time
+
+        candidates = [
+            {"id": "G1", "repo": "fast/repo"},
+            {"id": "G2", "repo": "hang/repo"},
+        ]
+
+        def fake_readme(repo: str, max_chars: int = 1000) -> str:
+            if repo == "fast/repo":
+                return "Fast README excerpt."
+            _time.sleep(3.0)
+            return "Too late"
+
+        start = _time.monotonic()
+        with mock.patch.object(fetch_trending, "fetch_readme_excerpt", side_effect=fake_readme):
+            enriched, attempted, fetched = fetch_trending.enrich_with_readmes(
+                candidates,
+                max_readme_fetch=2,
+                total_timeout=1.0,
+            )
+        elapsed = _time.monotonic() - start
+        self.assertLess(elapsed, 2.2)
+        self.assertEqual(attempted, 2)
+        self.assertEqual(fetched, 1)
+        self.assertEqual(enriched[0]["readme_excerpt"], "Fast README excerpt.")
+        self.assertEqual(enriched[1]["readme_excerpt"], "")
+
 
 if __name__ == "__main__":
     unittest.main()

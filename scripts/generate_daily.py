@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -37,10 +38,24 @@ DEFAULT_MAX_RETRIES = 2
 BASE_RETRY_BACKOFF_SECONDS = 1.0
 MAX_RETRY_BACKOFF_SECONDS = 30.0
 
+DEFAULT_MAX_TOKENS = 4096
+REASONER_MAX_TOKENS = 8192
+
 MIN_SUMMARY_LEN = 45
 MAX_SUMMARY_LEN = 280
+MIN_FACTS_LEN = 35
+MAX_FACTS_LEN = 240
+MIN_TAKEAWAY_LEN = 12
+MAX_TAKEAWAY_LEN = 90
 MAX_INTRO_LEN = 80
 MAX_TITLE_LEN = 60
+
+ALLOWED_NEWS_TAGS = ("新模型", "产品", "行业", "开源", "工具", "研究")
+ALLOWED_TRENDING_USEFULNESS = ("普通人可直接用", "偏开发者了解趋势")
+_ALLOWED_NEWS_TAGS_SET = frozenset(ALLOWED_NEWS_TAGS)
+_ALLOWED_TRENDING_USEFULNESS_SET = frozenset(ALLOWED_TRENDING_USEFULNESS)
+
+_LAST_CALL_USAGE_LOCAL = threading.local()
 NORMAL_MIN_NEWS = 4
 NORMAL_MAX_NEWS = 8
 NORMAL_MIN_TRENDING = 3
@@ -609,6 +624,36 @@ def build_messages(
     ]
 
 
+def _is_reasoner_model(model: str) -> bool:
+    return "reasoner" in (model or "").strip().lower()
+
+
+def _strip_takeaway_prefix(text: str) -> str:
+    cleaned = _clean_single_line(text)
+    while cleaned.startswith("💡"):
+        cleaned = cleaned[1:].lstrip(" ：:-—\t ")
+    return cleaned
+
+
+def _extract_usage(data: dict) -> dict[str, int] | None:
+    raw_usage = data.get("usage")
+    if not isinstance(raw_usage, dict):
+        return None
+    prompt_tokens = _safe_int(raw_usage.get("prompt_tokens"), -1)
+    completion_tokens = _safe_int(raw_usage.get("completion_tokens"), -1)
+    total_tokens = _safe_int(raw_usage.get("total_tokens"), -1)
+    if prompt_tokens < 0 and completion_tokens < 0 and total_tokens < 0:
+        return None
+    p = max(0, prompt_tokens)
+    c = max(0, completion_tokens)
+    t = max(0, total_tokens) if total_tokens >= 0 else (p + c)
+    return {
+        "prompt_tokens": p,
+        "completion_tokens": c,
+        "total_tokens": t,
+    }
+
+
 def call_deepseek_api(
     messages: list[dict],
     api_key: str,
@@ -617,6 +662,7 @@ def call_deepseek_api(
     timeout: int = DEFAULT_TIMEOUT,
 ) -> str:
     """Call DeepSeek OpenAI-compatible Chat Completions API and return cleaned content string."""
+    _LAST_CALL_USAGE_LOCAL.usage = None
     if not isinstance(api_key, str) or not api_key.strip():
         raise ValueError("DEEPSEEK_API_KEY is required and must be non-empty")
     if not isinstance(messages, list) or not messages:
@@ -628,12 +674,17 @@ def call_deepseek_api(
     if parsed_url.scheme.lower() not in ("http", "https") or not parsed_url.netloc:
         raise ValueError(f"Unsupported or invalid DeepSeek API base_url: {base_url!r}")
 
-    payload = {
-        "model": model or DEFAULT_MODEL,
+    effective_model = model or DEFAULT_MODEL
+    payload: dict[str, object] = {
+        "model": effective_model,
         "messages": messages,
-        "temperature": 0.3,
         "response_format": {"type": "json_object"},
     }
+    if _is_reasoner_model(effective_model):
+        payload["max_tokens"] = REASONER_MAX_TOKENS
+    else:
+        payload["temperature"] = 0.3
+        payload["max_tokens"] = DEFAULT_MAX_TOKENS
     body_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     headers = {
         "Authorization": f"Bearer {secret_key}",
@@ -720,6 +771,7 @@ def call_deepseek_api(
     if not isinstance(content, str) or not content.strip():
         raise RetryableAPIError("DeepSeek API response missing message content")
 
+    _LAST_CALL_USAGE_LOCAL.usage = _extract_usage(data)
     return strip_json_code_fence(content)
 
 
@@ -834,8 +886,9 @@ def hydrate_and_validate(
             seen_urls.add(norm_url)
 
         title = _clean_single_line(entry.get("title"))
-        summary = _clean_multiline(entry.get("summary"))
-        tag = _clean_single_line(entry.get("tag")) or "AI动态"
+        facts = _clean_multiline(entry.get("facts"))
+        takeaway = _strip_takeaway_prefix(entry.get("takeaway"))
+        tag = _clean_single_line(entry.get("tag"))
 
         if not title:
             errors.append(f"ai_news 条目 {real_id} 缺少非空 title")
@@ -843,17 +896,34 @@ def hydrate_and_validate(
             errors.append(
                 f"ai_news 条目 {real_id} 的 title 长度为 {len(title)} 字，不能超过 {MAX_TITLE_LEN} 字"
             )
-        summary_len = len(summary)
-        if not (MIN_SUMMARY_LEN <= summary_len <= MAX_SUMMARY_LEN):
+        facts_len = len(facts)
+        if not facts:
+            errors.append(f"ai_news 条目 {real_id} 缺少非空 facts（纯客观新闻简报）")
+        elif not (MIN_FACTS_LEN <= facts_len <= MAX_FACTS_LEN):
             errors.append(
-                f"ai_news 条目 {real_id} 的 summary 长度为 {summary_len} 字，需在 {MIN_SUMMARY_LEN}~{MAX_SUMMARY_LEN} 字之间"
+                f"ai_news 条目 {real_id} 的 facts 长度为 {facts_len} 字，需在 {MIN_FACTS_LEN}~{MAX_FACTS_LEN} 字之间"
+            )
+        takeaway_len = len(takeaway)
+        if not takeaway:
+            errors.append(f"ai_news 条目 {real_id} 缺少非空 takeaway（普通人一句话视角）")
+        elif not (MIN_TAKEAWAY_LEN <= takeaway_len <= MAX_TAKEAWAY_LEN):
+            errors.append(
+                f"ai_news 条目 {real_id} 的 takeaway 长度为 {takeaway_len} 字，需在 {MIN_TAKEAWAY_LEN}~{MAX_TAKEAWAY_LEN} 字之间"
+            )
+        if tag not in _ALLOWED_NEWS_TAGS_SET:
+            allowed_str = "、".join(ALLOWED_NEWS_TAGS)
+            errors.append(
+                f"ai_news 条目 {real_id} 的 tag='{tag}' 不在允许白名单内，请从 [{allowed_str}] 中选择"
             )
 
+        combined_summary = f"{facts}\n💡 {takeaway}" if (facts and takeaway) else facts
         hydrated_news.append(
             {
                 "id": real_id,
                 "title": title,
-                "summary": summary,
+                "facts": facts,
+                "takeaway": takeaway,
+                "summary": combined_summary,
                 "tag": tag,
                 "url": real_url,
                 "source": str(cand.get("source") or ""),
@@ -901,8 +971,9 @@ def hydrate_and_validate(
             seen_repos.add(real_repo.lower())
 
         title = _clean_single_line(entry.get("title"))
-        summary = _clean_multiline(entry.get("summary"))
-        usefulness = _clean_single_line(entry.get("usefulness")) or "偏开发者了解趋势"
+        facts = _clean_multiline(entry.get("facts"))
+        takeaway = _strip_takeaway_prefix(entry.get("takeaway"))
+        usefulness = _clean_single_line(entry.get("usefulness"))
 
         if not title:
             errors.append(f"github_trending 条目 {real_id} 缺少非空 title")
@@ -910,18 +981,35 @@ def hydrate_and_validate(
             errors.append(
                 f"github_trending 条目 {real_id} 的 title 长度为 {len(title)} 字，不能超过 {MAX_TITLE_LEN} 字"
             )
-        summary_len = len(summary)
-        if not (MIN_SUMMARY_LEN <= summary_len <= MAX_SUMMARY_LEN):
+        facts_len = len(facts)
+        if not facts:
+            errors.append(f"github_trending 条目 {real_id} 缺少非空 facts（客观项目说明）")
+        elif not (MIN_FACTS_LEN <= facts_len <= MAX_FACTS_LEN):
             errors.append(
-                f"github_trending 条目 {real_id} 的 summary 长度为 {summary_len} 字，需在 {MIN_SUMMARY_LEN}~{MAX_SUMMARY_LEN} 字之间"
+                f"github_trending 条目 {real_id} 的 facts 长度为 {facts_len} 字，需在 {MIN_FACTS_LEN}~{MAX_FACTS_LEN} 字之间"
+            )
+        takeaway_len = len(takeaway)
+        if not takeaway:
+            errors.append(f"github_trending 条目 {real_id} 缺少非空 takeaway（普通人一句话视角）")
+        elif not (MIN_TAKEAWAY_LEN <= takeaway_len <= MAX_TAKEAWAY_LEN):
+            errors.append(
+                f"github_trending 条目 {real_id} 的 takeaway 长度为 {takeaway_len} 字，需在 {MIN_TAKEAWAY_LEN}~{MAX_TAKEAWAY_LEN} 字之间"
+            )
+        if usefulness not in _ALLOWED_TRENDING_USEFULNESS_SET:
+            allowed_u = "、".join(ALLOWED_TRENDING_USEFULNESS)
+            errors.append(
+                f"github_trending 条目 {real_id} 的 usefulness='{usefulness}' 不在允许白名单内，请从 [{allowed_u}] 中选择"
             )
 
+        combined_summary = f"{facts}\n💡 {takeaway}" if (facts and takeaway) else facts
         hydrated_trending.append(
             {
                 "id": real_id,
                 "repo": real_repo,
                 "title": title,
-                "summary": summary,
+                "facts": facts,
+                "takeaway": takeaway,
+                "summary": combined_summary,
                 "usefulness": usefulness,
                 "url": real_url,
                 "language": str(cand.get("language") or ""),
@@ -979,6 +1067,20 @@ def hydrate_and_validate(
             errors.append(f"以下重复 ID/链接已被剔除，请勿重复选择：{', '.join(uniq_dup)}")
         return None, errors
 
+    meta_out: dict[str, object] = {
+        "news": dict(news_meta),
+        "trending": dict(trending_meta),
+        "model": str(safe_meta.get("model") or DEFAULT_MODEL),
+        "attempts": _safe_int(safe_meta.get("attempts"), 1),
+    }
+    raw_usage = safe_meta.get("usage")
+    if isinstance(raw_usage, dict) and raw_usage:
+        meta_out["usage"] = {
+            "prompt_tokens": _safe_int(raw_usage.get("prompt_tokens"), 0),
+            "completion_tokens": _safe_int(raw_usage.get("completion_tokens"), 0),
+            "total_tokens": _safe_int(raw_usage.get("total_tokens"), 0),
+        }
+
     daily_doc = {
         "date": date_str,
         "date_cn": cn_date_with_weekday(date_str),
@@ -986,12 +1088,7 @@ def hydrate_and_validate(
         "ai_news": hydrated_news,
         "github_trending": hydrated_trending,
         "warnings": warnings,
-        "meta": {
-            "news": dict(news_meta),
-            "trending": dict(trending_meta),
-            "model": str(safe_meta.get("model") or DEFAULT_MODEL),
-            "attempts": _safe_int(safe_meta.get("attempts"), 1),
-        },
+        "meta": meta_out,
     }
     return daily_doc, []
 
@@ -1028,8 +1125,15 @@ def generate_daily_briefing(
     conversation = list(base_messages)
     max_attempts = max(0, int(max_retries)) + 1
     last_errors: list[str] = []
+    usage_totals: dict[str, int] = {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+    }
+    has_usage = False
 
     for attempt in range(1, max_attempts + 1):
+        _LAST_CALL_USAGE_LOCAL.usage = None
         try:
             raw_text = call_deepseek_api(
                 conversation,
@@ -1068,12 +1172,21 @@ def generate_daily_briefing(
                     time.sleep(delay)
             continue
 
-        meta = {
+        call_usage = getattr(_LAST_CALL_USAGE_LOCAL, "usage", None)
+        if isinstance(call_usage, dict):
+            has_usage = True
+            usage_totals["prompt_tokens"] += _safe_int(call_usage.get("prompt_tokens"), 0)
+            usage_totals["completion_tokens"] += _safe_int(call_usage.get("completion_tokens"), 0)
+            usage_totals["total_tokens"] += _safe_int(call_usage.get("total_tokens"), 0)
+
+        meta: dict[str, object] = {
             "news": news_meta if isinstance(news_meta, dict) else {},
             "trending": trending_meta if isinstance(trending_meta, dict) else {},
             "model": model or DEFAULT_MODEL,
             "attempts": attempt,
         }
+        if has_usage:
+            meta["usage"] = dict(usage_totals)
         doc, errors = hydrate_and_validate(
             raw_text,
             news_candidates,
@@ -1101,6 +1214,17 @@ def generate_daily_briefing(
     )
 
 
+def _format_item_markdown_body(item: dict) -> str:
+    facts = _clean_multiline(item.get("facts"))
+    takeaway = _strip_takeaway_prefix(item.get("takeaway"))
+    if facts and takeaway:
+        return f"{facts.replace(chr(10), chr(10) * 2)}\n\n💡 {takeaway}"
+    if facts:
+        return facts.replace("\n", "\n\n")
+    summary = _clean_multiline(item.get("summary"))
+    return summary.replace("\n", "\n\n") if summary else ""
+
+
 def render_markdown(daily_doc: dict) -> str:
     """Render a structured daily briefing document into clean, scannable Markdown."""
     date_cn = str(daily_doc.get("date_cn") or daily_doc.get("date") or "").strip()
@@ -1124,15 +1248,15 @@ def render_markdown(daily_doc: dict) -> str:
                 continue
             title = _clean_single_line(item.get("title"))
             tag = _clean_single_line(item.get("tag"))
-            summary = _clean_multiline(item.get("summary"))
+            body_md = _format_item_markdown_body(item)
             source = _clean_single_line(item.get("source"))
             url = str(item.get("url") or "").strip()
 
             tag_suffix = f" `[{tag}]`" if tag else ""
             lines.append(f"### {idx}. {title}{tag_suffix}")
             lines.append("")
-            if summary:
-                lines.append(summary.replace("\n", "\n\n"))
+            if body_md:
+                lines.append(body_md)
                 lines.append("")
             meta_parts: list[str] = []
             if source:
@@ -1152,7 +1276,7 @@ def render_markdown(daily_doc: dict) -> str:
                 continue
             title = _clean_single_line(item.get("title"))
             repo = _clean_single_line(item.get("repo"))
-            summary = _clean_multiline(item.get("summary"))
+            body_md = _format_item_markdown_body(item)
             usefulness = _clean_single_line(item.get("usefulness"))
             language = _clean_single_line(item.get("language"))
             total_stars = _safe_int(item.get("total_stars"), 0)
@@ -1176,8 +1300,8 @@ def render_markdown(daily_doc: dict) -> str:
                 lines.append(" · ".join(badges))
                 lines.append("")
 
-            if summary:
-                lines.append(summary.replace("\n", "\n\n"))
+            if body_md:
+                lines.append(body_md)
                 lines.append("")
             if url:
                 lines.append(f"🔗 [访问仓库](<{url}>)")

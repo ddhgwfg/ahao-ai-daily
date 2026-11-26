@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 import json
@@ -11,6 +10,8 @@ import os
 from pathlib import Path
 import re
 import sys
+import threading
+import time
 import urllib.error
 import urllib.parse
 
@@ -916,8 +917,9 @@ def enrich_with_readmes(
     max_readme_fetch: int = DEFAULT_MAX_README_FETCH,
     readme_max_chars: int = DEFAULT_README_MAX_CHARS,
     max_workers: int = 6,
+    total_timeout: float = 35.0,
 ) -> tuple[list[dict], int, int]:
-    """Concurrently fetch README excerpts for the top `max_readme_fetch` candidates."""
+    """Concurrently fetch README excerpts for top candidates with a hard wall-clock cap."""
     enriched = [dict(item) for item in candidates]
     limit = min(max(0, int(max_readme_fetch)), len(enriched))
     if limit == 0:
@@ -931,26 +933,45 @@ def enrich_with_readmes(
         else DEFAULT_README_MAX_CHARS
     )
     worker_count = min(max(1, max_workers), limit)
-    fetched_count = 0
+    semaphore = threading.BoundedSemaphore(worker_count)
+    results_lock = threading.Lock()
+    excerpts_by_idx: dict[int, str] = {}
 
-    with ThreadPoolExecutor(max_workers=worker_count) as executor:
-        future_map = {
-            executor.submit(
-                fetch_readme_excerpt,
-                enriched[idx]["repo"],
-                effective_max_chars,
-            ): idx
-            for idx in range(limit)
-        }
-        for future in as_completed(future_map):
-            idx = future_map[future]
+    def _run_one(idx: int, repo: str) -> None:
+        with semaphore:
             try:
-                excerpt = future.result()
+                excerpt = fetch_readme_excerpt(repo, effective_max_chars)
             except Exception:
                 excerpt = ""
-            enriched[idx]["readme_excerpt"] = excerpt
-            if excerpt:
-                fetched_count += 1
+            with results_lock:
+                excerpts_by_idx[idx] = excerpt
+
+    threads: list[threading.Thread] = []
+    for idx in range(limit):
+        thread = threading.Thread(
+            target=_run_one,
+            args=(idx, enriched[idx]["repo"]),
+            name=f"fetch-readme-{idx}",
+            daemon=True,
+        )
+        thread.start()
+        threads.append(thread)
+
+    deadline = time.monotonic() + max(1.0, float(total_timeout))
+    for thread in threads:
+        remaining = deadline - time.monotonic()
+        if remaining > 0:
+            thread.join(timeout=remaining)
+
+    with results_lock:
+        snapshot = dict(excerpts_by_idx)
+
+    fetched_count = 0
+    for idx in range(limit):
+        excerpt = snapshot.get(idx, "")
+        enriched[idx]["readme_excerpt"] = excerpt
+        if excerpt:
+            fetched_count += 1
 
     return enriched, limit, fetched_count
 

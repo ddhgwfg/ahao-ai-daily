@@ -145,30 +145,30 @@ flowchart TD
     {
       "intro": "一句话导语（≤40字，概括今日最值得看的两大看点）",
       "ai_news": [
-        {"id": "N3", "title": "...", "summary": "...", "tag": "新模型/产品/行业/玩法"}
+        {"id": "N3", "title": "...", "facts": "...", "takeaway": "...", "tag": "新模型/产品/行业/开源/工具/研究"}
       ],
       "github_trending": [
-        {"id": "G1", "title": "...", "summary": "...", "usefulness": "普通人可直接用 / 偏开发者了解趋势"}
+        {"id": "G1", "title": "...", "facts": "...", "takeaway": "...", "usefulness": "普通人可直接用 / 偏开发者了解趋势"}
       ]
     }
     ```
 - **代码侧防幻觉回填与硬校验**：
   1. 校验每个返回 `id` 必须真实存在于当日候选池中，丢弃无效或重复 `id`；
   2. **由 Python 代码直接回填真实的 `url`、`source`（或 `repo`、`language`、`total_stars`、`stars_today`）**，大模型完全无法篡改链接；
-  3. 校验标题非空、总结长度合理（50～260 字）、条数符合阈值（正常总数 8～12 条；单板块极端降级时最低 2 条，整体最低 4 条）；
-  4. 若 API 超时或 JSON 校验不通过，自动重试最多 **2 次**（将失败原因附在纠错提示中发回模型）；
+  3. 校验标题非空、`facts`（35～240 字）与 `takeaway`（12～90 字）非空且在合理长度、`tag`/`usefulness` 严格落入白名单、条数符合阈值（正常总数 8～12 条；单板块极端降级时最低 2 条，整体最低 4 条）；
+  4. 若 API 超时或 JSON 校验不通过，自动重试最多 **2 次**（将失败原因附在纠错提示中发回模型），并记录本次调用消耗的 Token 用量；
   5. 渲染产出两份归档文件：
-     - `briefings/YYYY-MM-DD.json`（结构化数据，供 HTML 渲染与状态更新复用，不再靠脆弱的正则解析 Markdown！）
+     - `briefings/YYYY-MM-DD.json`（结构化数据，同时保留 `facts`/`takeaway` 及兼容字段 `summary`，供 HTML 渲染与状态更新复用）
      - `briefings/YYYY-MM-DD.md`（清晰易读的归档 Markdown，方便阿浩在 GitHub 仓库翻阅往期）。
 
 ### 6.5 微信卡片渲染与推送：`scripts/push_wechat.py`
-- **输入**：`--json briefings/YYYY-MM-DD.json`（同时兼容旧脚本习惯，提供清晰 CLI 参数与 `--dry-run --preview-out preview.html`）。
+- **输入**：`--json briefings/YYYY-MM-DD.json`（同时兼容旧脚本习惯，提供清晰 CLI 参数与 `--dry-run --preview-out preview.html`），并支持 `--alert-title` / `--alert-message` 失败告警模式。
 - **视觉排版（参考橘鸦/早茶干净克制的手机卡片风）**：
   - 顶部深蓝/靛青渐变头部卡片：`🗞️ 阿浩的AI日报` + 日期（如 `2026年11月26日 · 周四`）+ 一句话今日导语；
   - 分节标题徽章：`一、AI 前沿动态` 与 `二、GitHub 今日热榜`；
-  - 每条独立轻量圆角白卡片（浅灰背景衬托，微信内置浏览器兼容性极佳的内联 CSS）：
+  - 每条独立轻量圆角白卡片（**受 PushPlus 20,000 字符硬上限约束，采用紧凑顶部 `<style>` 样式块，确保满载 12 条控制在 ~10k 字符以内**）：
     - 序号 + 加粗中文标题 + 小标签（如 `新模型` 或 `⭐ 今日 +420 · Python`）；
-    - 舒展行高（`line-height: 1.75`，`font-size: 14.5px`）的大白话总结正文；
+    - 舒展行高（`line-height: 1.75`，`font-size: 14.5px`）的客观简报正文 `facts` + 另起一行左竖条高亮的 `💡 takeaway` 普通人视角；
     - 底部轻量信息行：来源名 / 仓库名 + 可点击 `查看原文 →` / `访问仓库 →` 链接（同时展示简洁域名或完整地址，防微信部分环境样式异常）；
   - 页脚：当日抓取源健康摘要（仅在有重要信源降级时温和提示，避免重复打印警告的旧 Bug）。
 - **推送接口**：沿用 `https://www.pushplus.plus/send`，`template: "html"`，标题格式：`阿浩的AI日报 · M月D日`。

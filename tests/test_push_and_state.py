@@ -554,6 +554,73 @@ class TestUpdateState(unittest.TestCase):
             self.assertIn("owner/cool-repo", saved["trending_repos"])
             self.assertEqual(list(state_path.parent.glob("*.tmp")), [])
 
+    def test_structured_facts_takeaway_and_alert_mode(self) -> None:
+        doc = {
+            "date": "2026-11-26",
+            "date_cn": "2026年11月26日 · 周四",
+            "intro": "结构化渲染测试导语。",
+            "ai_news": [
+                {
+                    "id": "N1",
+                    "title": "结构化测试新闻",
+                    "facts": "第一段客观新闻事实。\n第二段补充测试数据与价格。",
+                    "takeaway": "💡 普通人今天就能直接免费试用。",
+                    "tag": "新模型",
+                    "url": "https://example.com/news/1",
+                    "source": "Example",
+                }
+            ],
+            "github_trending": [
+                {
+                    "id": "G1",
+                    "repo": "owner/tool",
+                    "title": "结构化测试项目",
+                    "facts": "开源本地工具，支持离线处理长视频。",
+                    "takeaway": "做短视频剪辑可以直接装在本地免费用。",
+                    "usefulness": "普通人可直接用",
+                    "url": "https://github.com/owner/tool",
+                    "language": "Python",
+                    "total_stars": 5000,
+                    "stars_today": 300,
+                }
+            ],
+            "warnings": [],
+        }
+        rendered = push_wechat.render_wechat_html(doc)
+        self.assertIn('<p class="apg">第一段客观新闻事实。</p>', rendered)
+        self.assertIn('<p class="apg">第二段补充测试数据与价格。</p>', rendered)
+        self.assertIn('<div class="atip">💡 普通人今天就能直接免费试用。</div>', rendered)
+        self.assertIn('<div class="atip">💡 做短视频剪辑可以直接装在本地免费用。</div>', rendered)
+        self.assertNotIn("💡 💡", rendered)
+
+        # Alert mode renders escaped alert card and blocks unsafe URLs
+        alert_html = push_wechat.render_alert_html(
+            "⚠️ 异常 <script>x</script>",
+            "第一行报错\n第二行建议",
+            "https://github.com/ddhgwfg/ahao-ai-daily/actions/runs/123",
+        )
+        self.assertIn("&lt;script&gt;x&lt;/script&gt;", alert_html)
+        self.assertIn("https://github.com/ddhgwfg/ahao-ai-daily/actions/runs/123", alert_html)
+        unsafe_alert = push_wechat.render_alert_html("标题", "内容", "javascript:alert(1)")
+        self.assertNotIn("javascript:", unsafe_alert.lower())
+
+        # CLI alert mode dry-run works without --json or token
+        stdout_buf = io.StringIO()
+        with contextlib.redirect_stdout(stdout_buf):
+            rc = push_wechat.main(
+                [
+                    "--alert-title",
+                    "⚠️ 日报失败告警",
+                    "--alert-message",
+                    "DeepSeek 接口返回异常",
+                    "--alert-url",
+                    "https://github.com/ddhgwfg/ahao-ai-daily/actions/runs/999",
+                    "--dry-run",
+                ]
+            )
+        self.assertEqual(rc, 0)
+        self.assertIn("alert=true", stdout_buf.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

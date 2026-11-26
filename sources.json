@@ -64,7 +64,7 @@
       "enabled": true,
       "priority": 2,
       "quota": 4,
-      "ai_keywords_only": false
+      "ai_keywords_only": true
     },
     {
       "id": "simonwillison",

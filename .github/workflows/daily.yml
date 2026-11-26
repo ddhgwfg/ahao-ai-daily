@@ -110,8 +110,27 @@ jobs:
             echo "no changes to commit"
           else
             git commit -m "daily: ${{ steps.dates.outputs.today }}"
+            git pull --rebase --autostash origin "${{ github.ref_name }}"
             git push
           fi
+
+      - name: Notify failure via PushPlus
+        if: ${{ failure() && inputs.dry_run != true }}
+        continue-on-error: true
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+        run: |
+          if [ -z "$PUSHPLUS_TOKEN" ]; then
+            echo "PUSHPLUS_TOKEN not set; skipping failure alert"
+            exit 0
+          fi
+          TODAY="${{ steps.dates.outputs.today }}"
+          TODAY="${TODAY:-今日}"
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          python3 scripts/push_wechat.py \
+            --alert-title "⚠️ 阿浩的AI日报生成失败 · ${TODAY}" \
+            --alert-message "今日（${TODAY}）AI日报自动运行中断，可能原因包括 DeepSeek 余额/接口异常、网络超时或推送失败。\n请点击下方链接查看 GitHub Actions 报错详情。" \
+            --alert-url "${RUN_URL}"
 
       - name: Upload preview and debug artifact
         if: always()
