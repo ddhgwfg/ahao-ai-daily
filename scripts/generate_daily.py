@@ -621,7 +621,7 @@ def call_deepseek_api(
     payload = {
         "model": model or DEFAULT_MODEL,
         "messages": messages,
-        "temperature": 0.3,
+        "temperature": 0.55,
         "response_format": {"type": "json_object"},
     }
     body_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
