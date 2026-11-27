@@ -2,8 +2,8 @@ name: Ahao AI Daily
 
 on:
   schedule:
-    # 12:00 UTC = 20:00 Asia/Shanghai
-    - cron: "0 12 * * *"
+    # 11:53 UTC = 19:53 Asia/Shanghai (off-peak minute to avoid :00 UTC queue drops; delivers around 20:00)
+    - cron: "53 11 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
