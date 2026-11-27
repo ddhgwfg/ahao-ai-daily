@@ -422,11 +422,11 @@ class TestGenerateDaily(unittest.TestCase):
         self.assertTrue(any("tag=" in err for err in errors))
         self.assertTrue(any("usefulness=" in err for err in errors))
 
-        # 4. Facts too long (> 240 chars)
+        # 4. Facts too long (> 340 chars)
         long_facts = _make_model_payload(
             ["N1", "N2", "N3", "N4", "N5", "N6"],
             ["G1", "G2", "G3", "G4"],
-            facts="超长客观新闻内容" * 40,
+            facts="超长客观新闻内容" * 50,
         )
         doc, errors = generate_daily.hydrate_and_validate(
             json.dumps(long_facts, ensure_ascii=False),
