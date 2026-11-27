@@ -1,0 +1,181 @@
+{
+  "date": "2026-11-27",
+  "date_cn": "2026年11月27日 · 周五",
+  "intro": "蚂蚁开源图像模型登顶开放权重榜，OpenAI 修复 GPT-6.2 计费错误",
+  "ai_news": [
+    {
+      "id": "N5",
+      "title": "蚂蚁开源 Ming-Image-0.2-Design 登顶",
+      "facts": "蚂蚁集团百灵团队开源图像生成模型 Ming-Image-0.2-Design，权重以 MIT 协议托管于 ModelScope 等平台。该模型强化了复杂构图、光影与文字渲染，可用于电商主图、UI 设计稿与空间效果图。\n在 Artificial Analysis 的 AA-Image-T2I v2.1 评测中，该模型以 1095 Elo 位列开放权重模型第一。团队同步预告可拆分图层的 Ming-Image-0.2-Design-Layer，计划下周开源。",
+      "takeaway": "MIT 协议可商用，做电商图或设计稿的人现在就能免费下载本地部署，省下商用生图工具的订阅费。",
+      "summary": "蚂蚁集团百灵团队开源图像生成模型 Ming-Image-0.2-Design，权重以 MIT 协议托管于 ModelScope 等平台。该模型强化了复杂构图、光影与文字渲染，可用于电商主图、UI 设计稿与空间效果图。\n在 Artificial Analysis 的 AA-Image-T2I v2.1 评测中，该模型以 1095 Elo 位列开放权重模型第一。团队同步预告可拆分图层的 Ming-Image-0.2-Design-Layer，计划下周开源。\n💡 MIT 协议可商用，做电商图或设计稿的人现在就能免费下载本地部署，省下商用生图工具的订阅费。",
+      "tag": "开源",
+      "url": "https://modelscope.cn/models/inclusionAI/Ming-Image-0.2-Design",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-11-27T01:24:40Z"
+    },
+    {
+      "id": "N3",
+      "title": "OpenAI 修复 GPT-6.2 计费错误并补偿",
+      "facts": "OpenAI 员工 Tibo 发文称，GPT-6.2 上线时计费出错，多数用户使用 Astra 和 Sol 时的额度消耗被少计，该问题现已修复。\n修复后同样任务占用额度更多，使用 Astra 和 Sol 达到上限的速度较上周分别加快 40% 和 25%。OpenAI 为 Go、Plus、Pro 和 Business 用户各提供一次可储存的额度重置，目前已上线，过往差额不会被补收。",
+      "takeaway": "订阅用户现在能领一次可留存的额度重置，但之后同样任务会更费额度，重度使用 Astra 的人要留意用量。",
+      "summary": "OpenAI 员工 Tibo 发文称，GPT-6.2 上线时计费出错，多数用户使用 Astra 和 Sol 时的额度消耗被少计，该问题现已修复。\n修复后同样任务占用额度更多，使用 Astra 和 Sol 达到上限的速度较上周分别加快 40% 和 25%。OpenAI 为 Go、Plus、Pro 和 Business 用户各提供一次可储存的额度重置，目前已上线，过往差额不会被补收。\n💡 订阅用户现在能领一次可留存的额度重置，但之后同样任务会更费额度，重度使用 Astra 的人要留意用量。",
+      "tag": "产品",
+      "url": "https://x.com/thsottiaux/status/2125784147889393806",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-11-27T01:24:40Z"
+    },
+    {
+      "id": "N7",
+      "title": "路透称智谱 GLM-5.5 推迟，智谱否认",
+      "facts": "据路透社援引知情人士报道，智谱原计划本月发布约 3 万亿参数的 GLM-5.5，但受 OpenAI 与 Anthropic 反蒸馏措施及美国新算力限制影响，开发进度受阻，发布或推迟至 2027 年第一季度及以后。\n对此，一名智谱员工在朋友圈回应称相关爆料全部为假消息。",
+      "takeaway": "官方否认但未给出发布时间，想用上 GLM-5.5 的用户短期内仍只能以官方公告为准，别轻信传闻。",
+      "summary": "据路透社援引知情人士报道，智谱原计划本月发布约 3 万亿参数的 GLM-5.5，但受 OpenAI 与 Anthropic 反蒸馏措施及美国新算力限制影响，开发进度受阻，发布或推迟至 2027 年第一季度及以后。\n对此，一名智谱员工在朋友圈回应称相关爆料全部为假消息。\n💡 官方否认但未给出发布时间，想用上 GLM-5.5 的用户短期内仍只能以官方公告为准，别轻信传闻。",
+      "tag": "行业",
+      "url": "https://www.reuters.com/world/china/us-chip-curbs-distillation-crackdown-threaten-chinese-ai-model-development-2026-11-26",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-11-27T01:24:40Z"
+    },
+    {
+      "id": "N8",
+      "title": "英伟达要求伙伴暂停向东南亚发运服务器",
+      "facts": "美国商务部 AI 芯片出口新规已于 11 月 19 日生效，向印尼、马来西亚、新加坡、泰国和巴西出口先进 AI 芯片须申请许可，海外数据中心向中国企业远程提供大量算力也须报批。\n据 WSJ 报道，NVIDIA 已要求 Dell、Super Micro 等伙伴暂停向马来西亚、新加坡、泰国和印尼发运服务器，恢复期限未定。另有报道称中国 AI 企业正探索转租数据中心再回租算力的方式。",
+      "takeaway": "算力出口进一步收紧，短期内可能推高海外云算力价格，普通用户用到的海外 AI 服务也可能变慢或涨价。",
+      "summary": "美国商务部 AI 芯片出口新规已于 11 月 19 日生效，向印尼、马来西亚、新加坡、泰国和巴西出口先进 AI 芯片须申请许可，海外数据中心向中国企业远程提供大量算力也须报批。\n据 WSJ 报道，NVIDIA 已要求 Dell、Super Micro 等伙伴暂停向马来西亚、新加坡、泰国和印尼发运服务器，恢复期限未定。另有报道称中国 AI 企业正探索转租数据中心再回租算力的方式。\n💡 算力出口进一步收紧，短期内可能推高海外云算力价格，普通用户用到的海外 AI 服务也可能变慢或涨价。",
+      "tag": "行业",
+      "url": "https://www.wsj.com/tech/nvidia-tells-partners-to-pause-shipments-to-southeast-asia-5b791cb0",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-11-27T01:24:40Z"
+    },
+    {
+      "id": "N1",
+      "title": "DeepSeek 网页端显示对话价格与额度",
+      "facts": "DeepSeek 网页端与 App 端更新，开始向用户展示每轮对话的价格与额度消耗情况，界面中亮出聊天账单。\n目前官方尚未公布是否将转向按量计费，也未说明该展示是否仅用于透明度提示。",
+      "takeaway": "免费用户暂时不用慌，但账单都摆出来了，之后若转收费或限额度，至少能提前看清每次对话花多少。",
+      "summary": "DeepSeek 网页端与 App 端更新，开始向用户展示每轮对话的价格与额度消耗情况，界面中亮出聊天账单。\n目前官方尚未公布是否将转向按量计费，也未说明该展示是否仅用于透明度提示。\n💡 免费用户暂时不用慌，但账单都摆出来了，之后若转收费或限额度，至少能提前看清每次对话花多少。",
+      "tag": "产品",
+      "url": "https://daily.juya.uk/issues/2026-11-27",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-11-27T01:24:40Z"
+    },
+    {
+      "id": "N2",
+      "title": "Antigravity 为所有用户重置 Gemini 额度",
+      "facts": "Antigravity 负责人 Varun Mohan 于北京时间 11 月 26 日发文表示，为庆祝感恩节，Antigravity 面向所有用户重置了 Gemini 额度。\nMohan 对用户表示感谢，并称平台用户规模正在快速增长。",
+      "takeaway": "用 Antigravity 写代码的人现在可以白拿一轮额度，之前额度用完的可以回去继续跑任务。",
+      "summary": "Antigravity 负责人 Varun Mohan 于北京时间 11 月 26 日发文表示，为庆祝感恩节，Antigravity 面向所有用户重置了 Gemini 额度。\nMohan 对用户表示感谢，并称平台用户规模正在快速增长。\n💡 用 Antigravity 写代码的人现在可以白拿一轮额度，之前额度用完的可以回去继续跑任务。",
+      "tag": "产品",
+      "url": "https://x.com/_mohansolo/status/2125851902009311306",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-11-27T01:24:40Z"
+    }
+  ],
+  "github_trending": [
+    {
+      "id": "G1",
+      "repo": "elementalsouls/Claude-BugHunter",
+      "title": "Claude-BugHunter：漏洞挖掘技能包",
+      "facts": "Claude-BugHunter 是面向 Claude Code 的技能包，用于漏洞挖掘与外部红队工作，包含 85 个技能、16 个斜杠命令，覆盖 24 类核心漏洞的 681 条已披露报告模式，并提供企业身份与基础设施攻击矩阵。\n项目支持 Burp MCP 集成与项目文件夹脚手架，已在授权红队测试及 DVWA、OWASP Juice Shop 等公开靶场中验证，采用 Python 构建，当日新增 1615 星。",
+      "takeaway": "安全从业者可以装上它让 Claude Code 按红队流程干活，但普通用户用不上，且必须只在授权范围内使用。",
+      "summary": "Claude-BugHunter 是面向 Claude Code 的技能包，用于漏洞挖掘与外部红队工作，包含 85 个技能、16 个斜杠命令，覆盖 24 类核心漏洞的 681 条已披露报告模式，并提供企业身份与基础设施攻击矩阵。\n项目支持 Burp MCP 集成与项目文件夹脚手架，已在授权红队测试及 DVWA、OWASP Juice Shop 等公开靶场中验证，采用 Python 构建，当日新增 1615 星。\n💡 安全从业者可以装上它让 Claude Code 按红队流程干活，但普通用户用不上，且必须只在授权范围内使用。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "language": "Python",
+      "total_stars": 25458,
+      "stars_today": 1615
+    },
+    {
+      "id": "G2",
+      "repo": "obra/superpowers",
+      "title": "Superpowers：给编码 Agent 的开发方法论",
+      "facts": "Superpowers 是一套面向编码 Agent 的软件开发方法论，构建在可组合技能与初始指令之上，让 Agent 先厘清需求再动手写代码。\n项目支持 Claude Code、Antigravity、Codex、Cursor、Gemini CLI、GitHub Copilot CLI、Kimi Code、Qwen Code 等多种编码工具，采用 Shell 构建，当日新增 916 星，累计超 32 万星。",
+      "takeaway": "用 AI 写代码的人可以装上它，让 Agent 先问清需求再动手，减少返工，安装按 README 对应工具的命令即可。",
+      "summary": "Superpowers 是一套面向编码 Agent 的软件开发方法论，构建在可组合技能与初始指令之上，让 Agent 先厘清需求再动手写代码。\n项目支持 Claude Code、Antigravity、Codex、Cursor、Gemini CLI、GitHub Copilot CLI、Kimi Code、Qwen Code 等多种编码工具，采用 Shell 构建，当日新增 916 星，累计超 32 万星。\n💡 用 AI 写代码的人可以装上它，让 Agent 先问清需求再动手，减少返工，安装按 README 对应工具的命令即可。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/obra/superpowers",
+      "language": "Shell",
+      "total_stars": 327982,
+      "stars_today": 916
+    },
+    {
+      "id": "G3",
+      "repo": "HKUDS/CLI-Anything",
+      "title": "CLI-Anything：让软件对 Agent 可用",
+      "facts": "CLI-Anything 由港大数据智能实验室推出，目标是为各类软件生成命令行接口，让 AI Agent 能直接调用。\n项目提供 CLI-Hub，可通过 pip 安装 cli-anything-hub 后浏览、安装和管理社区构建的 CLI，兼容 Pi、OpenClaw、Cursor、Claude Code 等 Agent，并附有 CAD、3D 场景、字幕等演示，当日新增 668 星。",
+      "takeaway": "想让 AI 自动操作某个软件的人可以先去 CLI-Hub 找现成命令行工具，找不到再自己提交需求，门槛偏技术。",
+      "summary": "CLI-Anything 由港大数据智能实验室推出，目标是为各类软件生成命令行接口，让 AI Agent 能直接调用。\n项目提供 CLI-Hub，可通过 pip 安装 cli-anything-hub 后浏览、安装和管理社区构建的 CLI，兼容 Pi、OpenClaw、Cursor、Claude Code 等 Agent，并附有 CAD、3D 场景、字幕等演示，当日新增 668 星。\n💡 想让 AI 自动操作某个软件的人可以先去 CLI-Hub 找现成命令行工具，找不到再自己提交需求，门槛偏技术。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "language": "Python",
+      "total_stars": 66733,
+      "stars_today": 668
+    },
+    {
+      "id": "G12",
+      "repo": "XiaoYouChR/Ghost-Downloader-3",
+      "title": "Ghost-Downloader-3：全能开源下载器",
+      "facts": "Ghost-Downloader-3 是一款开源下载工具，定位为多协议下载器集大成者，采用 Python 构建，当日新增 843 星，累计约 1.96 万星。\n项目 README 提供简体中文与英文说明，并列出对 HTTP(S)、SOCKS5 代理等网络环境的支持，适合跨区域下载与浏览器自动化场景。",
+      "takeaway": "需要下载大文件或跨区域资源的人可以直接装上免费用，替代部分付费下载工具，具体协议支持以 README 为准。",
+      "summary": "Ghost-Downloader-3 是一款开源下载工具，定位为多协议下载器集大成者，采用 Python 构建，当日新增 843 星，累计约 1.96 万星。\n项目 README 提供简体中文与英文说明，并列出对 HTTP(S)、SOCKS5 代理等网络环境的支持，适合跨区域下载与浏览器自动化场景。\n💡 需要下载大文件或跨区域资源的人可以直接装上免费用，替代部分付费下载工具，具体协议支持以 README 为准。",
+      "usefulness": "普通人可直接用",
+      "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+      "language": "Python",
+      "total_stars": 19601,
+      "stars_today": 843
+    }
+  ],
+  "warnings": [],
+  "meta": {
+    "news": {
+      "date": "2026-11-27",
+      "ok_sources": [
+        "juya",
+        "openai_blog",
+        "google_ai",
+        "hf_blog",
+        "theverge_ai",
+        "mit_tr",
+        "simonwillison",
+        "hn_front",
+        "qbitai",
+        "jiqizhixin",
+        "sspai"
+      ],
+      "failed_sources": [],
+      "window_hours": 48,
+      "candidate_count": 39,
+      "raw_count": 2449,
+      "enriched_short_summaries": 0,
+      "by_source": {
+        "橘鸦 AI 早报": 8,
+        "Hugging Face Blog": 5,
+        "Hacker News": 5,
+        "量子位": 5,
+        "Simon Willison's Weblog": 4,
+        "MIT Technology Review": 2,
+        "The Verge AI": 2,
+        "机器之心": 5,
+        "少数派": 3
+      }
+    },
+    "trending": {
+      "date": "2026-11-27",
+      "mode": "trending",
+      "trending_url": "https://github.com/trending?since=daily",
+      "raw_count": 16,
+      "candidate_count": 12,
+      "readme_attempted": 12,
+      "readme_fetched": 12,
+      "relaxed_cooldown": false,
+      "error": "",
+      "fallback_error": ""
+    },
+    "model": "deepseek-chat",
+    "attempts": 1,
+    "usage": {
+      "prompt_tokens": 10264,
+      "completion_tokens": 1582,
+      "total_tokens": 11846
+    }
+  }
+}

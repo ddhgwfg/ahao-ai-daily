@@ -35,6 +35,36 @@
       "date": "2026-11-26",
       "title": "安卓开源LLM聊天工具Agora",
       "url": "https://sspai.com/post/116773"
+    },
+    "c9fa9717c6f4878ad4788ea03a03d845b65c37c8": {
+      "date": "2026-11-27",
+      "title": "蚂蚁开源 Ming-Image-0.2-Design 登顶",
+      "url": "https://modelscope.cn/models/inclusionAI/Ming-Image-0.2-Design"
+    },
+    "86f63d291a84f1646d691d2fc7bf71611bb6b5e9": {
+      "date": "2026-11-27",
+      "title": "OpenAI 修复 GPT-6.2 计费错误并补偿",
+      "url": "https://x.com/thsottiaux/status/2125784147889393806"
+    },
+    "5ef5f4739db10d848e665b8e4c7e808e16422343": {
+      "date": "2026-11-27",
+      "title": "路透称智谱 GLM-5.5 推迟，智谱否认",
+      "url": "https://www.reuters.com/world/china/us-chip-curbs-distillation-crackdown-threaten-chinese-ai-model-development-2026-11-26"
+    },
+    "d08c82687e9e17f14a29052c3ea9ad445b4d44e3": {
+      "date": "2026-11-27",
+      "title": "英伟达要求伙伴暂停向东南亚发运服务器",
+      "url": "https://www.wsj.com/tech/nvidia-tells-partners-to-pause-shipments-to-southeast-asia-5b791cb0"
+    },
+    "25dbba25da0c4ba07041c835eae13be1e6e27501": {
+      "date": "2026-11-27",
+      "title": "DeepSeek 网页端显示对话价格与额度",
+      "url": "https://daily.juya.uk/issues/2026-11-27"
+    },
+    "8b6f8f177a362a8d805c2dbb2949babd54cc884e": {
+      "date": "2026-11-27",
+      "title": "Antigravity 为所有用户重置 Gemini 额度",
+      "url": "https://x.com/_mohansolo/status/2125851902009311306"
     }
   },
   "trending_repos": {
@@ -56,6 +86,26 @@
     "cathrynlavery/diagram-design": {
       "last_date": "2026-11-26",
       "title": "一句话让AI画出专业信息图",
+      "count": 1
+    },
+    "elementalsouls/claude-bughunter": {
+      "last_date": "2026-11-27",
+      "title": "Claude-BugHunter：漏洞挖掘技能包",
+      "count": 1
+    },
+    "obra/superpowers": {
+      "last_date": "2026-11-27",
+      "title": "Superpowers：给编码 Agent 的开发方法论",
+      "count": 1
+    },
+    "hkuds/cli-anything": {
+      "last_date": "2026-11-27",
+      "title": "CLI-Anything：让软件对 Agent 可用",
+      "count": 1
+    },
+    "xiaoyouchr/ghost-downloader-3": {
+      "last_date": "2026-11-27",
+      "title": "Ghost-Downloader-3：全能开源下载器",
       "count": 1
     }
   }
