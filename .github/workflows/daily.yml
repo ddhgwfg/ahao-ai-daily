@@ -2,8 +2,10 @@ name: Ahao AI Daily
 
 on:
   schedule:
-    # 11:53 UTC = 19:53 Asia/Shanghai (off-peak minute to avoid :00 UTC queue drops; delivers around 20:00)
+    # 11:53 UTC = 19:53 Asia/Shanghai (primary off-peak slot)
     - cron: "53 11 * * *"
+    # 12:23 UTC = 20:23 Asia/Shanghai (backup slot; auto-skips if today's briefing already sent)
+    - cron: "23 12 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -27,17 +29,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Compute Beijing date & check duplicate schedule run
+        id: dates
+        run: |
+          TODAY="$(TZ=Asia/Shanghai date +%F)"
+          echo "today=${TODAY}" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "briefings/${TODAY}.json" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Today's briefing briefings/${TODAY}.json already archived; skipping backup schedule run."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Setup Python
+        if: ${{ steps.dates.outputs.skip != 'true' }}
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Compute Beijing date
-        id: dates
-        run: |
-          echo "today=$(TZ=Asia/Shanghai date +%F)" >> "$GITHUB_OUTPUT"
-
       - name: Fetch AI news candidates
+        if: ${{ steps.dates.outputs.skip != 'true' }}
         timeout-minutes: 2
         run: |
           python3 scripts/fetch_news.py \
@@ -48,6 +59,7 @@ jobs:
             --meta-out source_meta.json
 
       - name: Fetch GitHub Trending candidates
+        if: ${{ steps.dates.outputs.skip != 'true' }}
         timeout-minutes: 2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -60,6 +72,7 @@ jobs:
             --meta-out trending_meta.json
 
       - name: Generate daily briefing via DeepSeek
+        if: ${{ steps.dates.outputs.skip != 'true' }}
         timeout-minutes: 5
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -77,7 +90,7 @@ jobs:
             --out-md "briefings/${{ steps.dates.outputs.today }}.md"
 
       - name: Render WeChat preview (dry-run)
-        if: ${{ inputs.dry_run == true }}
+        if: ${{ steps.dates.outputs.skip != 'true' && inputs.dry_run == true }}
         run: |
           python3 scripts/push_wechat.py \
             --json "briefings/${{ steps.dates.outputs.today }}.json" \
@@ -85,7 +98,7 @@ jobs:
             --preview-out "preview-${{ steps.dates.outputs.today }}.html"
 
       - name: Push to WeChat via PushPlus
-        if: ${{ inputs.dry_run != true }}
+        if: ${{ steps.dates.outputs.skip != 'true' && inputs.dry_run != true }}
         env:
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
         run: |
@@ -94,14 +107,14 @@ jobs:
             --preview-out "preview-${{ steps.dates.outputs.today }}.html"
 
       - name: Update dedup state
-        if: ${{ inputs.dry_run != true }}
+        if: ${{ steps.dates.outputs.skip != 'true' && inputs.dry_run != true }}
         run: |
           python3 scripts/update_state.py \
             --json "briefings/${{ steps.dates.outputs.today }}.json" \
             --state state/seen.json
 
       - name: Archive briefings and state
-        if: ${{ inputs.dry_run != true }}
+        if: ${{ steps.dates.outputs.skip != 'true' && inputs.dry_run != true }}
         run: |
           git config user.name "ahao-daily-bot"
           git config user.email "ahao-daily-bot@users.noreply.github.com"
@@ -115,7 +128,7 @@ jobs:
           fi
 
       - name: Notify failure via PushPlus
-        if: ${{ failure() && inputs.dry_run != true }}
+        if: ${{ failure() && steps.dates.outputs.skip != 'true' && inputs.dry_run != true }}
         continue-on-error: true
         env:
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
@@ -133,7 +146,7 @@ jobs:
             --alert-url "${RUN_URL}"
 
       - name: Upload preview and debug artifact
-        if: always()
+        if: ${{ always() && steps.dates.outputs.skip != 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: ahao-daily-${{ steps.dates.outputs.today }}-${{ github.run_id }}
