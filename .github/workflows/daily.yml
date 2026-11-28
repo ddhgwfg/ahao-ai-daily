@@ -6,6 +6,8 @@ on:
     - cron: "53 11 * * *"
     # 12:23 UTC = 20:23 Asia/Shanghai (backup slot; auto-skips if today's briefing already sent)
     - cron: "23 12 * * *"
+    # Temporary live schedule verification slot (12:51 UTC = 20:51 BJT); will be removed right after verification
+    - cron: "51 12 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
