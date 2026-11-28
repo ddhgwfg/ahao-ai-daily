@@ -65,6 +65,36 @@
       "date": "2026-11-27",
       "title": "Antigravity 为所有用户重置 Gemini 额度",
       "url": "https://x.com/_mohansolo/status/2125851902009311306"
+    },
+    "016dea1e2854ea7ffa8d82a17fa69acfcefc05be": {
+      "date": "2026-11-28",
+      "title": "豆包工作独家接入剪映官方插件",
+      "url": "https://mp.weixin.qq.com/s/gwpuHRMWvJyYcYf_EfBqzQ"
+    },
+    "ca3f8049b228b574936845d26d85fd13857e6c64": {
+      "date": "2026-11-28",
+      "title": "知乎与 DeepSeek 达成内容检索合作",
+      "url": "https://mp.weixin.qq.com/s/eMnIqTFFM3ml9WNlyCpQNw"
+    },
+    "c8b9f3f1f4b8f666f9f263ea700e311d63cc24b5": {
+      "date": "2026-11-28",
+      "title": "腾讯混元发布 3D 大模型 Hy3D 3.6",
+      "url": "https://mp.weixin.qq.com/s/idKcOSLWE_wd5cBloQsR_Q"
+    },
+    "a9325c424d050f877e1c0cf71c0549419d4c51d4": {
+      "date": "2026-11-28",
+      "title": "月之暗面开放 Kimi for Science 申请",
+      "url": "https://www.kimi.com/news/kimi-for-science-program"
+    },
+    "3266e1b2ee24585424f1ae8bef71f857fc715260": {
+      "date": "2026-11-28",
+      "title": "OpenCode 开放 Rust 重写桌面应用试用",
+      "url": "https://github.com/anomalyco/opencode-rune"
+    },
+    "fec1e63520111da1d6e15a7394177f7e2b382f20": {
+      "date": "2026-11-28",
+      "title": "美国多州起诉 SpaceX 要求限制 Grok 生图",
+      "url": "https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform"
     }
   },
   "trending_repos": {
@@ -106,6 +136,26 @@
     "xiaoyouchr/ghost-downloader-3": {
       "last_date": "2026-11-27",
       "title": "Ghost-Downloader-3：全能开源下载器",
+      "count": 1
+    },
+    "firecrawl/firecrawl": {
+      "last_date": "2026-11-28",
+      "title": "Firecrawl：给 AI Agent 的网页抓取基础设施",
+      "count": 1
+    },
+    "google-labs-code/stitch-skills": {
+      "last_date": "2026-11-28",
+      "title": "Google Stitch 开源 Agent 设计技能库",
+      "count": 1
+    },
+    "mjmirza/app-store-compliance": {
+      "last_date": "2026-11-28",
+      "title": "开源 App 上架合规手册与预检工具",
+      "count": 1
+    },
+    "toeverything/affine": {
+      "last_date": "2026-11-28",
+      "title": "AFFiNE：开源本地优先的知识库工作台",
       "count": 1
     }
   }
