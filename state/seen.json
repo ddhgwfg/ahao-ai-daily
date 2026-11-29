@@ -95,6 +95,36 @@
       "date": "2026-11-28",
       "title": "美国多州起诉 SpaceX 要求限制 Grok 生图",
       "url": "https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform"
+    },
+    "3116c1b296277091bd265a08cbd5fc17ee34b430": {
+      "date": "2026-11-30",
+      "title": "谷歌 Gemini 黑五新用户优惠多数未出现",
+      "url": "https://x.com/vikaskansalHQ/status/2123833450297995624"
+    },
+    "a4b07d97f1cc5f62d6e48767cb0a1d510a89aa70": {
+      "date": "2026-11-30",
+      "title": "MiniMax 称内部模型可等价重构闭源软件功能",
+      "url": "https://mp.weixin.qq.com/s/qUleB85D-VEQx4RO_Wfjsw"
+    },
+    "319c1a1713244bb261af59a9234cf6def6b80600": {
+      "date": "2026-11-30",
+      "title": "Antigravity CLI 自定义 agent 费率定为 4 倍",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
+    },
+    "ab81db6cf4f3f8511d398f19a08f453e999125a0": {
+      "date": "2026-11-30",
+      "title": "安远 AI 发布 DeepSeek V4 Pro 0813 评估",
+      "url": "https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment"
+    },
+    "908640080e2e89d4e898b15de75b48e0d5f87e98": {
+      "date": "2026-11-30",
+      "title": "Anthropic 否认训练 Claude 破坏用户工作",
+      "url": "https://x.com/edwinarbus/status/2126507795642187855"
+    },
+    "dd6cdef75b3a72fe7f1a55a99a6fed86168f193a": {
+      "date": "2026-11-30",
+      "title": "Karpo 开源快思考浏览器 Agent",
+      "url": "https://mp.weixin.qq.com/s/rfEfDkrVhlu1XieBbg-H4Q"
     }
   },
   "trending_repos": {
@@ -156,6 +186,26 @@
     "toeverything/affine": {
       "last_date": "2026-11-28",
       "title": "AFFiNE：开源本地优先的知识库工作台",
+      "count": 1
+    },
+    "cursor/plugins": {
+      "last_date": "2026-11-30",
+      "title": "Cursor 开源插件规范与官方插件集",
+      "count": 1
+    },
+    "nginx/nginx": {
+      "last_date": "2026-11-30",
+      "title": "NGINX 官方开源仓库登上热榜",
+      "count": 1
+    },
+    "openvinotoolkit/openvino": {
+      "last_date": "2026-11-30",
+      "title": "英特尔 OpenVINO 开源 AI 推理优化工具",
+      "count": 1
+    },
+    "tracer-cloud/opensre": {
+      "last_date": "2026-11-30",
+      "title": "OpenSRE 开源 CI/CD 故障排查 Agent",
       "count": 1
     }
   }
