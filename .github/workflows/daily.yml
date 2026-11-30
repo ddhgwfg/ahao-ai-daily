@@ -1,11 +1,8 @@
 name: Ahao AI Daily
 
 on:
-  schedule:
-    # 11:53 UTC = 19:53 Asia/Shanghai (primary off-peak slot)
-    - cron: "53 11 * * *"
-    # 12:23 UTC = 20:23 Asia/Shanghai (backup slot; auto-skips if today's briefing already sent)
-    - cron: "23 12 * * *"
+  # Scheduled via external cloud cron (cron-job.org -> workflow_dispatch at 20:00 Asia/Shanghai)
+  # to avoid GitHub Actions free schedule 8-hour queue delays.
   workflow_dispatch:
     inputs:
       dry_run:
