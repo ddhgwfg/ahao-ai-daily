@@ -160,18 +160,53 @@
       "date": "2026-11-30",
       "title": "上海AI Lab开源0.5B四维时空模型",
       "url": "https://mp.weixin.qq.com/s/8VMgyWbiIogPuDZqA_e84Q"
+    },
+    "86d7950de5f080383f6c83471c75650dec3b9249": {
+      "date": "2026-12-01",
+      "title": "阶跃星辰旗舰模型Step 5上线开放平台",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/step-5"
+    },
+    "e357eaaae9c80a4cc11c1f2ee94a57db81671150": {
+      "date": "2026-12-01",
+      "title": "Anthropic CEO推迟下一代模型预训练并提出立法原则",
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    },
+    "42e75c4eeacc3a395544ca7642b778bcebbce2c0": {
+      "date": "2026-12-01",
+      "title": "OpenAI呼吁为超级智能设动态能力上限",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future"
+    },
+    "cc7575f0399986acc66833124c64cfd1bc112f07": {
+      "date": "2026-12-01",
+      "title": "Google回应封号风波：自动安全系统误判",
+      "url": "https://x.com/NewsFromGoogle/status/2127222026578563134"
+    },
+    "96c7242c5c7383d47f09216c5f159a5fb8f969c1": {
+      "date": "2026-12-01",
+      "title": "Cursor更名为Grok Build并开放新版Agents Window",
+      "url": "https://grok.com/news/cursor-is-now-grok-build"
+    },
+    "edc6d3799d6043c03436c19c902e1079c38715d4": {
+      "date": "2026-12-01",
+      "title": "谷歌为搜索服务历史新增AI训练退出开关",
+      "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls"
+    },
+    "82110fbe1c34aaa145685198f734d220c3a2d09f": {
+      "date": "2026-12-01",
+      "title": "苹果与多家新闻出版商签约提升Siri回答",
+      "url": "https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc"
     }
   },
   "trending_repos": {
     "jingyaogong/minimind": {
-      "last_date": "2026-11-26",
-      "title": "3块钱两小时训出你自己的小模型",
-      "count": 1
+      "last_date": "2026-12-01",
+      "title": "MiniMind：3块钱2小时从零训练64M小模型",
+      "count": 2
     },
     "zhouxiaoka/autoclip": {
-      "last_date": "2026-11-26",
-      "title": "开源版OpusClip，一个链接自动出片",
-      "count": 1
+      "last_date": "2026-12-01",
+      "title": "AutoClip：本地开源AI长视频切片工具",
+      "count": 2
     },
     "mvanhorn/last30days-skill": {
       "last_date": "2026-11-30",
@@ -194,14 +229,14 @@
       "count": 2
     },
     "hkuds/cli-anything": {
-      "last_date": "2026-11-27",
-      "title": "CLI-Anything：让软件对 Agent 可用",
-      "count": 1
+      "last_date": "2026-12-01",
+      "title": "CLI-Anything：让软件对AI Agent原生可用",
+      "count": 2
     },
     "xiaoyouchr/ghost-downloader-3": {
-      "last_date": "2026-11-27",
-      "title": "Ghost-Downloader-3：全能开源下载器",
-      "count": 1
+      "last_date": "2026-12-01",
+      "title": "Ghost-Downloader-3：多协议下载器集大成者",
+      "count": 2
     },
     "firecrawl/firecrawl": {
       "last_date": "2026-11-28",
