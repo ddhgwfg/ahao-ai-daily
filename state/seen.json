@@ -195,6 +195,36 @@
       "date": "2026-12-01",
       "title": "苹果与多家新闻出版商签约提升Siri回答",
       "url": "https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc"
+    },
+    "982c31265ae3000ceadb3a5138457e63c598d012": {
+      "date": "2026-12-02",
+      "title": "亚马逊发布首款自研开放权重模型Ergo",
+      "url": "https://www.aboutamazon.com/amazon-ergo"
+    },
+    "26ff4033b15dabfa2f5703aebc6b3771ad0bf6a3": {
+      "date": "2026-12-02",
+      "title": "OpenAI发布网络安全模型并扩大AWS合作",
+      "url": "https://openai.com/business/partners/aws"
+    },
+    "61827bc80904f13611f6d5f25e075aab99d1b6e5": {
+      "date": "2026-12-02",
+      "title": "火山引擎发布豆包语音合成Seed TTS 3.0",
+      "url": "https://mp.weixin.qq.com/s/WRy4-LvJyKC5DBqgYq0LdQ"
+    },
+    "2f6c5d38d7db5fcd1d4c538bc5578abbc61a9dd6": {
+      "date": "2026-12-02",
+      "title": "百度开源ERNIE Unlimited SVG图像转矢量",
+      "url": "https://huggingface.co/baidu/Unlimited-SVG"
+    },
+    "32f300015a9033fe94b3f5049fde5652f42146a6": {
+      "date": "2026-12-02",
+      "title": "DeepMind开源CellGemma预测细胞反应",
+      "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research"
+    },
+    "a723b6e72e54a941c2360b9e61f2add26340d685": {
+      "date": "2026-12-02",
+      "title": "AgentScope开源决策模型Piccolo系列",
+      "url": "https://decisionplayground.agentscope.io/piccolo.html"
     }
   },
   "trending_repos": {
@@ -219,14 +249,14 @@
       "count": 2
     },
     "elementalsouls/claude-bughunter": {
-      "last_date": "2026-11-30",
+      "last_date": "2026-12-02",
       "title": "Claude-BugHunter：漏洞挖掘技能包",
-      "count": 2
+      "count": 3
     },
     "obra/superpowers": {
-      "last_date": "2026-11-30",
-      "title": "Superpowers：给编码Agent的开发方法论",
-      "count": 2
+      "last_date": "2026-12-02",
+      "title": "Superpowers：编码Agent开发方法论框架",
+      "count": 3
     },
     "hkuds/cli-anything": {
       "last_date": "2026-12-01",
@@ -244,9 +274,9 @@
       "count": 1
     },
     "google-labs-code/stitch-skills": {
-      "last_date": "2026-11-28",
-      "title": "Google Stitch 开源 Agent 设计技能库",
-      "count": 1
+      "last_date": "2026-12-02",
+      "title": "Stitch Skills：Google Stitch设计技能库",
+      "count": 2
     },
     "mjmirza/app-store-compliance": {
       "last_date": "2026-11-28",
@@ -254,9 +284,9 @@
       "count": 1
     },
     "toeverything/affine": {
-      "last_date": "2026-11-28",
-      "title": "AFFiNE：开源本地优先的知识库工作台",
-      "count": 1
+      "last_date": "2026-12-02",
+      "title": "AFFiNE：开源一体化知识库工作台",
+      "count": 2
     },
     "cursor/plugins": {
       "last_date": "2026-11-30",

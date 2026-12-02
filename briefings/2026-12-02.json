@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-02",
+  "date_cn": "2026年12月2日 · 周三",
+  "intro": "亚马逊开源首款自研模型，百度开源图像转SVG模型",
+  "ai_news": [
+    {
+      "id": "N1",
+      "title": "亚马逊发布首款自研开放权重模型Ergo",
+      "facts": "亚马逊发布其首款自研开放权重模型 Ergo，官方在 aboutamazon.com 公布了这一消息。目前公开信息仅确认其为开放权重发布，具体参数规模、能力范围与许可证条款尚未在候选素材中披露。\n这是亚马逊在大模型自研方向上首次以开放权重形式对外发布模型，此前其 Bedrock 平台主要以托管第三方模型为主。",
+      "takeaway": "开放权重意味着模型可以下载到本地或自有服务器运行，具体能做什么、能不能商用，要等官方放出模型卡和许可证才能判断。",
+      "summary": "亚马逊发布其首款自研开放权重模型 Ergo，官方在 aboutamazon.com 公布了这一消息。目前公开信息仅确认其为开放权重发布，具体参数规模、能力范围与许可证条款尚未在候选素材中披露。\n这是亚马逊在大模型自研方向上首次以开放权重形式对外发布模型，此前其 Bedrock 平台主要以托管第三方模型为主。\n💡 开放权重意味着模型可以下载到本地或自有服务器运行，具体能做什么、能不能商用，要等官方放出模型卡和许可证才能判断。",
+      "tag": "新模型",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-02T01:47:12Z"
+    },
+    {
+      "id": "N3",
+      "title": "OpenAI发布网络安全模型并扩大AWS合作",
+      "facts": "OpenAI 发布面向网络安全的模型 GPT-6.2 Cyber，同时宣布扩大与 AWS 的合作，双方将帮助企业在 re:Invent 大会期间把 AI 引入生产环境并强化网络防御。\n官方新闻稿将合作重点放在企业级安全防御与 AI 落地生产两条线上，具体模型参数、可用范围与定价未在素材中给出。",
+      "takeaway": "这类企业安全模型短期不会直接开放给个人，但企业客户后续在 AWS 上调用 AI 做安全检测的门槛和流程可能会简化。",
+      "summary": "OpenAI 发布面向网络安全的模型 GPT-6.2 Cyber，同时宣布扩大与 AWS 的合作，双方将帮助企业在 re:Invent 大会期间把 AI 引入生产环境并强化网络防御。\n官方新闻稿将合作重点放在企业级安全防御与 AI 落地生产两条线上，具体模型参数、可用范围与定价未在素材中给出。\n💡 这类企业安全模型短期不会直接开放给个人，但企业客户后续在 AWS 上调用 AI 做安全检测的门槛和流程可能会简化。",
+      "tag": "产品",
+      "url": "https://openai.com/business/partners/aws",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-02T01:47:12Z"
+    },
+    {
+      "id": "N4",
+      "title": "火山引擎发布豆包语音合成Seed TTS 3.0",
+      "facts": "火山引擎推出新一代豆包语音合成模型 Seed TTS 3.0，原生支持 80 多个控制标签，用户在文本中写入方括号标签即可控制每句话的情绪强度、气息状态、停顿节奏和发声方式。\n模型提供极速复刻与精品复刻两套声音复刻方案，配备 1000 多个官方音色，支持超 100 种语言和 17 种中文方言，同一音色无需重新录制即可切换多国语言。定价为每百万字符 20 美元，已在即梦、剪映、LibTV、TapNow 等应用上线，API 通过火山引擎开放。",
+      "takeaway": "做短视频配音、有声书或方言内容的人，现在可以在剪映、即梦等常用工具里直接用到带情绪和停顿控制的合成语音，按字符计费。",
+      "summary": "火山引擎推出新一代豆包语音合成模型 Seed TTS 3.0，原生支持 80 多个控制标签，用户在文本中写入方括号标签即可控制每句话的情绪强度、气息状态、停顿节奏和发声方式。\n模型提供极速复刻与精品复刻两套声音复刻方案，配备 1000 多个官方音色，支持超 100 种语言和 17 种中文方言，同一音色无需重新录制即可切换多国语言。定价为每百万字符 20 美元，已在即梦、剪映、LibTV、TapNow 等应用上线，API 通过火山引擎开放。\n💡 做短视频配音、有声书或方言内容的人，现在可以在剪映、即梦等常用工具里直接用到带情绪和停顿控制的合成语音，按字符计费。",
+      "tag": "新模型",
+      "url": "https://mp.weixin.qq.com/s/WRy4-LvJyKC5DBqgYq0LdQ",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-02T01:47:12Z"
+    },
+    {
+      "id": "N5",
+      "title": "百度开源ERNIE Unlimited SVG图像转矢量",
+      "facts": "百度发布并开源多模态模型 ERNIE Unlimited SVG，先识别图像中的对象、轮廓、颜色及元素关系，再逐笔重建为带精确坐标和独立图层的 SVG，每个元素保持可编辑。\n模型基于 DeepSeek-OCR，每个 token 激活约 0.5B 参数，可本地部署，官方称生成超过 1 万 token 仍能保持实时速度。百度称其不局限于徽标和图标，还能处理复杂版式 PDF、CAD 图纸、建筑蓝图和平面图，权重已在 Hugging Face 发布。",
+      "takeaway": "需要把扫描图、图纸或 PDF 转成可编辑矢量文件的设计和工程人员，可以下载权重在本地跑，省掉手工描图的时间。",
+      "summary": "百度发布并开源多模态模型 ERNIE Unlimited SVG，先识别图像中的对象、轮廓、颜色及元素关系，再逐笔重建为带精确坐标和独立图层的 SVG，每个元素保持可编辑。\n模型基于 DeepSeek-OCR，每个 token 激活约 0.5B 参数，可本地部署，官方称生成超过 1 万 token 仍能保持实时速度。百度称其不局限于徽标和图标，还能处理复杂版式 PDF、CAD 图纸、建筑蓝图和平面图，权重已在 Hugging Face 发布。\n💡 需要把扫描图、图纸或 PDF 转成可编辑矢量文件的设计和工程人员，可以下载权重在本地跑，省掉手工描图的时间。",
+      "tag": "开源",
+      "url": "https://huggingface.co/baidu/Unlimited-SVG",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-02T01:47:12Z"
+    },
+    {
+      "id": "N6",
+      "title": "DeepMind开源CellGemma预测细胞反应",
+      "facts": "Google DeepMind 发布开放模型 CellGemma，基于 Gemma 4 E4B、以 Apache 2.0 开放权重，用于预测人体细胞对小分子药物、CRISPR 干预、细胞因子和临床治疗的反应，可在单张工作站 GPU 上做虚拟筛选。\n研究团队称其在 32 项留出评测中恢复了 49% 的可实现生物信号，高于均值基线的 33%。团队与宾夕法尼亚大学等合作虚拟筛选近 2 万个基因和 1.5 万个化合物，实验发现部分化合物可提高甲状腺癌细胞表面 GPNMB 表达、增强 CAR T 细胞杀伤，效果因细胞系而异。官方说明该模型仅限研究用途。",
+      "takeaway": "这是给科研人员用的工具，普通人用不上，但若后续药物筛选因此提速，相关癌症疗法的研发周期可能缩短。",
+      "summary": "Google DeepMind 发布开放模型 CellGemma，基于 Gemma 4 E4B、以 Apache 2.0 开放权重，用于预测人体细胞对小分子药物、CRISPR 干预、细胞因子和临床治疗的反应，可在单张工作站 GPU 上做虚拟筛选。\n研究团队称其在 32 项留出评测中恢复了 49% 的可实现生物信号，高于均值基线的 33%。团队与宾夕法尼亚大学等合作虚拟筛选近 2 万个基因和 1.5 万个化合物，实验发现部分化合物可提高甲状腺癌细胞表面 GPNMB 表达、增强 CAR T 细胞杀伤，效果因细胞系而异。官方说明该模型仅限研究用途。\n💡 这是给科研人员用的工具，普通人用不上，但若后续药物筛选因此提速，相关癌症疗法的研发周期可能缩短。",
+      "tag": "开源",
+      "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-02T01:47:12Z"
+    },
+    {
+      "id": "N7",
+      "title": "AgentScope开源决策模型Piccolo系列",
+      "facts": "AgentScope 团队发布多模态决策模型系列 Piccolo，覆盖 0.8B 至 27B。给定当前状态、问题和候选项，模型返回程序可直接使用的结构化判断与候选概率，用于工具审核、上下文筛选、数据工作流和交互游戏。\n该系列通过 Agentic Data Engineering 和递归自我改进协同优化模型与数据。研究称 27B-VL 版以 75.59 分登顶 Decision Index Vision Full 榜单，针对性数据策划可使 4B 至 9B 模型在特定工作流媲美 27B 基线。权重和代码以 Apache-2.0 开放，已集成至 QwenPaw。",
+      "takeaway": "做 Agent 或自动化流程的开发者可以直接接入这套模型做选项判断，小尺寸版本在普通显卡上也能跑，省掉自己微调分类模型的功夫。",
+      "summary": "AgentScope 团队发布多模态决策模型系列 Piccolo，覆盖 0.8B 至 27B。给定当前状态、问题和候选项，模型返回程序可直接使用的结构化判断与候选概率，用于工具审核、上下文筛选、数据工作流和交互游戏。\n该系列通过 Agentic Data Engineering 和递归自我改进协同优化模型与数据。研究称 27B-VL 版以 75.59 分登顶 Decision Index Vision Full 榜单，针对性数据策划可使 4B 至 9B 模型在特定工作流媲美 27B 基线。权重和代码以 Apache-2.0 开放，已集成至 QwenPaw。\n💡 做 Agent 或自动化流程的开发者可以直接接入这套模型做选项判断，小尺寸版本在普通显卡上也能跑，省掉自己微调分类模型的功夫。",
+      "tag": "开源",
+      "url": "https://decisionplayground.agentscope.io/piccolo.html",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-02T01:47:12Z"
+    }
+  ],
+  "github_trending": [
+    {
+      "id": "G5",
+      "repo": "elementalsouls/Claude-BugHunter",
+      "title": "Claude-BugHunter：漏洞挖掘技能包",
+      "facts": "Claude-BugHunter 是一套面向漏洞挖掘与外部红队工作的 Claude Code 技能包，包含 85 个技能、16 个斜杠命令、覆盖 24 类核心漏洞的 681 条公开报告模式，以及企业身份与基础设施攻击矩阵。\n项目提供项目文件夹脚手架与 Burp MCP 集成，作者称已在授权红队与漏洞赏金项目及 DVWA、OWASP Juice Shop 等公开训练平台上验证，采用 Python 编写，当日新增 1593 颗星。",
+      "takeaway": "做安全测试的人可以装上让 Claude Code 按固定方法论排查漏洞，但必须只在获得授权的目标上使用，普通用户别拿它去扫别人的网站。",
+      "summary": "Claude-BugHunter 是一套面向漏洞挖掘与外部红队工作的 Claude Code 技能包，包含 85 个技能、16 个斜杠命令、覆盖 24 类核心漏洞的 681 条公开报告模式，以及企业身份与基础设施攻击矩阵。\n项目提供项目文件夹脚手架与 Burp MCP 集成，作者称已在授权红队与漏洞赏金项目及 DVWA、OWASP Juice Shop 等公开训练平台上验证，采用 Python 编写，当日新增 1593 颗星。\n💡 做安全测试的人可以装上让 Claude Code 按固定方法论排查漏洞，但必须只在获得授权的目标上使用，普通用户别拿它去扫别人的网站。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "language": "Python",
+      "total_stars": 32457,
+      "stars_today": 1593
+    },
+    {
+      "id": "G6",
+      "repo": "obra/superpowers",
+      "title": "Superpowers：编码Agent开发方法论框架",
+      "facts": "Superpowers 是一套面向编码 Agent 的软件开发方法论框架，由一组可组合的技能和初始指令构成，确保 Agent 按流程调用这些技能。\n项目支持 Claude Code、Antigravity、Codex CLI、Cursor、Gemini CLI、GitHub Copilot CLI、OpenCode、Qwen Code 等多种编码工具，核心流程是让 Agent 先厘清需求并拆成可读的规格，再进入编码，采用 Shell 编写，当日新增 975 颗星。",
+      "takeaway": "已经在用 Claude Code 或 Cursor 写代码的人可以装上试试，让 Agent 先问清需求再动手，减少改到一半发现方向错了的情况。",
+      "summary": "Superpowers 是一套面向编码 Agent 的软件开发方法论框架，由一组可组合的技能和初始指令构成，确保 Agent 按流程调用这些技能。\n项目支持 Claude Code、Antigravity、Codex CLI、Cursor、Gemini CLI、GitHub Copilot CLI、OpenCode、Qwen Code 等多种编码工具，核心流程是让 Agent 先厘清需求并拆成可读的规格，再进入编码，采用 Shell 编写，当日新增 975 颗星。\n💡 已经在用 Claude Code 或 Cursor 写代码的人可以装上试试，让 Agent 先问清需求再动手，减少改到一半发现方向错了的情况。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/obra/superpowers",
+      "language": "Shell",
+      "total_stars": 331019,
+      "stars_today": 975
+    },
+    {
+      "id": "G4",
+      "repo": "toeverything/AFFiNE",
+      "title": "AFFiNE：开源一体化知识库工作台",
+      "facts": "AFFiNE 是一款隐私优先、本地优先的开源一体化工作空间，定位为 Notion 与 Miro 的替代品，将文档、白板与表格融合在同一平台，支持知识管理、演示与数字资产管理。\n项目采用 TypeScript 编写，提供在线演示与自托管方案，当日新增 466 颗星，累计约 8.1 万星。",
+      "takeaway": "想摆脱 Notion 订阅、又需要文档加白板一起用的人可以自建部署，数据留在自己机器上，代价是要自己维护服务。",
+      "summary": "AFFiNE 是一款隐私优先、本地优先的开源一体化工作空间，定位为 Notion 与 Miro 的替代品，将文档、白板与表格融合在同一平台，支持知识管理、演示与数字资产管理。\n项目采用 TypeScript 编写，提供在线演示与自托管方案，当日新增 466 颗星，累计约 8.1 万星。\n💡 想摆脱 Notion 订阅、又需要文档加白板一起用的人可以自建部署，数据留在自己机器上，代价是要自己维护服务。",
+      "usefulness": "普通人可直接用",
+      "url": "https://github.com/toeverything/AFFiNE",
+      "language": "TypeScript",
+      "total_stars": 81518,
+      "stars_today": 466
+    },
+    {
+      "id": "G2",
+      "repo": "google-labs-code/stitch-skills",
+      "title": "Stitch Skills：Google Stitch设计技能库",
+      "facts": "Stitch Skills 是 Google 为 Stitch 提供的一组 Agent 技能与插件，遵循 Agent Skills 开放标准，兼容 Antigravity、Claude Code、Codex、Cursor、GitHub Copilot、OpenCode 等编码 Agent。\n使用前需配置 Stitch MCP 服务器，并在 stitch.withgoogle.com 创建 API Key 或走 OAuth 认证，采用 TypeScript 编写，当日新增 399 颗星。",
+      "takeaway": "用 AI 编码工具做界面设计的人可以接入这套技能，让 Agent 直接调用 Stitch 生成设计稿，前提是先去申请一个 Stitch API Key。",
+      "summary": "Stitch Skills 是 Google 为 Stitch 提供的一组 Agent 技能与插件，遵循 Agent Skills 开放标准，兼容 Antigravity、Claude Code、Codex、Cursor、GitHub Copilot、OpenCode 等编码 Agent。\n使用前需配置 Stitch MCP 服务器，并在 stitch.withgoogle.com 创建 API Key 或走 OAuth 认证，采用 TypeScript 编写，当日新增 399 颗星。\n💡 用 AI 编码工具做界面设计的人可以接入这套技能，让 Agent 直接调用 Stitch 生成设计稿，前提是先去申请一个 Stitch API Key。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "language": "TypeScript",
+      "total_stars": 15466,
+      "stars_today": 399
+    }
+  ],
+  "warnings": [],
+  "meta": {
+    "news": {
+      "date": "2026-12-02",
+      "ok_sources": [
+        "juya",
+        "openai_blog",
+        "google_ai",
+        "hf_blog",
+        "theverge_ai",
+        "mit_tr",
+        "simonwillison",
+        "hn_front",
+        "jiqizhixin",
+        "sspai"
+      ],
+      "failed_sources": [
+        {
+          "id": "qbitai",
+          "name": "量子位",
+          "error": "TimeoutError: Source fetch timed out after 45s"
+        }
+      ],
+      "window_hours": 48,
+      "candidate_count": 36,
+      "raw_count": 2460,
+      "enriched_short_summaries": 0,
+      "by_source": {
+        "橘鸦 AI 早报": 10,
+        "OpenAI News": 1,
+        "Hugging Face Blog": 3,
+        "Google AI Blog": 1,
+        "The Verge AI": 5,
+        "MIT Technology Review": 4,
+        "Hacker News": 3,
+        "Simon Willison's Weblog": 4,
+        "机器之心": 5
+      }
+    },
+    "trending": {
+      "date": "2026-12-02",
+      "mode": "trending",
+      "trending_url": "https://github.com/trending?since=daily",
+      "raw_count": 16,
+      "candidate_count": 6,
+      "readme_attempted": 6,
+      "readme_fetched": 6,
+      "relaxed_cooldown": true,
+      "error": "",
+      "fallback_error": ""
+    },
+    "model": "deepseek-chat",
+    "attempts": 1,
+    "usage": {
+      "prompt_tokens": 9589,
+      "completion_tokens": 1815,
+      "total_tokens": 11404
+    }
+  }
+}
