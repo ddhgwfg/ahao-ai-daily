@@ -225,6 +225,46 @@
       "date": "2026-12-02",
       "title": "AgentScope开源决策模型Piccolo系列",
       "url": "https://decisionplayground.agentscope.io/piccolo.html"
+    },
+    "bef04c4cd1bf5227610cc568e35d496d833a7c22": {
+      "date": "2026-12-03",
+      "title": "谷歌发布Gemini 4 Live语音模型",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate"
+    },
+    "ce9f074122063361da5efe40447b7e8c2c9bcb48": {
+      "date": "2026-12-03",
+      "title": "Gemini Tasks免费扩至190个国家地区",
+      "url": "https://support.google.com/gemini/answer/17094507"
+    },
+    "3332ddfe7f2580a8987ae0289ae6ac3b5f09597a": {
+      "date": "2026-12-03",
+      "title": "智谱上线GLM-5.4 API，价格持平",
+      "url": "https://docs.bigmodel.cn/cn/guide/start/pricing"
+    },
+    "3c9a851a413d7ac0b39a4911076e6d0c7dfbec99": {
+      "date": "2026-12-03",
+      "title": "SubQ Savant支持400万token上下文",
+      "url": "https://subq.ai/introducing-subq-savant"
+    },
+    "7a54126c77136369cb61f3eb24e16d738b1a41be": {
+      "date": "2026-12-03",
+      "title": "Fish Audio发布S3 Pro语音模型",
+      "url": "https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro"
+    },
+    "9b17f63a501246534f1892e510dc0b7db1537eb0": {
+      "date": "2026-12-03",
+      "title": "字节发布沉浸视频生成模型Seedance Space",
+      "url": "https://www.picoxr.com/cn/products/pico-space-pro"
+    },
+    "472e764eb88a464dfe06092658e962e337314572": {
+      "date": "2026-12-03",
+      "title": "OpenAI向Plus及欧洲用户开放Dots",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+    },
+    "d34106b09ab5a0bd364ffefae725571bc5fa7707": {
+      "date": "2026-12-03",
+      "title": "Instagram将限制未标注AI写实内容推荐",
+      "url": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked"
     }
   },
   "trending_repos": {
@@ -244,9 +284,9 @@
       "count": 2
     },
     "cathrynlavery/diagram-design": {
-      "last_date": "2026-11-30",
-      "title": "diagram-design：52种图表一键生成",
-      "count": 2
+      "last_date": "2026-12-03",
+      "title": "diagram-design：给AI编程助手画图表",
+      "count": 3
     },
     "elementalsouls/claude-bughunter": {
       "last_date": "2026-12-02",
@@ -269,9 +309,9 @@
       "count": 2
     },
     "firecrawl/firecrawl": {
-      "last_date": "2026-11-28",
-      "title": "Firecrawl：给 AI Agent 的网页抓取基础设施",
-      "count": 1
+      "last_date": "2026-12-03",
+      "title": "Firecrawl：给Agent接上网页与数据源",
+      "count": 2
     },
     "google-labs-code/stitch-skills": {
       "last_date": "2026-12-02",
@@ -279,9 +319,9 @@
       "count": 2
     },
     "mjmirza/app-store-compliance": {
-      "last_date": "2026-11-28",
-      "title": "开源 App 上架合规手册与预检工具",
-      "count": 1
+      "last_date": "2026-12-03",
+      "title": "App Store合规手册收录128种拒审模式",
+      "count": 2
     },
     "toeverything/affine": {
       "last_date": "2026-12-02",
@@ -289,9 +329,9 @@
       "count": 2
     },
     "cursor/plugins": {
-      "last_date": "2026-11-30",
-      "title": "Cursor 开源插件规范与官方插件集",
-      "count": 1
+      "last_date": "2026-12-03",
+      "title": "Cursor官方插件仓库上线多款插件",
+      "count": 2
     },
     "nginx/nginx": {
       "last_date": "2026-11-30",
