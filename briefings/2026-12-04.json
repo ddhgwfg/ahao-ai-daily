@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-04",
+  "date_cn": "2026年12月4日 · 周五",
+  "intro": "MiniMax 发布 2.74T 参数 M4，Qwen 4 端侧模型亮相",
+  "ai_news": [
+    {
+      "id": "N1",
+      "title": "MiniMax 发布旗舰模型 M4，参数达 2.74T",
+      "facts": "MiniMax 发布旗舰模型 M4，总参数规模达 2.74 万亿，为该公司迄今参数最大的模型。据橘鸦 AI 早报转述，官方将其定位为旗舰级通用模型。\n目前公开信息集中在参数规模，具体上下文长度、定价与开放范围尚未在候选素材中披露。",
+      "takeaway": "参数规模已进入万亿级俱乐部，但普通用户能否用上、按什么价格用，还得等官方公布 API 或产品入口。",
+      "summary": "MiniMax 发布旗舰模型 M4，总参数规模达 2.74 万亿，为该公司迄今参数最大的模型。据橘鸦 AI 早报转述，官方将其定位为旗舰级通用模型。\n目前公开信息集中在参数规模，具体上下文长度、定价与开放范围尚未在候选素材中披露。\n💡 参数规模已进入万亿级俱乐部，但普通用户能否用上、按什么价格用，还得等官方公布 API 或产品入口。",
+      "tag": "新模型",
+      "url": "https://mp.weixin.qq.com/s/W7QO62j4ltKKipv5VIgD9w",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-04T01:46:13Z"
+    },
+    {
+      "id": "N6",
+      "title": "Qwen 4 发布，主打端侧前沿智能",
+      "facts": "阿里 Qwen 团队在 Hugging Face 博客发布 Qwen 4，官方定位为「端侧可用的前沿智能」，即把较强能力压缩到本地设备运行。\nHacker News 上同步出现 Qwen4-35B-A3B 的讨论，该型号采用 350 亿总参数、30 亿激活的 MoE 结构，Artificial Analysis 已收录其评测页面。",
+      "takeaway": "端侧模型意味着手机或笔记本本地跑 AI 更现实，隐私更好、不联网也能用，但实际体验要看具体机型的算力和内存。",
+      "summary": "阿里 Qwen 团队在 Hugging Face 博客发布 Qwen 4，官方定位为「端侧可用的前沿智能」，即把较强能力压缩到本地设备运行。\nHacker News 上同步出现 Qwen4-35B-A3B 的讨论，该型号采用 350 亿总参数、30 亿激活的 MoE 结构，Artificial Analysis 已收录其评测页面。\n💡 端侧模型意味着手机或笔记本本地跑 AI 更现实，隐私更好、不联网也能用，但实际体验要看具体机型的算力和内存。",
+      "tag": "新模型",
+      "url": "https://huggingface.co/blog/qwen4",
+      "source": "Hugging Face Blog",
+      "published_at": "2026-12-04T00:00:00Z"
+    },
+    {
+      "id": "N7",
+      "title": "Gemini API 支持对话中途修改指令",
+      "facts": "Google 在 Gemini API 中推出「对话中途指令」预览功能，允许开发者在多轮对话进行中动态调整系统指令与可用工具，而不必重开一轮会话。\n官方博客称该能力以预览形式提供，主要面向需要在长对话中切换任务或权限的 Agent 类应用。",
+      "takeaway": "对普通用户来说，以后用 AI 助手时中途改需求、换工具会更顺，不用每次重新开一个对话。",
+      "summary": "Google 在 Gemini API 中推出「对话中途指令」预览功能，允许开发者在多轮对话进行中动态调整系统指令与可用工具，而不必重开一轮会话。\n官方博客称该能力以预览形式提供，主要面向需要在长对话中切换任务或权限的 Agent 类应用。\n💡 对普通用户来说，以后用 AI 助手时中途改需求、换工具会更顺，不用每次重新开一个对话。",
+      "tag": "产品",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates",
+      "source": "Google AI Blog",
+      "published_at": "2026-12-03T18:00:00Z"
+    },
+    {
+      "id": "N3",
+      "title": "TRAE 独家上线匿名模型 Kuka-T 限免两周",
+      "facts": "TRAE 宣布匿名模型 Kuka-T 独家上线 TRAE 中国版。12 月 3 日 12 时至 12 月 17 日 12 时，全部用户可在限额内免费体验，期间消耗的 Token 由 TRAE 承担。\n当日额度用完后当天无法继续使用，次日 0 点恢复。官方未披露该模型的具体参数、上下文长度与背后厂商。",
+      "takeaway": "国内用户现在打开 TRAE 就能免费试这个匿名模型，额度每天刷新，适合先拿来对比它和常用模型的写代码表现。",
+      "summary": "TRAE 宣布匿名模型 Kuka-T 独家上线 TRAE 中国版。12 月 3 日 12 时至 12 月 17 日 12 时，全部用户可在限额内免费体验，期间消耗的 Token 由 TRAE 承担。\n当日额度用完后当天无法继续使用，次日 0 点恢复。官方未披露该模型的具体参数、上下文长度与背后厂商。\n💡 国内用户现在打开 TRAE 就能免费试这个匿名模型，额度每天刷新，适合先拿来对比它和常用模型的写代码表现。",
+      "tag": "新模型",
+      "url": "https://mp.weixin.qq.com/s/ulzv3V4s3beInUaRj1eZ_A",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-04T01:46:13Z"
+    },
+    {
+      "id": "N4",
+      "title": "抖音开放平台推出实验性 CLI 供 Agent 调用",
+      "facts": "抖音开放平台提供实验性客户端 douyin-open-cli 及配套 Skill，用户扫码授权后，第三方 AI 工具可调用作品投稿、评论互动、搜索与历史记录查询等接口，还可创建 AI 分身、修改人设或部署自建 Agent。\n官方标注为实验性发行包，可用范围取决于服务端渠道、应用权限与用户授权；写入操作须由用户确认目标与内容，用户可在抖音授权管理中撤回授权。",
+      "takeaway": "想让 AI 助手代发抖音、管评论的人可以试，但这是实验功能，授权后第三方工具能读到你的账号数据，撤回授权也删不掉对方已保存的内容。",
+      "summary": "抖音开放平台提供实验性客户端 douyin-open-cli 及配套 Skill，用户扫码授权后，第三方 AI 工具可调用作品投稿、评论互动、搜索与历史记录查询等接口，还可创建 AI 分身、修改人设或部署自建 Agent。\n官方标注为实验性发行包，可用范围取决于服务端渠道、应用权限与用户授权；写入操作须由用户确认目标与内容，用户可在抖音授权管理中撤回授权。\n💡 想让 AI 助手代发抖音、管评论的人可以试，但这是实验功能，授权后第三方工具能读到你的账号数据，撤回授权也删不掉对方已保存的内容。",
+      "tag": "产品",
+      "url": "https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/microapp/86028a46-aa98-44d8-96eb-7b6add11cbe9.html",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-04T01:46:13Z"
+    },
+    {
+      "id": "N5",
+      "title": "PaddleOCR 发布 VL-1.8，新增 8 种民族文字",
+      "facts": "PaddleOCR 发布 VL-1.8 模型，在原有文字识别能力基础上新增对 8 种少数民族文字的支持。\n该模型属于飞桨 PaddleOCR 系列的多模态文档识别模型，官方通过公众号公布此次更新，具体精度指标与开源协议细节未在候选摘要中展开。",
+      "takeaway": "做文档数字化、民族地区政务或教育类应用的人可以直接升级，少数字民族文字的扫描件终于能被自动识别了。",
+      "summary": "PaddleOCR 发布 VL-1.8 模型，在原有文字识别能力基础上新增对 8 种少数民族文字的支持。\n该模型属于飞桨 PaddleOCR 系列的多模态文档识别模型，官方通过公众号公布此次更新，具体精度指标与开源协议细节未在候选摘要中展开。\n💡 做文档数字化、民族地区政务或教育类应用的人可以直接升级，少数字民族文字的扫描件终于能被自动识别了。",
+      "tag": "开源",
+      "url": "https://mp.weixin.qq.com/s/XWTqe6OM2BylOjAo6--HcA",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-04T01:46:13Z"
+    }
+  ],
+  "github_trending": [
+    {
+      "id": "G8",
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "title": "Chrome DevTools 官方 MCP，让编码 Agent 操控浏览器",
+      "facts": "chrome-devtools-mcp 是 Chrome DevTools 团队推出的 MCP 服务器与 CLI，让 Antigravity、Claude、Cursor、Copilot 等编码 Agent 控制并检查真实 Chrome 浏览器。\n它支持录制性能 trace 并提取优化建议、分析网络请求、截图、读取控制台报错（含 source map 堆栈），并基于 Puppeteer 实现带自动等待的可靠自动化。项目为 TypeScript 编写，累计约 6 万星。",
+      "takeaway": "写前端或用 AI 改网页的人装上后，Agent 能自己开浏览器点页面、看报错、查性能，调试省不少来回；普通用户暂时用不上。",
+      "summary": "chrome-devtools-mcp 是 Chrome DevTools 团队推出的 MCP 服务器与 CLI，让 Antigravity、Claude、Cursor、Copilot 等编码 Agent 控制并检查真实 Chrome 浏览器。\n它支持录制性能 trace 并提取优化建议、分析网络请求、截图、读取控制台报错（含 source map 堆栈），并基于 Puppeteer 实现带自动等待的可靠自动化。项目为 TypeScript 编写，累计约 6 万星。\n💡 写前端或用 AI 改网页的人装上后，Agent 能自己开浏览器点页面、看报错、查性能，调试省不少来回；普通用户暂时用不上。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "language": "TypeScript",
+      "total_stars": 60444,
+      "stars_today": 156
+    },
+    {
+      "id": "G4",
+      "repo": "andrewyng/openworker",
+      "title": "吴恩达团队开源 OpenWorker 桌面 AI 同事",
+      "facts": "OpenWorker 是 andrewyng 团队推出的桌面 AI 工作应用与 Harness SDK，可在本机完成调研、写作、代码审查及跨工具任务，支持自带云端模型密钥或用 Ollama 本地运行。\n用户可为 Agent 设置权限并指定哪些操作需人工批准，命令可运行在 NVIDIA OpenShell 沙箱内；SDK 用于自建桌面与网页 Agent 应用。项目为 Python 编写，累计约 2 万星。",
+      "takeaway": "想在自己电脑上跑一个能查资料、改代码的 AI 助手可以直接下载桌面版，模型密钥自备，敏感操作会先问你。",
+      "summary": "OpenWorker 是 andrewyng 团队推出的桌面 AI 工作应用与 Harness SDK，可在本机完成调研、写作、代码审查及跨工具任务，支持自带云端模型密钥或用 Ollama 本地运行。\n用户可为 Agent 设置权限并指定哪些操作需人工批准，命令可运行在 NVIDIA OpenShell 沙箱内；SDK 用于自建桌面与网页 Agent 应用。项目为 Python 编写，累计约 2 万星。\n💡 想在自己电脑上跑一个能查资料、改代码的 AI 助手可以直接下载桌面版，模型密钥自备，敏感操作会先问你。",
+      "usefulness": "普通人可直接用",
+      "url": "https://github.com/andrewyng/openworker",
+      "language": "Python",
+      "total_stars": 20179,
+      "stars_today": 291
+    },
+    {
+      "id": "G3",
+      "repo": "thesysdev/openui",
+      "title": "OpenUI 开源生成式 UI 标准，Token 省六成",
+      "facts": "OpenUI 是 thesysdev 推出的全栈、框架无关生成式 UI 框架，核心是紧凑的流式语言 OpenUI Lang，官方称比 JSON 少用最多 67% 的 Token。\n它提供 React、Vue、Svelte、Angular 一方运行时，React 另带组件库与现成聊天界面，可让模型边输出边渲染结构化 UI。项目为 TypeScript 编写，累计约 1.67 万星。",
+      "takeaway": "做 AI 聊天界面或让模型直接生成表单、卡片的开发者可以接入，省 Token 也省自己写渲染层；普通用户只会间接感受到 AI 应用界面更丰富。",
+      "summary": "OpenUI 是 thesysdev 推出的全栈、框架无关生成式 UI 框架，核心是紧凑的流式语言 OpenUI Lang，官方称比 JSON 少用最多 67% 的 Token。\n它提供 React、Vue、Svelte、Angular 一方运行时，React 另带组件库与现成聊天界面，可让模型边输出边渲染结构化 UI。项目为 TypeScript 编写，累计约 1.67 万星。\n💡 做 AI 聊天界面或让模型直接生成表单、卡片的开发者可以接入，省 Token 也省自己写渲染层；普通用户只会间接感受到 AI 应用界面更丰富。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/thesysdev/openui",
+      "language": "TypeScript",
+      "total_stars": 16718,
+      "stars_today": 222
+    },
+    {
+      "id": "G6",
+      "repo": "ravindu644/Droidspaces-OSS",
+      "title": "Droidspaces 在安卓上原生跑完整 Linux",
+      "facts": "Droidspaces 是轻量级类 LXC 容器运行时，可在已 root 的安卓手机或 Linux PC 上以容器方式启动 Ubuntu、Debian、Fedora、Arch、Alpine、NixOS 等完整发行版，各自以 systemd 等 init 作为 PID 1。\n它不做模拟也不开虚拟机，程序以原生速度运行，单个约 450KB 静态二进制完成全部工作，安卓端有图形应用驱动；支持 NAT、网关与 macvlan 三种网络模式，并可借 Termux:X11 显示桌面。",
+      "takeaway": "手里有已 root 安卓机的人可以把它当随身 Linux 服务器用，跑服务、开桌面都行；没 root 的手机装不了。",
+      "summary": "Droidspaces 是轻量级类 LXC 容器运行时，可在已 root 的安卓手机或 Linux PC 上以容器方式启动 Ubuntu、Debian、Fedora、Arch、Alpine、NixOS 等完整发行版，各自以 systemd 等 init 作为 PID 1。\n它不做模拟也不开虚拟机，程序以原生速度运行，单个约 450KB 静态二进制完成全部工作，安卓端有图形应用驱动；支持 NAT、网关与 macvlan 三种网络模式，并可借 Termux:X11 显示桌面。\n💡 手里有已 root 安卓机的人可以把它当随身 Linux 服务器用，跑服务、开桌面都行；没 root 的手机装不了。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/ravindu644/Droidspaces-OSS",
+      "language": "Kotlin",
+      "total_stars": 2877,
+      "stars_today": 134
+    }
+  ],
+  "warnings": [],
+  "meta": {
+    "news": {
+      "date": "2026-12-04",
+      "ok_sources": [
+        "juya",
+        "openai_blog",
+        "google_ai",
+        "hf_blog",
+        "theverge_ai",
+        "mit_tr",
+        "simonwillison",
+        "hn_front",
+        "qbitai",
+        "jiqizhixin",
+        "sspai"
+      ],
+      "failed_sources": [],
+      "window_hours": 48,
+      "candidate_count": 40,
+      "raw_count": 2495,
+      "enriched_short_summaries": 0,
+      "by_source": {
+        "橘鸦 AI 早报": 5,
+        "Hugging Face Blog": 3,
+        "Google AI Blog": 3,
+        "OpenAI News": 4,
+        "The Verge AI": 4,
+        "MIT Technology Review": 3,
+        "Hacker News": 4,
+        "量子位": 4,
+        "Simon Willison's Weblog": 4,
+        "机器之心": 4,
+        "少数派": 2
+      }
+    },
+    "trending": {
+      "date": "2026-12-04",
+      "mode": "trending",
+      "trending_url": "https://github.com/trending?since=daily",
+      "raw_count": 10,
+      "candidate_count": 9,
+      "readme_attempted": 9,
+      "readme_fetched": 9,
+      "relaxed_cooldown": false,
+      "error": "",
+      "fallback_error": ""
+    },
+    "model": "deepseek-chat",
+    "attempts": 1,
+    "usage": {
+      "prompt_tokens": 9331,
+      "completion_tokens": 1649,
+      "total_tokens": 10980
+    }
+  }
+}

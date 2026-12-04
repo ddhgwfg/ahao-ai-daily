@@ -265,6 +265,36 @@
       "date": "2026-12-03",
       "title": "Instagram将限制未标注AI写实内容推荐",
       "url": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked"
+    },
+    "8cad80d9111343c1a06fb5371550e4db19c4c451": {
+      "date": "2026-12-04",
+      "title": "MiniMax 发布旗舰模型 M4，参数达 2.74T",
+      "url": "https://mp.weixin.qq.com/s/W7QO62j4ltKKipv5VIgD9w"
+    },
+    "dbb2285f26a4166af3115c22229b367bca84b54e": {
+      "date": "2026-12-04",
+      "title": "Qwen 4 发布，主打端侧前沿智能",
+      "url": "https://huggingface.co/blog/qwen4"
+    },
+    "36c7f1e7a273fa44ba9d3edaa113730565ef3f43": {
+      "date": "2026-12-04",
+      "title": "Gemini API 支持对话中途修改指令",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates"
+    },
+    "6c0460e892ef9e8e804be887f789d2c8a436769e": {
+      "date": "2026-12-04",
+      "title": "TRAE 独家上线匿名模型 Kuka-T 限免两周",
+      "url": "https://mp.weixin.qq.com/s/ulzv3V4s3beInUaRj1eZ_A"
+    },
+    "727a00d0c3146bbe5b4b30f2db85c60208a176e7": {
+      "date": "2026-12-04",
+      "title": "抖音开放平台推出实验性 CLI 供 Agent 调用",
+      "url": "https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/microapp/86028a46-aa98-44d8-96eb-7b6add11cbe9.html"
+    },
+    "0008b6e99418e1d6c7433cb46dd8e67d8cdc16b1": {
+      "date": "2026-12-04",
+      "title": "PaddleOCR 发布 VL-1.8，新增 8 种民族文字",
+      "url": "https://mp.weixin.qq.com/s/XWTqe6OM2BylOjAo6--HcA"
     }
   },
   "trending_repos": {
@@ -346,6 +376,26 @@
     "tracer-cloud/opensre": {
       "last_date": "2026-11-30",
       "title": "OpenSRE 开源 CI/CD 故障排查 Agent",
+      "count": 1
+    },
+    "chromedevtools/chrome-devtools-mcp": {
+      "last_date": "2026-12-04",
+      "title": "Chrome DevTools 官方 MCP，让编码 Agent 操控浏览器",
+      "count": 1
+    },
+    "andrewyng/openworker": {
+      "last_date": "2026-12-04",
+      "title": "吴恩达团队开源 OpenWorker 桌面 AI 同事",
+      "count": 1
+    },
+    "thesysdev/openui": {
+      "last_date": "2026-12-04",
+      "title": "OpenUI 开源生成式 UI 标准，Token 省六成",
+      "count": 1
+    },
+    "ravindu644/droidspaces-oss": {
+      "last_date": "2026-12-04",
+      "title": "Droidspaces 在安卓上原生跑完整 Linux",
       "count": 1
     }
   }
