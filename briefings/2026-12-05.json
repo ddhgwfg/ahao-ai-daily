@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-05",
+  "date_cn": "2026年12月5日 · 周六",
+  "intro": "阿里开源Qwen4-35B-A3B，Anthropic公开Claude预训练loss曲线。",
+  "ai_news": [
+    {
+      "id": "N2",
+      "title": "阿里开源Qwen4-35B-A3B多模态模型",
+      "facts": "阿里千问以 Apache 2.0 协议开源原生多模态 MoE 模型 Qwen4-35B-A3B，权重已上架 Hugging Face 与 ModelScope。语言部分总参数 350 亿、激活 30 亿，原生支持 1,048,576 token 上下文，接受文本、图像和视频输入。\n官方称其性能超过 Qwen3.8-27B，以约三分之一规模达到 Qwen3.8-Flash-Next 水平，量化后可在单张 GPU 运行。Artificial Analysis 评测中 Intelligence Index 得 25 分，高于 Qwen3.8-27B 的 20 分。",
+      "takeaway": "Apache 2.0 可商用，量化后单卡就能跑，想本地部署多模态模型的人现在可以直接下载权重试。",
+      "summary": "阿里千问以 Apache 2.0 协议开源原生多模态 MoE 模型 Qwen4-35B-A3B，权重已上架 Hugging Face 与 ModelScope。语言部分总参数 350 亿、激活 30 亿，原生支持 1,048,576 token 上下文，接受文本、图像和视频输入。\n官方称其性能超过 Qwen3.8-27B，以约三分之一规模达到 Qwen3.8-Flash-Next 水平，量化后可在单张 GPU 运行。Artificial Analysis 评测中 Intelligence Index 得 25 分，高于 Qwen3.8-27B 的 20 分。\n💡 Apache 2.0 可商用，量化后单卡就能跑，想本地部署多模态模型的人现在可以直接下载权重试。",
+      "tag": "开源",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-05T01:29:12Z"
+    },
+    {
+      "id": "N1",
+      "title": "Anthropic公开Claude预训练loss曲线",
+      "facts": "Anthropic 公开了历代 Claude 模型的预训练 loss 曲线，并同时披露两款尚未发布模型的训练数据。据量子位转述，曲线显示实际消耗的算力明显低于外界此前预期。\n官方未公布具体算力数字与模型发布时间，仅以曲线形式展示各代模型的训练进展。",
+      "takeaway": "对普通用户暂无直接可用的新功能，但算力消耗低于预期意味着后续模型训练成本可能下降，长期看有望反映到 API 价格上。",
+      "summary": "Anthropic 公开了历代 Claude 模型的预训练 loss 曲线，并同时披露两款尚未发布模型的训练数据。据量子位转述，曲线显示实际消耗的算力明显低于外界此前预期。\n官方未公布具体算力数字与模型发布时间，仅以曲线形式展示各代模型的训练进展。\n💡 对普通用户暂无直接可用的新功能，但算力消耗低于预期意味着后续模型训练成本可能下降，长期看有望反映到 API 价格上。",
+      "tag": "研究",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-05T01:29:12Z"
+    },
+    {
+      "id": "N18",
+      "title": "MiniCPM5-15B-A2.5B开源可手机运行",
+      "facts": "据量子位报道，国产开源模型 MiniCPM5-15B-A2.5B 发布，总参数 150 亿、激活 2.5B，官方称其奥数解题能力达到金牌水平，并可在手机端运行。\n报道未披露完整评测分数与开源协议细节，模型定位为小参数端侧推理。",
+      "takeaway": "如果手机端实测确实能跑，之后在本地离线用 AI 解数学题、做推理会多一个免费选项，具体可等权重和量化版本放出后试用。",
+      "summary": "据量子位报道，国产开源模型 MiniCPM5-15B-A2.5B 发布，总参数 150 亿、激活 2.5B，官方称其奥数解题能力达到金牌水平，并可在手机端运行。\n报道未披露完整评测分数与开源协议细节，模型定位为小参数端侧推理。\n💡 如果手机端实测确实能跑，之后在本地离线用 AI 解数学题、做推理会多一个免费选项，具体可等权重和量化版本放出后试用。",
+      "tag": "新模型",
+      "url": "https://www.qbitai.com/2026/12/515458.html",
+      "source": "量子位",
+      "published_at": "2026-12-05T07:43:14Z"
+    },
+    {
+      "id": "N6",
+      "title": "Claude Code桌面应用多项功能更新",
+      "facts": "Anthropic 更新 Claude Code 桌面应用。付费订阅用户可让 Claude 为本地文件夹起草 CLAUDE.md 并在应用内编辑；本地会话设置 /goal 后会显示卡片说明未达成原因；运行中的 subagent 可接收消息。\n其他改进包括图片前后对比、自定义大部分快捷键、浏览器与终端可缩为角落小窗，无文件夹会话可预览生成的页面、图片和 PDF，Windows 上创建 worktrees 速度提升约 35%。",
+      "takeaway": "已经在用 Claude Code 的订阅用户更新应用即可用上，写项目说明文档和调整任务目标会比以前省事。",
+      "summary": "Anthropic 更新 Claude Code 桌面应用。付费订阅用户可让 Claude 为本地文件夹起草 CLAUDE.md 并在应用内编辑；本地会话设置 /goal 后会显示卡片说明未达成原因；运行中的 subagent 可接收消息。\n其他改进包括图片前后对比、自定义大部分快捷键、浏览器与终端可缩为角落小窗，无文件夹会话可预览生成的页面、图片和 PDF，Windows 上创建 worktrees 速度提升约 35%。\n💡 已经在用 Claude Code 的订阅用户更新应用即可用上，写项目说明文档和调整任务目标会比以前省事。",
+      "tag": "产品",
+      "url": "https://x.com/ClaudeDevs/status/2128934718662172914",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-05T01:29:12Z"
+    },
+    {
+      "id": "N8",
+      "title": "Gemini API配额升级即时生效",
+      "facts": "Google DeepMind 成员 Logan Kilpatrick 表示，Gemini API 的配额等级升级现已可立即生效，开发者无需等待即可扩大 Neon 等 Gemini 模型的调用量。\n此次更新还包含缓存改进，许多情况下缓存命中率提升超过 10%。团队称计划下周为符合条件的客户推出 10 分钟内完成的速率限额提升。",
+      "takeaway": "自己搭 AI 应用的开发者升级配额不用再等审核，缓存命中率提高也意味着同样调用量下账单可能更省。",
+      "summary": "Google DeepMind 成员 Logan Kilpatrick 表示，Gemini API 的配额等级升级现已可立即生效，开发者无需等待即可扩大 Neon 等 Gemini 模型的调用量。\n此次更新还包含缓存改进，许多情况下缓存命中率提升超过 10%。团队称计划下周为符合条件的客户推出 10 分钟内完成的速率限额提升。\n💡 自己搭 AI 应用的开发者升级配额不用再等审核，缓存命中率提高也意味着同样调用量下账单可能更省。",
+      "tag": "产品",
+      "url": "https://x.com/OfficialLoganK/status/2128985771411673205",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-05T01:29:12Z"
+    },
+    {
+      "id": "N4",
+      "title": "MagicPath推出270亿参数设计模型Juice-1",
+      "facts": "MagicPath 推出闭源设计模型 Juice-1，参数规模 270 亿，官方称其经过训练可像设计师一样推理和工作，能根据用户目标与所在行业调整设计，并按提示生成 HTML 页面。\n该公司称在自有设计基准测试中，Juice-1 持续优于 Opus、Fable、Astra 和 Gemini 4 等模型。模型可通过研究预览版应用和 API 使用，也可作为编码 agent 插件配合 ChatGPT、Claude 等应用。",
+      "takeaway": "做网页和界面设计的人可以去研究预览版试生成 HTML 页面，但基准是厂商自建，实际效果建议自己对比后再决定是否接入工作流。",
+      "summary": "MagicPath 推出闭源设计模型 Juice-1，参数规模 270 亿，官方称其经过训练可像设计师一样推理和工作，能根据用户目标与所在行业调整设计，并按提示生成 HTML 页面。\n该公司称在自有设计基准测试中，Juice-1 持续优于 Opus、Fable、Astra 和 Gemini 4 等模型。模型可通过研究预览版应用和 API 使用，也可作为编码 agent 插件配合 ChatGPT、Claude 等应用。\n💡 做网页和界面设计的人可以去研究预览版试生成 HTML 页面，但基准是厂商自建，实际效果建议自己对比后再决定是否接入工作流。",
+      "tag": "新模型",
+      "url": "https://tryjuice.ai/manifesto",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-05T01:29:12Z"
+    }
+  ],
+  "github_trending": [
+    {
+      "id": "G6",
+      "repo": "Niko1221/Strata",
+      "title": "Strata：消费级硬件一键跑大模型",
+      "facts": "Strata 是一款开源本地 AI 推理引擎，支持在 Windows、Linux、macOS 上一键安装，兼容 Intel、AMD、Nvidia 与 Apple 全系硬件，可本地聊天、写代码和处理图像，无需注册账号。\n项目为 Qwen4-35B-A3B 等模型提供多档量化包，最低可在 6 GiB 显存或 16 GiB 内存的 Mac 上启动，显存越大速度越快。当日新增 787 星，累计约 5.1 万星。",
+      "takeaway": "想在自己电脑上离线跑大模型又不想折腾命令行的人可以下载试用，不过 6 GiB 显存只是能跑起来，流畅度还得看具体配置。",
+      "summary": "Strata 是一款开源本地 AI 推理引擎，支持在 Windows、Linux、macOS 上一键安装，兼容 Intel、AMD、Nvidia 与 Apple 全系硬件，可本地聊天、写代码和处理图像，无需注册账号。\n项目为 Qwen4-35B-A3B 等模型提供多档量化包，最低可在 6 GiB 显存或 16 GiB 内存的 Mac 上启动，显存越大速度越快。当日新增 787 星，累计约 5.1 万星。\n💡 想在自己电脑上离线跑大模型又不想折腾命令行的人可以下载试用，不过 6 GiB 显存只是能跑起来，流畅度还得看具体配置。",
+      "usefulness": "普通人可直接用",
+      "url": "https://github.com/Niko1221/Strata",
+      "language": "C++",
+      "total_stars": 51437,
+      "stars_today": 787
+    },
+    {
+      "id": "G3",
+      "repo": "unslothai/unsloth",
+      "title": "Unsloth推出本地运行与训练桌面应用",
+      "facts": "Unsloth 发布桌面应用，可在本地运行和训练 LLM 与扩散模型，支持 GGUF、MLX、NVFP4、FP8 等格式，覆盖 Qwen4、DeepSeek-V4.1、Gemma 4、FLUX 等模型。\n应用提供 Windows、macOS、Linux 安装包及 Docker 镜像，支持多 GPU、NVIDIA、AMD、Intel GPU、CPU 与 Vulkan 后端。当日新增 175 星，累计约 8.1 万星。",
+      "takeaway": "想在自己电脑上微调或跑开源模型的人可以装个桌面版，省去配环境的麻烦，但训练仍吃显卡，普通轻薄本只能跑小模型。",
+      "summary": "Unsloth 发布桌面应用，可在本地运行和训练 LLM 与扩散模型，支持 GGUF、MLX、NVFP4、FP8 等格式，覆盖 Qwen4、DeepSeek-V4.1、Gemma 4、FLUX 等模型。\n应用提供 Windows、macOS、Linux 安装包及 Docker 镜像，支持多 GPU、NVIDIA、AMD、Intel GPU、CPU 与 Vulkan 后端。当日新增 175 星，累计约 8.1 万星。\n💡 想在自己电脑上微调或跑开源模型的人可以装个桌面版，省去配环境的麻烦，但训练仍吃显卡，普通轻薄本只能跑小模型。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/unslothai/unsloth",
+      "language": "Python",
+      "total_stars": 80963,
+      "stars_today": 175
+    },
+    {
+      "id": "G1",
+      "repo": "Infisical/infisical",
+      "title": "Infisical：开源密钥与AI Agent访问管理",
+      "facts": "Infisical 是开源安全基础设施平台，统一管理密钥、证书、密钥对、特权访问以及 AI Agent 的访问权限，提供版本管理、轮换与泄露防护。\n支持将密钥同步到 GitHub、Vercel、AWS 等平台，并可配合 Terraform、Ansible 使用，提供云端与自托管两种部署方式。当日新增 513 星，累计约 3.2 万星。",
+      "takeaway": "自己部署服务、手里攒了一堆 API Key 的开发者可以用它集中管理，避免密钥散落在各处；纯普通用户暂时用不上。",
+      "summary": "Infisical 是开源安全基础设施平台，统一管理密钥、证书、密钥对、特权访问以及 AI Agent 的访问权限，提供版本管理、轮换与泄露防护。\n支持将密钥同步到 GitHub、Vercel、AWS 等平台，并可配合 Terraform、Ansible 使用，提供云端与自托管两种部署方式。当日新增 513 星，累计约 3.2 万星。\n💡 自己部署服务、手里攒了一堆 API Key 的开发者可以用它集中管理，避免密钥散落在各处；纯普通用户暂时用不上。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/Infisical/infisical",
+      "language": "TypeScript",
+      "total_stars": 31595,
+      "stars_today": 513
+    },
+    {
+      "id": "G10",
+      "repo": "VoltAgent/awesome-design-md",
+      "title": "awesome-design-md：给AI编码Agent的设计规范库",
+      "facts": "该项目收集了针对主流网站设计系统的 DESIGN.md 分析文件，每个文件以纯文本 Markdown 记录设计模式、设计 token 与规则。\n用户把文件放进项目根目录，再让 AI 编码 Agent 按此生成界面，即可得到风格一致的 UI，无需 Figma 导出或 JSON schema，兼容各类编码 Agent 与 Google Stitch。当日新增 687 星，累计约 13.4 万星。",
+      "takeaway": "用 AI 生成网页时界面总是不统一的人，可以挑一个喜欢的品牌设计文件丢进项目里，让 Agent 照着做，不用懂设计也能出整齐的页面。",
+      "summary": "该项目收集了针对主流网站设计系统的 DESIGN.md 分析文件，每个文件以纯文本 Markdown 记录设计模式、设计 token 与规则。\n用户把文件放进项目根目录，再让 AI 编码 Agent 按此生成界面，即可得到风格一致的 UI，无需 Figma 导出或 JSON schema，兼容各类编码 Agent 与 Google Stitch。当日新增 687 星，累计约 13.4 万星。\n💡 用 AI 生成网页时界面总是不统一的人，可以挑一个喜欢的品牌设计文件丢进项目里，让 Agent 照着做，不用懂设计也能出整齐的页面。",
+      "usefulness": "普通人可直接用",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "language": "",
+      "total_stars": 134001,
+      "stars_today": 687
+    }
+  ],
+  "warnings": [],
+  "meta": {
+    "news": {
+      "date": "2026-12-05",
+      "ok_sources": [
+        "juya",
+        "openai_blog",
+        "google_ai",
+        "hf_blog",
+        "theverge_ai",
+        "mit_tr",
+        "simonwillison",
+        "hn_front",
+        "qbitai",
+        "jiqizhixin",
+        "sspai"
+      ],
+      "failed_sources": [],
+      "window_hours": 48,
+      "candidate_count": 40,
+      "raw_count": 2483,
+      "enriched_short_summaries": 0,
+      "by_source": {
+        "橘鸦 AI 早报": 9,
+        "OpenAI News": 2,
+        "Hugging Face Blog": 1,
+        "Google AI Blog": 1,
+        "量子位": 5,
+        "Simon Willison's Weblog": 4,
+        "Hacker News": 5,
+        "The Verge AI": 5,
+        "MIT Technology Review": 2,
+        "机器之心": 5,
+        "少数派": 1
+      }
+    },
+    "trending": {
+      "date": "2026-12-05",
+      "mode": "trending",
+      "trending_url": "https://github.com/trending?since=daily",
+      "raw_count": 14,
+      "candidate_count": 11,
+      "readme_attempted": 11,
+      "readme_fetched": 11,
+      "relaxed_cooldown": false,
+      "error": "",
+      "fallback_error": ""
+    },
+    "model": "deepseek-chat",
+    "attempts": 1,
+    "usage": {
+      "prompt_tokens": 10477,
+      "completion_tokens": 1706,
+      "total_tokens": 12183
+    }
+  }
+}

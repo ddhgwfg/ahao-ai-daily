@@ -295,6 +295,36 @@
       "date": "2026-12-04",
       "title": "PaddleOCR 发布 VL-1.8，新增 8 种民族文字",
       "url": "https://mp.weixin.qq.com/s/XWTqe6OM2BylOjAo6--HcA"
+    },
+    "d7c31a933606cbdfee2e991b9224c2903ecc6df5": {
+      "date": "2026-12-05",
+      "title": "阿里开源Qwen4-35B-A3B多模态模型",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    "ed911eca189b09555d4095ee27f120a85ee6b117": {
+      "date": "2026-12-05",
+      "title": "Anthropic公开Claude预训练loss曲线",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+    },
+    "de945fa65a8a5300feb7518a55deb6af7ee3533e": {
+      "date": "2026-12-05",
+      "title": "MiniCPM5-15B-A2.5B开源可手机运行",
+      "url": "https://www.qbitai.com/2026/12/515458.html"
+    },
+    "7dc63e0e14f187de90f10ff17c1622a18843b2e6": {
+      "date": "2026-12-05",
+      "title": "Claude Code桌面应用多项功能更新",
+      "url": "https://x.com/ClaudeDevs/status/2128934718662172914"
+    },
+    "f84eb2e6b2c2389295cba841e198a60e8be2b18e": {
+      "date": "2026-12-05",
+      "title": "Gemini API配额升级即时生效",
+      "url": "https://x.com/OfficialLoganK/status/2128985771411673205"
+    },
+    "f875ec91a3b9d73cb16d76902dde093c67a136a4": {
+      "date": "2026-12-05",
+      "title": "MagicPath推出270亿参数设计模型Juice-1",
+      "url": "https://tryjuice.ai/manifesto"
     }
   },
   "trending_repos": {
@@ -396,6 +426,26 @@
     "ravindu644/droidspaces-oss": {
       "last_date": "2026-12-04",
       "title": "Droidspaces 在安卓上原生跑完整 Linux",
+      "count": 1
+    },
+    "niko1221/strata": {
+      "last_date": "2026-12-05",
+      "title": "Strata：消费级硬件一键跑大模型",
+      "count": 1
+    },
+    "unslothai/unsloth": {
+      "last_date": "2026-12-05",
+      "title": "Unsloth推出本地运行与训练桌面应用",
+      "count": 1
+    },
+    "infisical/infisical": {
+      "last_date": "2026-12-05",
+      "title": "Infisical：开源密钥与AI Agent访问管理",
+      "count": 1
+    },
+    "voltagent/awesome-design-md": {
+      "last_date": "2026-12-05",
+      "title": "awesome-design-md：给AI编码Agent的设计规范库",
       "count": 1
     }
   }
