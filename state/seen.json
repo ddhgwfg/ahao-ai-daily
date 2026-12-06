@@ -325,6 +325,36 @@
       "date": "2026-12-05",
       "title": "MagicPath推出270亿参数设计模型Juice-1",
       "url": "https://tryjuice.ai/manifesto"
+    },
+    "819f28e69b8a52d5d55e29ca6c75fe4ef82a2d51": {
+      "date": "2026-12-06",
+      "title": "OpenAI与Anthropic披露加密算法弱点",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
+    },
+    "00ec1935a1d8f93bf26ca60d14efc6edf4c98033": {
+      "date": "2026-12-06",
+      "title": "Antigravity云端Agent支持定时任务",
+      "url": "https://x.com/_mohansolo/status/2129020812846125450"
+    },
+    "11ac46fbeffa6af1bf2cfc8f4f5e9da390b1970c": {
+      "date": "2026-12-06",
+      "title": "Grok Bot新增电话拨打与健康数据接入",
+      "url": "https://x.com/bot/status/2128928386970255681"
+    },
+    "bf16613f416bd55bd29a3d7079374572d338c906": {
+      "date": "2026-12-06",
+      "title": "MiniMax联合从业者发布金融评测基准FLE",
+      "url": "https://www.minimax.io/blog/finance-last-exam"
+    },
+    "492dfff77440ce868d354a1e9885b179116039ca": {
+      "date": "2026-12-06",
+      "title": "DeepMind开源论文形式化库Formal Papers",
+      "url": "https://github.com/google-deepmind/formal-papers"
+    },
+    "5e0b8e7384530abdca4cc1493ad1efaa0750da40": {
+      "date": "2026-12-06",
+      "title": "Mistral推出面向大型代码库的编码Agent",
+      "url": "https://mistral.ai/products/vibe"
     }
   },
   "trending_repos": {
@@ -446,6 +476,26 @@
     "voltagent/awesome-design-md": {
       "last_date": "2026-12-05",
       "title": "awesome-design-md：给AI编码Agent的设计规范库",
+      "count": 1
+    },
+    "debpalash/voicestudio": {
+      "last_date": "2026-12-06",
+      "title": "VoiceStudio：本地开源语音克隆与配音工具",
+      "count": 1
+    },
+    "rindig/icm-architect": {
+      "last_date": "2026-12-06",
+      "title": "icm-architect：用文件夹结构搭建Agent工作流",
+      "count": 1
+    },
+    "jundot/omlx": {
+      "last_date": "2026-12-06",
+      "title": "oMLX：为Apple Silicon优化的本地LLM服务",
+      "count": 1
+    },
+    "arnasdon/wacrm": {
+      "last_date": "2026-12-06",
+      "title": "wacrm：可自托管的WhatsApp开源CRM",
       "count": 1
     }
   }

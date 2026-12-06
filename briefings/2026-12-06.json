@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-06",
+  "date_cn": "2026年12月6日 · 周日",
+  "intro": "OpenAI与Anthropic联合披露互联网加密弱点，Google云端Agent支持定时任务。",
+  "ai_news": [
+    {
+      "id": "N11",
+      "title": "OpenAI与Anthropic披露加密算法弱点",
+      "facts": "OpenAI 与 Anthropic 发布联合声明称，两家研究人员在测试未发布模型时，分别发现当前保护互联网的部分密码学算法存在弱点。这些弱点存在于底层数学结构中，且一直存在。\n两家公司表示已第一时间向美国政府披露，并强调这些弱点不影响 NIST 的后量子密码标准，也不构成对公众的即时威胁，同时支持政府加快向后量子密码迁移的呼吁。",
+      "takeaway": "普通用户暂时不用改任何设置，但主流网站与应用接下来几年会陆续升级加密方式，届时浏览器和系统更新最好别长期拖延。",
+      "summary": "OpenAI 与 Anthropic 发布联合声明称，两家研究人员在测试未发布模型时，分别发现当前保护互联网的部分密码学算法存在弱点。这些弱点存在于底层数学结构中，且一直存在。\n两家公司表示已第一时间向美国政府披露，并强调这些弱点不影响 NIST 的后量子密码标准，也不构成对公众的即时威胁，同时支持政府加快向后量子密码迁移的呼吁。\n💡 普通用户暂时不用改任何设置，但主流网站与应用接下来几年会陆续升级加密方式，届时浏览器和系统更新最好别长期拖延。",
+      "tag": "行业",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "source": "OpenAI News",
+      "published_at": "2026-12-05T09:00:00Z"
+    },
+    {
+      "id": "N3",
+      "title": "Antigravity云端Agent支持定时任务",
+      "facts": "Google 更新 Antigravity 的云端 Agent，新增交互式终端、Git 集成、内置浏览器和定时任务，开发者可将原本需在本机执行的开发任务交给云端运行。\n新增的 /swarm 功能可让多个云端 Agent 在共享看板上分工完成编码、测试与验证；插件市场新增超过 80 个插件，支持一键安装并通过 OAuth 连接 Canva、Firebase 等服务。官方称云端任务在本地设备关闭后仍可继续运行。",
+      "takeaway": "习惯用 AI 写代码的人可以把跑测试、改仓库这类耗时任务丢到云端，关掉电脑也能继续跑，但要留意云端 Agent 的权限范围。",
+      "summary": "Google 更新 Antigravity 的云端 Agent，新增交互式终端、Git 集成、内置浏览器和定时任务，开发者可将原本需在本机执行的开发任务交给云端运行。\n新增的 /swarm 功能可让多个云端 Agent 在共享看板上分工完成编码、测试与验证；插件市场新增超过 80 个插件，支持一键安装并通过 OAuth 连接 Canva、Firebase 等服务。官方称云端任务在本地设备关闭后仍可继续运行。\n💡 习惯用 AI 写代码的人可以把跑测试、改仓库这类耗时任务丢到云端，关掉电脑也能继续跑，但要留意云端 Agent 的权限范围。",
+      "tag": "产品",
+      "url": "https://x.com/_mohansolo/status/2129020812846125450",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-06T01:09:51Z"
+    },
+    {
+      "id": "N5",
+      "title": "Grok Bot新增电话拨打与健康数据接入",
+      "facts": "Grok Bot 发布多项更新：美国用户可用本人电话号码拨打电话，iOS 版支持主屏幕小组件，Android 版可设为默认助手发起语音聊天；语音模式支持 0.5 至 2 倍语速，并可在对话中切换声音与语言。\niOS 版接入 Apple Health，仅在用户提出相关问题时读取获准数据交给 Grok 作答，不会修改健康数据。面向小企业，其在原有连接器基础上新增 QuickBooks、Google Search Console、Google Analytics 和 Google Ads。",
+      "takeaway": "美国用户现在能让 Grok 代打电话、查自己的健康数据；国内用户暂时用不上这些功能，但语音助手接入个人数据后的隐私边界值得留意。",
+      "summary": "Grok Bot 发布多项更新：美国用户可用本人电话号码拨打电话，iOS 版支持主屏幕小组件，Android 版可设为默认助手发起语音聊天；语音模式支持 0.5 至 2 倍语速，并可在对话中切换声音与语言。\niOS 版接入 Apple Health，仅在用户提出相关问题时读取获准数据交给 Grok 作答，不会修改健康数据。面向小企业，其在原有连接器基础上新增 QuickBooks、Google Search Console、Google Analytics 和 Google Ads。\n💡 美国用户现在能让 Grok 代打电话、查自己的健康数据；国内用户暂时用不上这些功能，但语音助手接入个人数据后的隐私边界值得留意。",
+      "tag": "产品",
+      "url": "https://x.com/bot/status/2128928386970255681",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-06T01:09:51Z"
+    },
+    {
+      "id": "N9",
+      "title": "MiniMax联合从业者发布金融评测基准FLE",
+      "facts": "MiniMax 与约 40 位来自买方基金、投行、咨询公司和保险机构的资深从业者共同发布金融评测基准 Finance Last Exam v1.0，覆盖 5 个金融领域的 28 项长周期任务，设有 1335 项检查和 89 条硬性红线。\n启用红线计分后，8 个前沿模型在贴近真实的简短指令下无一达到 40 分，平均 27.6 分，最高的 Claude Opus 5.5 为 38.3 分；换成详细指令后平均分升至 45.7。评测方法、任务简介与排行榜已公开，完整可执行任务包保持私有。",
+      "takeaway": "这组分数说明现有 AI 还难以独立完成真实金融工作，想用 AI 代做投研或报表的人仍需人工逐项核对。",
+      "summary": "MiniMax 与约 40 位来自买方基金、投行、咨询公司和保险机构的资深从业者共同发布金融评测基准 Finance Last Exam v1.0，覆盖 5 个金融领域的 28 项长周期任务，设有 1335 项检查和 89 条硬性红线。\n启用红线计分后，8 个前沿模型在贴近真实的简短指令下无一达到 40 分，平均 27.6 分，最高的 Claude Opus 5.5 为 38.3 分；换成详细指令后平均分升至 45.7。评测方法、任务简介与排行榜已公开，完整可执行任务包保持私有。\n💡 这组分数说明现有 AI 还难以独立完成真实金融工作，想用 AI 代做投研或报表的人仍需人工逐项核对。",
+      "tag": "研究",
+      "url": "https://www.minimax.io/blog/finance-last-exam",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-06T01:09:51Z"
+    },
+    {
+      "id": "N8",
+      "title": "DeepMind开源论文形式化库Formal Papers",
+      "facts": "Google DeepMind 在 GitHub 发布 Formal Papers 项目与共享库 PaperLib，用 AI 将数学和计算机科学论文中的定义与定理改写为 Lean 4 代码并生成可通过 Lean 4 内核检查的证明。\n据第三方统计，其 42 个按时期划分的代码库一度收录约 2.8 万篇论文，以近年 arXiv 预印本为主。项目说明称内容由 AI 自主生成、难免有错，证明虽通过内核检查，定义和定理陈述仍可能与原论文偏离。",
+      "takeaway": "做数学或形式化验证的研究者可以直接拿这些 Lean 代码当起点，但引用前必须对照原论文核对，不能当作权威结论。",
+      "summary": "Google DeepMind 在 GitHub 发布 Formal Papers 项目与共享库 PaperLib，用 AI 将数学和计算机科学论文中的定义与定理改写为 Lean 4 代码并生成可通过 Lean 4 内核检查的证明。\n据第三方统计，其 42 个按时期划分的代码库一度收录约 2.8 万篇论文，以近年 arXiv 预印本为主。项目说明称内容由 AI 自主生成、难免有错，证明虽通过内核检查，定义和定理陈述仍可能与原论文偏离。\n💡 做数学或形式化验证的研究者可以直接拿这些 Lean 代码当起点，但引用前必须对照原论文核对，不能当作权威结论。",
+      "tag": "开源",
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-06T01:09:51Z"
+    },
+    {
+      "id": "N23",
+      "title": "Mistral推出面向大型代码库的编码Agent",
+      "facts": "Mistral 发布编码 Agent 产品 Vibe，官方定位为面向大型代码库（chonky codebases）的编程助手，相关页面已在 Mistral 官网开放。\n该消息在 Hacker News 上获得 431 点热度与 149 条讨论，讨论集中在它对超大仓库的上下文处理方式与可用范围。官方页面未在素材中披露具体定价与支持模型细节。",
+      "takeaway": "维护大型代码库的开发者可以关注它的实际表现，但具体价格和上手门槛还需等官方公布后再判断是否值得替换现有工具。",
+      "summary": "Mistral 发布编码 Agent 产品 Vibe，官方定位为面向大型代码库（chonky codebases）的编程助手，相关页面已在 Mistral 官网开放。\n该消息在 Hacker News 上获得 431 点热度与 149 条讨论，讨论集中在它对超大仓库的上下文处理方式与可用范围。官方页面未在素材中披露具体定价与支持模型细节。\n💡 维护大型代码库的开发者可以关注它的实际表现，但具体价格和上手门槛还需等官方公布后再判断是否值得替换现有工具。",
+      "tag": "产品",
+      "url": "https://mistral.ai/products/vibe",
+      "source": "Hacker News",
+      "published_at": "2026-12-05T15:38:36Z"
+    }
+  ],
+  "github_trending": [
+    {
+      "id": "G3",
+      "repo": "debpalash/VoiceStudio",
+      "title": "VoiceStudio：本地开源语音克隆与配音工具",
+      "facts": "VoiceStudio 是一款完全本地运行的开源语音工具，定位为 ElevenLabs 的替代品，支持语音克隆、文字描述生成音色、视频配音、听写、转写与有声书制作，覆盖 646 种语言。\n项目采用 Python 构建，可运行在笔记本、台式机、服务器与移动设备上，用户可按需下载本地模型引擎。当日新增 756 颗星，累计约 12.4 万星。",
+      "takeaway": "想做配音、有声书或给视频加多语言字幕的人可以装在自己电脑上免费用，不过本地跑语音模型对显卡和内存有一定要求。",
+      "summary": "VoiceStudio 是一款完全本地运行的开源语音工具，定位为 ElevenLabs 的替代品，支持语音克隆、文字描述生成音色、视频配音、听写、转写与有声书制作，覆盖 646 种语言。\n项目采用 Python 构建，可运行在笔记本、台式机、服务器与移动设备上，用户可按需下载本地模型引擎。当日新增 756 颗星，累计约 12.4 万星。\n💡 想做配音、有声书或给视频加多语言字幕的人可以装在自己电脑上免费用，不过本地跑语音模型对显卡和内存有一定要求。",
+      "usefulness": "普通人可直接用",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "language": "Python",
+      "total_stars": 123804,
+      "stars_today": 756
+    },
+    {
+      "id": "G4",
+      "repo": "RinDig/icm-architect",
+      "title": "icm-architect：用文件夹结构搭建Agent工作流",
+      "facts": "icm-architect 是一个 Agent 技能，可将任意流程、想法或问题设计成 ICM 工作区，或把现有文件夹、仓库重构为这种结构。其思路是用编号文件夹表达顺序、层级表达上下文范围、Markdown 文件保存状态，以替代多 Agent 编排代码。\n项目遵循开放的 Agent Skills 格式，可在 Codex、Gemini CLI、Claude Code、Cursor、GitHub Copilot 等读取 SKILL.md 的 Agent 中使用。当日新增 2810 颗星，累计约 6600 星。",
+      "takeaway": "常折腾 AI Agent 的人可以把它当模板，用文件夹管理任务状态；普通用户暂时用不上，但这类思路之后可能出现在更易用的 AI 工具里。",
+      "summary": "icm-architect 是一个 Agent 技能，可将任意流程、想法或问题设计成 ICM 工作区，或把现有文件夹、仓库重构为这种结构。其思路是用编号文件夹表达顺序、层级表达上下文范围、Markdown 文件保存状态，以替代多 Agent 编排代码。\n项目遵循开放的 Agent Skills 格式，可在 Codex、Gemini CLI、Claude Code、Cursor、GitHub Copilot 等读取 SKILL.md 的 Agent 中使用。当日新增 2810 颗星，累计约 6600 星。\n💡 常折腾 AI Agent 的人可以把它当模板，用文件夹管理任务状态；普通用户暂时用不上，但这类思路之后可能出现在更易用的 AI 工具里。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/RinDig/icm-architect",
+      "language": "Python",
+      "total_stars": 6617,
+      "stars_today": 2810
+    },
+    {
+      "id": "G2",
+      "repo": "jundot/omlx",
+      "title": "oMLX：为Apple Silicon优化的本地LLM服务",
+      "facts": "oMLX 是一款面向 Apple Silicon 的本地大模型推理服务，支持连续批处理与分层 KV 缓存，可在内存热层与 SSD 冷层之间持久保存上下文，即使对话中途上下文变化，历史内容仍可复用。\n项目提供 macOS 菜单栏应用，可从 Releases 下载 dmg 安装并自动更新，同时附带命令行工具，方便配合 Claude Code 等工具使用。当日新增 307 颗星，累计约 2.46 万星。",
+      "takeaway": "用 Mac 跑本地模型的人可以试试，它能让长对话不必反复重算上下文，但需要一定的终端操作基础。",
+      "summary": "oMLX 是一款面向 Apple Silicon 的本地大模型推理服务，支持连续批处理与分层 KV 缓存，可在内存热层与 SSD 冷层之间持久保存上下文，即使对话中途上下文变化，历史内容仍可复用。\n项目提供 macOS 菜单栏应用，可从 Releases 下载 dmg 安装并自动更新，同时附带命令行工具，方便配合 Claude Code 等工具使用。当日新增 307 颗星，累计约 2.46 万星。\n💡 用 Mac 跑本地模型的人可以试试，它能让长对话不必反复重算上下文，但需要一定的终端操作基础。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/jundot/omlx",
+      "language": "Python",
+      "total_stars": 24603,
+      "stars_today": 307
+    },
+    {
+      "id": "G5",
+      "repo": "ArnasDon/wacrm",
+      "title": "wacrm：可自托管的WhatsApp开源CRM",
+      "facts": "wacrm 是一款基于官方 WhatsApp Business API 的开源自托管 CRM 模板，提供共享收件箱、联系人管理、销售管道、群发消息与无代码自动化功能，采用 MIT 协议，可自由改名与部署。\n数据存放在用户自己的 Supabase 项目中，不按坐席收费，与 Kommo、Trengo 等订阅制托管 CRM 形成对比。当日新增 357 颗星，累计约 3400 星。",
+      "takeaway": "用 WhatsApp 做外贸或私域生意的小团队可以自己部署省下按坐席订阅的费用，但需要自己维护服务器和 Supabase。",
+      "summary": "wacrm 是一款基于官方 WhatsApp Business API 的开源自托管 CRM 模板，提供共享收件箱、联系人管理、销售管道、群发消息与无代码自动化功能，采用 MIT 协议，可自由改名与部署。\n数据存放在用户自己的 Supabase 项目中，不按坐席收费，与 Kommo、Trengo 等订阅制托管 CRM 形成对比。当日新增 357 颗星，累计约 3400 星。\n💡 用 WhatsApp 做外贸或私域生意的小团队可以自己部署省下按坐席订阅的费用，但需要自己维护服务器和 Supabase。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/ArnasDon/wacrm",
+      "language": "TypeScript",
+      "total_stars": 3405,
+      "stars_today": 357
+    }
+  ],
+  "warnings": [],
+  "meta": {
+    "news": {
+      "date": "2026-12-06",
+      "ok_sources": [
+        "juya",
+        "openai_blog",
+        "google_ai",
+        "hf_blog",
+        "theverge_ai",
+        "mit_tr",
+        "simonwillison",
+        "hn_front",
+        "qbitai",
+        "jiqizhixin",
+        "sspai"
+      ],
+      "failed_sources": [],
+      "window_hours": 48,
+      "candidate_count": 34,
+      "raw_count": 2480,
+      "enriched_short_summaries": 0,
+      "by_source": {
+        "橘鸦 AI 早报": 10,
+        "OpenAI News": 2,
+        "量子位": 5,
+        "Hacker News": 4,
+        "Simon Willison's Weblog": 4,
+        "The Verge AI": 4,
+        "机器之心": 5
+      }
+    },
+    "trending": {
+      "date": "2026-12-06",
+      "mode": "trending",
+      "trending_url": "https://github.com/trending?since=daily",
+      "raw_count": 11,
+      "candidate_count": 6,
+      "readme_attempted": 6,
+      "readme_fetched": 6,
+      "relaxed_cooldown": true,
+      "error": "",
+      "fallback_error": ""
+    },
+    "model": "deepseek-chat",
+    "attempts": 1,
+    "usage": {
+      "prompt_tokens": 8415,
+      "completion_tokens": 1771,
+      "total_tokens": 10186
+    }
+  }
+}
