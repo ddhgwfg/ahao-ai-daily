@@ -355,6 +355,41 @@
       "date": "2026-12-06",
       "title": "Mistral推出面向大型代码库的编码Agent",
       "url": "https://mistral.ai/products/vibe"
+    },
+    "779e4d3c7eb952a0074fc8f84a213d9d8c958d35": {
+      "date": "2026-12-07",
+      "title": "OpenAI首席科学家呼吁为AI发展设停点",
+      "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point"
+    },
+    "af4959d56d607990a0a413c4b3037b53b0ee8793": {
+      "date": "2026-12-07",
+      "title": "NSA拟限制AI企业开展密码学研究",
+      "url": "https://reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06"
+    },
+    "559319bb6c651029e2387383e881765688598713": {
+      "date": "2026-12-07",
+      "title": "纳德拉：AI落地应按任务算性价比",
+      "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence"
+    },
+    "a0185d0f6c152d769b9cd3755cc867c489b6156a": {
+      "date": "2026-12-07",
+      "title": "MiniMax推出AI助手Bunny",
+      "url": "https://x.com/MiniMax_Code/status/2129555398558634484"
+    },
+    "083605426eb3bd794fb07e64e7929b2dd943e575": {
+      "date": "2026-12-07",
+      "title": "OpenCode上线SubQ Savant 1.4",
+      "url": "https://x.com/opencode/status/2129650503659483168"
+    },
+    "59c6f2f7c7dfd345026d467cd347f0641d7d2ce5": {
+      "date": "2026-12-07",
+      "title": "YouTube对AI生成音乐取消分成",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music"
+    },
+    "de9e873ad9967df9bc1b3393bba45f582dd592f3": {
+      "date": "2026-12-07",
+      "title": "苹果或为AI Agent建应用商店",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store"
     }
   },
   "trending_repos": {
@@ -496,6 +531,26 @@
     "arnasdon/wacrm": {
       "last_date": "2026-12-06",
       "title": "wacrm：可自托管的WhatsApp开源CRM",
+      "count": 1
+    },
+    "magnitudedev/magnitude": {
+      "last_date": "2026-12-07",
+      "title": "Magnitude：把大模型分摊到GPU内存与SSD",
+      "count": 1
+    },
+    "tt-a1i/archify": {
+      "last_date": "2026-12-07",
+      "title": "Archify：把想法与代码库转成交互图",
+      "count": 1
+    },
+    "jackwener/opencli": {
+      "last_date": "2026-12-07",
+      "title": "OpenCLI：把任意网站变成CLI供Agent操作",
+      "count": 1
+    },
+    "flectar/mail": {
+      "last_date": "2026-12-07",
+      "title": "Flectar Mail：Rust编写的轻量邮件客户端",
       "count": 1
     }
   }

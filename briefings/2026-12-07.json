@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-07",
+  "date_cn": "2026年12月7日 · 周一",
+  "intro": "OpenAI首席科学家呼吁为AI发展设停点，NSA拟限制AI密码学研究",
+  "ai_news": [
+    {
+      "id": "N7",
+      "title": "OpenAI首席科学家呼吁为AI发展设停点",
+      "facts": "OpenAI首席科学家 Jakub Pachocki 在接受 MIT Technology Review 采访时表示，他最担心的情形是各方在 AI 上进入军备竞赛，并称「我们必须确立一个停止点」。\n他提到，不受约束的开发可能催生难以控制的系统，这一表态与其此前几次受访相比担忧程度明显上升。",
+      "takeaway": "这类表态短期内不会改变你手机里的 AI 功能，但意味着头部实验室内部对「要不要踩刹车」的分歧正在公开化，后续模型发布节奏可能受影响。",
+      "summary": "OpenAI首席科学家 Jakub Pachocki 在接受 MIT Technology Review 采访时表示，他最担心的情形是各方在 AI 上进入军备竞赛，并称「我们必须确立一个停止点」。\n他提到，不受约束的开发可能催生难以控制的系统，这一表态与其此前几次受访相比担忧程度明显上升。\n💡 这类表态短期内不会改变你手机里的 AI 功能，但意味着头部实验室内部对「要不要踩刹车」的分歧正在公开化，后续模型发布节奏可能受影响。",
+      "tag": "行业",
+      "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point",
+      "source": "MIT Technology Review",
+      "published_at": "2026-12-07T11:21:08Z"
+    },
+    {
+      "id": "N6",
+      "title": "NSA拟限制AI企业开展密码学研究",
+      "facts": "据路透社援引知情人士报道，美国国家安全局正考虑对 AI 企业借助 AI 开展的密码学研究实施广泛限制，措施可能包括要求从事敏感研究的人员取得安全许可、限制商业用户用 AI 寻找加密算法弱点，以及由 NSA 优先审阅 AI 辅助破译的重大发现。\nGoogle、OpenAI 和 Anthropic 已应 NSA 要求暂停相关研究。此前 OpenAI 与 Anthropic 分别发现现有互联网加密技术存在数学弱点并向美国政府报告，两家公司称这些弱点不影响 NIST 后量子标准，也不会对公众构成立即威胁。",
+      "takeaway": "对普通人暂无直接影响，但互联网加密的「找漏洞」工作被收紧，长期看会改变你常用网站与应用的安全更新节奏。",
+      "summary": "据路透社援引知情人士报道，美国国家安全局正考虑对 AI 企业借助 AI 开展的密码学研究实施广泛限制，措施可能包括要求从事敏感研究的人员取得安全许可、限制商业用户用 AI 寻找加密算法弱点，以及由 NSA 优先审阅 AI 辅助破译的重大发现。\nGoogle、OpenAI 和 Anthropic 已应 NSA 要求暂停相关研究。此前 OpenAI 与 Anthropic 分别发现现有互联网加密技术存在数学弱点并向美国政府报告，两家公司称这些弱点不影响 NIST 后量子标准，也不会对公众构成立即威胁。\n💡 对普通人暂无直接影响，但互联网加密的「找漏洞」工作被收紧，长期看会改变你常用网站与应用的安全更新节奏。",
+      "tag": "行业",
+      "url": "https://reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-07T00:34:39Z"
+    },
+    {
+      "id": "N4",
+      "title": "纳德拉：AI落地应按任务算性价比",
+      "facts": "微软 CEO Satya Nadella 发表长文《The Two Frontiers of Intelligence》，提出 AI 除继续推高模型能力上限，还需打通以成本换成果的经济效用。\n他认为企业落地 AI 的关键是按任务难度搭配大模型、小模型、决策引擎与上下文工具，并以可验证的业务成果衡量系统表现，文中以 GitHub Copilot Fusion 的多模型编排和联合利华微调开源模型处理贸易索赔为例。他同时提醒，模型进入网络、密码学与生物等双用途领域后，安全对齐的技术理解仍不充分。",
+      "takeaway": "这条主要影响企业采购 AI 的思路：以后未必都买最贵的旗舰模型，你用的办公软件里可能会混用大小模型，价格和响应速度都会随之变化。",
+      "summary": "微软 CEO Satya Nadella 发表长文《The Two Frontiers of Intelligence》，提出 AI 除继续推高模型能力上限，还需打通以成本换成果的经济效用。\n他认为企业落地 AI 的关键是按任务难度搭配大模型、小模型、决策引擎与上下文工具，并以可验证的业务成果衡量系统表现，文中以 GitHub Copilot Fusion 的多模型编排和联合利华微调开源模型处理贸易索赔为例。他同时提醒，模型进入网络、密码学与生物等双用途领域后，安全对齐的技术理解仍不充分。\n💡 这条主要影响企业采购 AI 的思路：以后未必都买最贵的旗舰模型，你用的办公软件里可能会混用大小模型，价格和响应速度都会随之变化。",
+      "tag": "行业",
+      "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-07T00:34:39Z"
+    },
+    {
+      "id": "N2",
+      "title": "MiniMax推出AI助手Bunny",
+      "facts": "MiniMax 推出 AI 助手 Bunny，已在 MiniMax Code 中开放使用。官方未在素材中披露该助手的具体参数、定价与支持平台范围。",
+      "takeaway": "想试用可以直接去 MiniMax Code 里找 Bunny，目前属于新上线阶段，功能边界和免费额度建议以产品内实际说明为准。",
+      "summary": "MiniMax 推出 AI 助手 Bunny，已在 MiniMax Code 中开放使用。官方未在素材中披露该助手的具体参数、定价与支持平台范围。\n💡 想试用可以直接去 MiniMax Code 里找 Bunny，目前属于新上线阶段，功能边界和免费额度建议以产品内实际说明为准。",
+      "tag": "产品",
+      "url": "https://x.com/MiniMax_Code/status/2129555398558634484",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-07T00:34:39Z"
+    },
+    {
+      "id": "N1",
+      "title": "OpenCode上线SubQ Savant 1.4",
+      "facts": "OpenCode 上线 SubQ Savant 1.4，官方称其支持 400 万 token 上下文。该版本随 OpenCode 平台更新提供，具体可用范围与计费方式以官方说明为准。",
+      "takeaway": "对需要一次性塞进整本代码库或长文档的人有用，能否免费用取决于 OpenCode 的账号额度，普通聊天用户暂时感知不强。",
+      "summary": "OpenCode 上线 SubQ Savant 1.4，官方称其支持 400 万 token 上下文。该版本随 OpenCode 平台更新提供，具体可用范围与计费方式以官方说明为准。\n💡 对需要一次性塞进整本代码库或长文档的人有用，能否免费用取决于 OpenCode 的账号额度，普通聊天用户暂时感知不强。",
+      "tag": "产品",
+      "url": "https://x.com/opencode/status/2129650503659483168",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-07T00:34:39Z"
+    },
+    {
+      "id": "N21",
+      "title": "YouTube对AI生成音乐取消分成",
+      "facts": "YouTube 宣布在旗下平台对 AI 生成音乐取消 monetization（不再纳入广告分成），此前 Tidal、Deezer 等流媒体已采取措施将大部分完全由 AI 生成的音乐移出分成池。\nYouTube 同时上线新的肖像检测工具，用于标记盗用艺术家声音的 AI 模仿内容；该平台此前已对视频提供肖像检测。",
+      "takeaway": "靠 AI 批量生成音乐挂 YouTube 赚广告费的路子基本被堵上，普通听众影响不大，但翻唱、AI 模仿歌手的声音内容会更容易被识别和下架。",
+      "summary": "YouTube 宣布在旗下平台对 AI 生成音乐取消 monetization（不再纳入广告分成），此前 Tidal、Deezer 等流媒体已采取措施将大部分完全由 AI 生成的音乐移出分成池。\nYouTube 同时上线新的肖像检测工具，用于标记盗用艺术家声音的 AI 模仿内容；该平台此前已对视频提供肖像检测。\n💡 靠 AI 批量生成音乐挂 YouTube 赚广告费的路子基本被堵上，普通听众影响不大，但翻唱、AI 模仿歌手的声音内容会更容易被识别和下架。",
+      "tag": "行业",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
+      "source": "The Verge AI",
+      "published_at": "2026-12-06T16:21:15Z"
+    },
+    {
+      "id": "N20",
+      "title": "苹果或为AI Agent建应用商店",
+      "facts": "据 Bloomberg 记者 Mark Gurman 报道，苹果正将 Siri 改造为完整的 Agent 式 AI 聊天助手，并推进与第三方服务的集成。\n此前外界猜测这些第三方扩展会在 App Store 中拥有独立分区，最新消息称苹果可能走得更远，以类似打包的方式统一管理 AI Agent 入口。苹果官方尚未确认相关计划。",
+      "takeaway": "如果落地，以后在 iPhone 上调用各种 AI 助手可能像装 App 一样从商店里挑，开发者多一个分发渠道，用户则多一层苹果的审核与抽成。",
+      "summary": "据 Bloomberg 记者 Mark Gurman 报道，苹果正将 Siri 改造为完整的 Agent 式 AI 聊天助手，并推进与第三方服务的集成。\n此前外界猜测这些第三方扩展会在 App Store 中拥有独立分区，最新消息称苹果可能走得更远，以类似打包的方式统一管理 AI Agent 入口。苹果官方尚未确认相关计划。\n💡 如果落地，以后在 iPhone 上调用各种 AI 助手可能像装 App 一样从商店里挑，开发者多一个分发渠道，用户则多一层苹果的审核与抽成。",
+      "tag": "行业",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
+      "source": "The Verge AI",
+      "published_at": "2026-12-06T19:11:59Z"
+    }
+  ],
+  "github_trending": [
+    {
+      "id": "G3",
+      "repo": "magnitudedev/magnitude",
+      "title": "Magnitude：把大模型分摊到GPU内存与SSD",
+      "facts": "Magnitude 是一款开源推理引擎，将模型权重分散到 GPU 显存、内存与 SSD 上运行，使普通 Mac 与 PC 也能跑较大参数的开源模型。\n项目支持 Apple Silicon、NVIDIA、AMD、Intel 及纯 CPU，提供 macOS、Windows、Linux 安装包与 CLI、Docker 部署方式，并可一键接入 Pi、OpenCode、Codex 等 Agent 工具。项目以 Rust 编写，当日新增约 1026 颗星。",
+      "takeaway": "想在自家笔记本上跑开源大模型又嫌显存不够的人可以试试，装好即用不用调参，但速度取决于你的硬盘和内存，别指望达到云端水平。",
+      "summary": "Magnitude 是一款开源推理引擎，将模型权重分散到 GPU 显存、内存与 SSD 上运行，使普通 Mac 与 PC 也能跑较大参数的开源模型。\n项目支持 Apple Silicon、NVIDIA、AMD、Intel 及纯 CPU，提供 macOS、Windows、Linux 安装包与 CLI、Docker 部署方式，并可一键接入 Pi、OpenCode、Codex 等 Agent 工具。项目以 Rust 编写，当日新增约 1026 颗星。\n💡 想在自家笔记本上跑开源大模型又嫌显存不够的人可以试试，装好即用不用调参，但速度取决于你的硬盘和内存，别指望达到云端水平。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "language": "Rust",
+      "total_stars": 10976,
+      "stars_today": 1026
+    },
+    {
+      "id": "G8",
+      "repo": "tt-a1i/archify",
+      "title": "Archify：把想法与代码库转成交互图",
+      "facts": "Archify 是一款面向 AI Agent 的可视化技能，可将想法、计划或代码库转成交互式 HTML 图表，支持 10 种图表类型、4 种风格的单页答案，以及架构诊断、1080p 故事视频和 PR/MR 讲解。\n项目以 JavaScript 编写，可作为 Agent Skill 接入 Claude Code、Codex、Cursor 等工具，免费开源，当日新增约 713 颗星。",
+      "takeaway": "写方案、讲代码或做汇报的人可以让 AI 直接生成可点开的架构图，省去手动画图的时间，前提是你已经在用 Claude Code 这类 Agent 工具。",
+      "summary": "Archify 是一款面向 AI Agent 的可视化技能，可将想法、计划或代码库转成交互式 HTML 图表，支持 10 种图表类型、4 种风格的单页答案，以及架构诊断、1080p 故事视频和 PR/MR 讲解。\n项目以 JavaScript 编写，可作为 Agent Skill 接入 Claude Code、Codex、Cursor 等工具，免费开源，当日新增约 713 颗星。\n💡 写方案、讲代码或做汇报的人可以让 AI 直接生成可点开的架构图，省去手动画图的时间，前提是你已经在用 Claude Code 这类 Agent 工具。",
+      "usefulness": "普通人可直接用",
+      "url": "https://github.com/tt-a1i/archify",
+      "language": "JavaScript",
+      "total_stars": 104856,
+      "stars_today": 713
+    },
+    {
+      "id": "G6",
+      "repo": "jackwener/OpenCLI",
+      "title": "OpenCLI：把任意网站变成CLI供Agent操作",
+      "facts": "OpenCLI 是一款通用浏览器自动化 CLI，可将网站与已登录的浏览器会话转成确定性接口，供人和 AI Agent 调用，支持导航、点击、填表、提取与截图。\n项目内置 Bilibili、知乎、小红书、Reddit、Hacker News、Twitter/X 等站点适配器，也可通过 opencli-browser 技能让 Claude Code、Cursor 等 Agent 操作任意网页。项目以 JavaScript 编写，当日新增约 138 颗星。",
+      "takeaway": "想让 AI 帮你自动刷网页、填表、抓内容的人可以上手，但要用自己已登录的浏览器，涉及账号操作时注意别把敏感权限交给不熟悉的脚本。",
+      "summary": "OpenCLI 是一款通用浏览器自动化 CLI，可将网站与已登录的浏览器会话转成确定性接口，供人和 AI Agent 调用，支持导航、点击、填表、提取与截图。\n项目内置 Bilibili、知乎、小红书、Reddit、Hacker News、Twitter/X 等站点适配器，也可通过 opencli-browser 技能让 Claude Code、Cursor 等 Agent 操作任意网页。项目以 JavaScript 编写，当日新增约 138 颗星。\n💡 想让 AI 帮你自动刷网页、填表、抓内容的人可以上手，但要用自己已登录的浏览器，涉及账号操作时注意别把敏感权限交给不熟悉的脚本。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/jackwener/OpenCLI",
+      "language": "JavaScript",
+      "total_stars": 31953,
+      "stars_today": 138
+    },
+    {
+      "id": "G5",
+      "repo": "flectar/mail",
+      "title": "Flectar Mail：Rust编写的轻量邮件客户端",
+      "facts": "Flectar Mail 是一款用 Rust 从零编写的原生邮件客户端，整合邮件、日历与联系人，主打启动快、常驻内存约 20 MB（含代码与库约 105 MB），官方称约为同等邮箱下 Thunderbird 私有内存的十二分之一。\n项目支持离线使用，提供多语言界面，当日新增约 268 颗星。",
+      "takeaway": "嫌网页邮箱卡、Thunderbird 吃内存的人可以装来替代，老电脑上体感提升明显，但新客户端生态和插件支持还需要时间积累。",
+      "summary": "Flectar Mail 是一款用 Rust 从零编写的原生邮件客户端，整合邮件、日历与联系人，主打启动快、常驻内存约 20 MB（含代码与库约 105 MB），官方称约为同等邮箱下 Thunderbird 私有内存的十二分之一。\n项目支持离线使用，提供多语言界面，当日新增约 268 颗星。\n💡 嫌网页邮箱卡、Thunderbird 吃内存的人可以装来替代，老电脑上体感提升明显，但新客户端生态和插件支持还需要时间积累。",
+      "usefulness": "普通人可直接用",
+      "url": "https://github.com/flectar/mail",
+      "language": "Rust",
+      "total_stars": 2537,
+      "stars_today": 268
+    }
+  ],
+  "warnings": [],
+  "meta": {
+    "news": {
+      "date": "2026-12-07",
+      "ok_sources": [
+        "juya",
+        "openai_blog",
+        "google_ai",
+        "hf_blog",
+        "theverge_ai",
+        "mit_tr",
+        "simonwillison",
+        "hn_front",
+        "qbitai",
+        "jiqizhixin"
+      ],
+      "failed_sources": [
+        {
+          "id": "sspai",
+          "name": "少数派",
+          "error": "URLError: <urlopen error _ssl.c:1001: The handshake operation timed out>"
+        }
+      ],
+      "window_hours": 48,
+      "candidate_count": 30,
+      "raw_count": 2472,
+      "enriched_short_summaries": 0,
+      "by_source": {
+        "橘鸦 AI 早报": 6,
+        "MIT Technology Review": 1,
+        "Hacker News": 5,
+        "量子位": 5,
+        "Simon Willison's Weblog": 4,
+        "The Verge AI": 4,
+        "机器之心": 5
+      }
+    },
+    "trending": {
+      "date": "2026-12-07",
+      "mode": "trending",
+      "trending_url": "https://github.com/trending?since=daily",
+      "raw_count": 16,
+      "candidate_count": 9,
+      "readme_attempted": 9,
+      "readme_fetched": 9,
+      "relaxed_cooldown": false,
+      "error": "",
+      "fallback_error": ""
+    },
+    "model": "deepseek-chat",
+    "attempts": 1,
+    "usage": {
+      "prompt_tokens": 8909,
+      "completion_tokens": 1729,
+      "total_tokens": 10638
+    }
+  }
+}
