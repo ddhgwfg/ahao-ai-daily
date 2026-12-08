@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-08",
+  "date_cn": "2026年12月8日 · 周二",
+  "intro": "阿里发布HappyWan视频模型，Cohere开源语音识别模型Transcribe 2",
+  "ai_news": [
+    {
+      "id": "N1",
+      "title": "阿里发布HappyWan视频模型",
+      "facts": "阿里发布视频生成模型 HappyWan，官方称单次可生成 45 秒视频，并支持最多 70 个全模态参考输入。据量子位报道，该模型由阿里视频团队合并后的首款作品，实测效果接近 SOTA，由 LibTV 联合首发。\n目前公开信息集中在生成时长与参考数量两项指标，具体分辨率、帧率、定价与开放范围尚未在素材中披露。",
+      "takeaway": "想用的话可以先去 LibTV 看首发实测效果，45 秒单次生成对做短视频的人来说能省掉不少分段拼接的麻烦。",
+      "summary": "阿里发布视频生成模型 HappyWan，官方称单次可生成 45 秒视频，并支持最多 70 个全模态参考输入。据量子位报道，该模型由阿里视频团队合并后的首款作品，实测效果接近 SOTA，由 LibTV 联合首发。\n目前公开信息集中在生成时长与参考数量两项指标，具体分辨率、帧率、定价与开放范围尚未在素材中披露。\n💡 想用的话可以先去 LibTV 看首发实测效果，45 秒单次生成对做短视频的人来说能省掉不少分段拼接的麻烦。",
+      "tag": "新模型",
+      "url": "https://x.com/HappyWanAI/status/2129968179116113926",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-08T01:29:51Z"
+    },
+    {
+      "id": "N5",
+      "title": "Cohere开源语音识别模型Transcribe 2",
+      "facts": "Cohere 发布并开源语音识别模型 Transcribe 2 及 Nano 版本，参数分别为 20 亿和 4.5 亿，均采用 Apache 2.0 许可，权重可从 Hugging Face 获取。\n两款模型支持 14 种语言（含普通话），可自动检测语言、生成词级时间戳，并提供 verbatim 与 clean 两种转录模式。Cohere 称 Transcribe 2 在 Open ASR Leaderboard 开放模型中排名第一，7 组公开英文测试平均词错误率 4.39%，前代为 6.26%。",
+      "takeaway": "有本地显卡的人可以直接下载权重离线转写会议录音或视频字幕，免费且不用把音频传到云端。",
+      "summary": "Cohere 发布并开源语音识别模型 Transcribe 2 及 Nano 版本，参数分别为 20 亿和 4.5 亿，均采用 Apache 2.0 许可，权重可从 Hugging Face 获取。\n两款模型支持 14 种语言（含普通话），可自动检测语言、生成词级时间戳，并提供 verbatim 与 clean 两种转录模式。Cohere 称 Transcribe 2 在 Open ASR Leaderboard 开放模型中排名第一，7 组公开英文测试平均词错误率 4.39%，前代为 6.26%。\n💡 有本地显卡的人可以直接下载权重离线转写会议录音或视频字幕，免费且不用把音频传到云端。",
+      "tag": "开源",
+      "url": "https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-08T01:29:51Z"
+    },
+    {
+      "id": "N6",
+      "title": "Mistral开源多模态Embed模型",
+      "facts": "Mistral 发布并开源多模态 embedding 模型 Mistral Multimodal Embed（也称 Clipstral），参数 12.4 亿，将图像、视频和多语言文本映射到同一 embedding 空间，支持跨模态检索、分类与去重。\n该模型可按原始分辨率处理图像与视频，文本无固定长度上限。Mistral 称在 40 亿参数以内的受测开放权重模型中，其图像和视频检索表现最佳。权重与推理代码以 Apache 2.0 许可在 Hugging Face 提供，并可通过 Mistral Forge 微调。",
+      "takeaway": "做图库、视频素材搜索的团队可以本地部署，用一句话或一张图直接检索视频片段，不必依赖云端付费接口。",
+      "summary": "Mistral 发布并开源多模态 embedding 模型 Mistral Multimodal Embed（也称 Clipstral），参数 12.4 亿，将图像、视频和多语言文本映射到同一 embedding 空间，支持跨模态检索、分类与去重。\n该模型可按原始分辨率处理图像与视频，文本无固定长度上限。Mistral 称在 40 亿参数以内的受测开放权重模型中，其图像和视频检索表现最佳。权重与推理代码以 Apache 2.0 许可在 Hugging Face 提供，并可通过 Mistral Forge 微调。\n💡 做图库、视频素材搜索的团队可以本地部署，用一句话或一张图直接检索视频片段，不必依赖云端付费接口。",
+      "tag": "开源",
+      "url": "https://mistral.ai/news/mistral-multimodal-embed",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-08T01:29:51Z"
+    },
+    {
+      "id": "N3",
+      "title": "四家公司发起互操作上下文工作组",
+      "facts": "OpenAI、Notion、Microsoft 和 NVIDIA 共同发起 Interoperable Context 工作组，目标是让用户在不同 AI 工具和 agent 之间共享知识库、文档、指令及 Skills 等信息。\n参与方承诺采用并扩展 MCP、AGENTS.md、Agent Skills 和 Agent Plugins 等现有标准，缺少标准时共同制定新标准；对话历史、记忆和个性化信息等内部状态仍保留在各平台内。工作组面向 AI 领域参与者开放。",
+      "takeaway": "如果这套标准落地，以后你在一个 AI 工具里存的资料和习惯设置，换到另一家的 agent 时不用重新教一遍。",
+      "summary": "OpenAI、Notion、Microsoft 和 NVIDIA 共同发起 Interoperable Context 工作组，目标是让用户在不同 AI 工具和 agent 之间共享知识库、文档、指令及 Skills 等信息。\n参与方承诺采用并扩展 MCP、AGENTS.md、Agent Skills 和 Agent Plugins 等现有标准，缺少标准时共同制定新标准；对话历史、记忆和个性化信息等内部状态仍保留在各平台内。工作组面向 AI 领域参与者开放。\n💡 如果这套标准落地，以后你在一个 AI 工具里存的资料和习惯设置，换到另一家的 agent 时不用重新教一遍。",
+      "tag": "行业",
+      "url": "https://interoperable-context.org/letter",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-08T01:29:51Z"
+    },
+    {
+      "id": "N9",
+      "title": "Gemini 4新增SSD持久化缓存",
+      "facts": "Google 为 Gemini API 中的 Gemini 4 系列模型上线基于 SSD 的持久化隐式缓存。此前仅存于内存的缓存前缀移出内存后，可加密保存至 SSD 最多 12 小时，且不另收存储费，命中缓存的输入 token 仍享受比普通输入低 95% 的费率，缓存按项目隔离。\nGoogle DeepMind 工程师 Patrick Loeber 表示，一系列缓存优化已让不少场景命中率提升超 10%，全局缓存未命中次数较此前减少约一半；获批零数据保留例外的项目仍仅使用内存缓存。",
+      "takeaway": "对经常用同一段长提示词调 API 的开发者来说，重复输入的长文档更可能命中缓存，账单会明显降下来。",
+      "summary": "Google 为 Gemini API 中的 Gemini 4 系列模型上线基于 SSD 的持久化隐式缓存。此前仅存于内存的缓存前缀移出内存后，可加密保存至 SSD 最多 12 小时，且不另收存储费，命中缓存的输入 token 仍享受比普通输入低 95% 的费率，缓存按项目隔离。\nGoogle DeepMind 工程师 Patrick Loeber 表示，一系列缓存优化已让不少场景命中率提升超 10%，全局缓存未命中次数较此前减少约一半；获批零数据保留例外的项目仍仅使用内存缓存。\n💡 对经常用同一段长提示词调 API 的开发者来说，重复输入的长文档更可能命中缓存，账单会明显降下来。",
+      "tag": "产品",
+      "url": "https://x.com/patloeber/status/2129906548365287800",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-08T01:29:51Z"
+    },
+    {
+      "id": "N8",
+      "title": "Kimi Code桌面端支持Remote SSH",
+      "facts": "Kimi Code 桌面端新增 Remote SSH 支持，用户可在桌面端向远程开发机下达任务、管理会话、编辑文件和查看代码变更，项目文件读写与 Agent 任务执行均在远程机器上完成。\n本机离线时，只要远程开发机及相关进程仍在运行，已启动的任务可继续执行，重连后可查看进度与结果。桌面端可自动识别本机已配置的 SSH 主机并一键导入模型配置，远程主机需安装 Kimi Code CLI，插件与 MCP 服务器仅适用于本地项目。",
+      "takeaway": "习惯在服务器上写代码的人可以关掉笔记本让任务继续跑，回来再看结果，不用一直挂着远程桌面。",
+      "summary": "Kimi Code 桌面端新增 Remote SSH 支持，用户可在桌面端向远程开发机下达任务、管理会话、编辑文件和查看代码变更，项目文件读写与 Agent 任务执行均在远程机器上完成。\n本机离线时，只要远程开发机及相关进程仍在运行，已启动的任务可继续执行，重连后可查看进度与结果。桌面端可自动识别本机已配置的 SSH 主机并一键导入模型配置，远程主机需安装 Kimi Code CLI，插件与 MCP 服务器仅适用于本地项目。\n💡 习惯在服务器上写代码的人可以关掉笔记本让任务继续跑，回来再看结果，不用一直挂着远程桌面。",
+      "tag": "工具",
+      "url": "https://mp.weixin.qq.com/s/S8GEbFD0q377eAZ1NaSvqA",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-08T01:29:51Z"
+    }
+  ],
+  "github_trending": [
+    {
+      "id": "G8",
+      "repo": "BitterSecurity/Decepticon",
+      "title": "Decepticon：自主红队渗透测试Agent",
+      "facts": "Decepticon 是一款面向红队的自主渗透测试 Agent，以 CLI/TUI 形式开源，通过 Docker Compose 在本地启动核心服务（LiteLLM、PostgreSQL、Neo4j、LangGraph 与沙箱），按需拉起 BloodHound CE、Sliver C2、Ghidra 等专项工作负载。\n支持 macOS（Apple Silicon 与 Intel）、Linux（amd64/arm64）及 Windows（原生 PowerShell 或 WSL2），前提是安装 Docker 与 Docker Compose v2。项目正在向 Rust 全面重写，并筹备 Windows、Linux、macOS 桌面应用。当日新增 713 星。",
+      "takeaway": "这是给安全从业者做授权渗透测试用的工具，普通用户别拿来扫别人的系统，部署门槛是需要 Docker 环境和一定安全基础。",
+      "summary": "Decepticon 是一款面向红队的自主渗透测试 Agent，以 CLI/TUI 形式开源，通过 Docker Compose 在本地启动核心服务（LiteLLM、PostgreSQL、Neo4j、LangGraph 与沙箱），按需拉起 BloodHound CE、Sliver C2、Ghidra 等专项工作负载。\n支持 macOS（Apple Silicon 与 Intel）、Linux（amd64/arm64）及 Windows（原生 PowerShell 或 WSL2），前提是安装 Docker 与 Docker Compose v2。项目正在向 Rust 全面重写，并筹备 Windows、Linux、macOS 桌面应用。当日新增 713 星。\n💡 这是给安全从业者做授权渗透测试用的工具，普通用户别拿来扫别人的系统，部署门槛是需要 Docker 环境和一定安全基础。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "language": "Python",
+      "total_stars": 8901,
+      "stars_today": 713
+    },
+    {
+      "id": "G12",
+      "repo": "jesdga95/basalt",
+      "title": "Basalt：面向Blackwell的本地推理引擎",
+      "facts": "Basalt 是一款针对 NVIDIA Blackwell 架构优化的本地大模型推理引擎，支持 Qwen3.8 系列、DeepSeek-V4.1-Flash、Gemma 4、GLM-5.3-Flash 等模型，服务端兼容 OpenAI 与 Anthropic API。\n运行环境为 Linux x86-64（需 AVX2）或 Windows 10 1903+ x64，需 Blackwell GPU（计算能力 12.0）；也支持 DGX Spark 等 GB10 的 Linux Arm64 设备。显存放不下的 MoE 专家权重可放在系统内存，并可扩展到多卡。当日新增 616 星。",
+      "takeaway": "手里有 Blackwell 显卡想本地跑大模型的人可以试试，普通电脑没有对应 GPU 就跑不起来。",
+      "summary": "Basalt 是一款针对 NVIDIA Blackwell 架构优化的本地大模型推理引擎，支持 Qwen3.8 系列、DeepSeek-V4.1-Flash、Gemma 4、GLM-5.3-Flash 等模型，服务端兼容 OpenAI 与 Anthropic API。\n运行环境为 Linux x86-64（需 AVX2）或 Windows 10 1903+ x64，需 Blackwell GPU（计算能力 12.0）；也支持 DGX Spark 等 GB10 的 Linux Arm64 设备。显存放不下的 MoE 专家权重可放在系统内存，并可扩展到多卡。当日新增 616 星。\n💡 手里有 Blackwell 显卡想本地跑大模型的人可以试试，普通电脑没有对应 GPU 就跑不起来。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/jesdga95/basalt",
+      "language": "C++",
+      "total_stars": 4359,
+      "stars_today": 616
+    },
+    {
+      "id": "G5",
+      "repo": "rohitg00/ai-engineering-from-scratch",
+      "title": "从零学AI工程的开源课程",
+      "facts": "ai-engineering-from-scratch 是一套免费开源的 AI 工程学习课程，采用 MIT 许可，共 542 节课、20 个阶段，覆盖模型内部实现、检索管线与 Agent 运行时，示例代码涉及 Python、TypeScript、Rust、Julia 和 Go。\n课程提供网站、编码 Agent 辅助和本地运行三种学习方式，并附一条命令把编码 Agent 变成辅导老师；文档提供简体中文等三十余种语言版本。当日新增 219 星，累计 8.2 万余星。",
+      "takeaway": "想系统入门 AI 工程又不想买课的人可以直接跟着免费课程动手写代码，中文版齐全，但需要自己坚持做完 500 多节。",
+      "summary": "ai-engineering-from-scratch 是一套免费开源的 AI 工程学习课程，采用 MIT 许可，共 542 节课、20 个阶段，覆盖模型内部实现、检索管线与 Agent 运行时，示例代码涉及 Python、TypeScript、Rust、Julia 和 Go。\n课程提供网站、编码 Agent 辅助和本地运行三种学习方式，并附一条命令把编码 Agent 变成辅导老师；文档提供简体中文等三十余种语言版本。当日新增 219 星，累计 8.2 万余星。\n💡 想系统入门 AI 工程又不想买课的人可以直接跟着免费课程动手写代码，中文版齐全，但需要自己坚持做完 500 多节。",
+      "usefulness": "普通人可直接用",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "language": "Python",
+      "total_stars": 82139,
+      "stars_today": 219
+    },
+    {
+      "id": "G2",
+      "repo": "ruvnet/ruflo",
+      "title": "ruflo：Claude Code与Codex的Agent框架",
+      "facts": "ruflo 是面向 Claude Code 与 Codex 的 Agent 元框架，提供多智能体协同、自主工作流编排、自适应记忆、自学习、联邦与向量 RAG 集成，并可通过 MCP 接入 ChatGPT 或 Claude。\n安装方式分 Claude Code 插件与 CLI（npx ruflo init）两条路径，前者提供斜杠命令、技能与 Agent 定义，后者向项目注入 agents、hooks、memory 与 MCP 服务器；Codex 等其他 MCP 客户端也可接入。当日新增 135 星，累计 8.3 万余星。",
+      "takeaway": "已经在用 Claude Code 写代码的人可以装上试试多 Agent 分工，但配置项不少，纯新手容易卡在安装环节。",
+      "summary": "ruflo 是面向 Claude Code 与 Codex 的 Agent 元框架，提供多智能体协同、自主工作流编排、自适应记忆、自学习、联邦与向量 RAG 集成，并可通过 MCP 接入 ChatGPT 或 Claude。\n安装方式分 Claude Code 插件与 CLI（npx ruflo init）两条路径，前者提供斜杠命令、技能与 Agent 定义，后者向项目注入 agents、hooks、memory 与 MCP 服务器；Codex 等其他 MCP 客户端也可接入。当日新增 135 星，累计 8.3 万余星。\n💡 已经在用 Claude Code 写代码的人可以装上试试多 Agent 分工，但配置项不少，纯新手容易卡在安装环节。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/ruvnet/ruflo",
+      "language": "TypeScript",
+      "total_stars": 83182,
+      "stars_today": 135
+    }
+  ],
+  "warnings": [],
+  "meta": {
+    "news": {
+      "date": "2026-12-08",
+      "ok_sources": [
+        "juya",
+        "openai_blog",
+        "google_ai",
+        "hf_blog",
+        "theverge_ai",
+        "mit_tr",
+        "simonwillison",
+        "hn_front",
+        "qbitai",
+        "jiqizhixin",
+        "sspai"
+      ],
+      "failed_sources": [],
+      "window_hours": 48,
+      "candidate_count": 38,
+      "raw_count": 2489,
+      "enriched_short_summaries": 0,
+      "by_source": {
+        "橘鸦 AI 早报": 10,
+        "Hugging Face Blog": 2,
+        "Google AI Blog": 1,
+        "The Verge AI": 3,
+        "量子位": 5,
+        "Hacker News": 5,
+        "Simon Willison's Weblog": 4,
+        "MIT Technology Review": 2,
+        "机器之心": 5,
+        "少数派": 1
+      }
+    },
+    "trending": {
+      "date": "2026-12-08",
+      "mode": "trending",
+      "trending_url": "https://github.com/trending?since=daily",
+      "raw_count": 21,
+      "candidate_count": 14,
+      "readme_attempted": 12,
+      "readme_fetched": 11,
+      "relaxed_cooldown": false,
+      "error": "",
+      "fallback_error": ""
+    },
+    "model": "deepseek-chat",
+    "attempts": 1,
+    "usage": {
+      "prompt_tokens": 10980,
+      "completion_tokens": 1871,
+      "total_tokens": 12851
+    }
+  }
+}

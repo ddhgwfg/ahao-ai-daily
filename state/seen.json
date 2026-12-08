@@ -390,6 +390,36 @@
       "date": "2026-12-07",
       "title": "苹果或为AI Agent建应用商店",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store"
+    },
+    "088aa8afeb4aead726b07b4e17cdbdff9aaad85d": {
+      "date": "2026-12-08",
+      "title": "阿里发布HappyWan视频模型",
+      "url": "https://x.com/HappyWanAI/status/2129968179116113926"
+    },
+    "c44942925901e2808bf11a01d288f5872a031121": {
+      "date": "2026-12-08",
+      "title": "Cohere开源语音识别模型Transcribe 2",
+      "url": "https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07"
+    },
+    "4c2f3d837df99e557526bf522e9ddd1ad3830922": {
+      "date": "2026-12-08",
+      "title": "Mistral开源多模态Embed模型",
+      "url": "https://mistral.ai/news/mistral-multimodal-embed"
+    },
+    "83bee3aecae794d875713c3ef0c7c46da47079ad": {
+      "date": "2026-12-08",
+      "title": "四家公司发起互操作上下文工作组",
+      "url": "https://interoperable-context.org/letter"
+    },
+    "decb659d76f1e65ad7560155fabf00a07d5d0ac0": {
+      "date": "2026-12-08",
+      "title": "Gemini 4新增SSD持久化缓存",
+      "url": "https://x.com/patloeber/status/2129906548365287800"
+    },
+    "fcd71ad1885664f3c918177c42fb3aa58a534379": {
+      "date": "2026-12-08",
+      "title": "Kimi Code桌面端支持Remote SSH",
+      "url": "https://mp.weixin.qq.com/s/S8GEbFD0q377eAZ1NaSvqA"
     }
   },
   "trending_repos": {
@@ -551,6 +581,26 @@
     "flectar/mail": {
       "last_date": "2026-12-07",
       "title": "Flectar Mail：Rust编写的轻量邮件客户端",
+      "count": 1
+    },
+    "bittersecurity/decepticon": {
+      "last_date": "2026-12-08",
+      "title": "Decepticon：自主红队渗透测试Agent",
+      "count": 1
+    },
+    "jesdga95/basalt": {
+      "last_date": "2026-12-08",
+      "title": "Basalt：面向Blackwell的本地推理引擎",
+      "count": 1
+    },
+    "rohitg00/ai-engineering-from-scratch": {
+      "last_date": "2026-12-08",
+      "title": "从零学AI工程的开源课程",
+      "count": 1
+    },
+    "ruvnet/ruflo": {
+      "last_date": "2026-12-08",
+      "title": "ruflo：Claude Code与Codex的Agent框架",
       "count": 1
     }
   }
