@@ -420,6 +420,36 @@
       "date": "2026-12-08",
       "title": "Kimi Code桌面端支持Remote SSH",
       "url": "https://mp.weixin.qq.com/s/S8GEbFD0q377eAZ1NaSvqA"
+    },
+    "babec62046a1ec5f591da217de991acff076d684": {
+      "date": "2026-12-09",
+      "title": "Google 发布 Nano Banana 3 图像模型",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3"
+    },
+    "1e8b5ec1e832e14cf903baa8a7926a70f892c8bd": {
+      "date": "2026-12-09",
+      "title": "OpenAI 为 dot 推出独立邮箱 dotmail",
+      "url": "https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email"
+    },
+    "c36df348ec8b7a7fc3f9223625141ff8f706538e": {
+      "date": "2026-12-09",
+      "title": "MiniMax 开源编码 Agent 核心代码",
+      "url": "https://mp.weixin.qq.com/s/0L9RHlKzCfA6CMpDa7LLLw"
+    },
+    "bb3d53942d34235ae331299d34ed3d58ad0b18b4": {
+      "date": "2026-12-09",
+      "title": "OpenRouter 发布 2026 年度 AI 使用报告",
+      "url": "https://openrouter.ai/state-of-ai/2026"
+    },
+    "9e5d683e023b351b91f8849281dd63925f2ff75d": {
+      "date": "2026-12-09",
+      "title": "Anthropic 限制 Claude 用于密码破解研究",
+      "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+    },
+    "e76e2cccc9cdb5cbbc043f6bc663c31dd8febdf1": {
+      "date": "2026-12-09",
+      "title": "Canva 推出全平台 AI 设计 Agent Cora",
+      "url": "https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch"
     }
   },
   "trending_repos": {
@@ -601,6 +631,26 @@
     "ruvnet/ruflo": {
       "last_date": "2026-12-08",
       "title": "ruflo：Claude Code与Codex的Agent框架",
+      "count": 1
+    },
+    "hindsightai/hindsight": {
+      "last_date": "2026-12-09",
+      "title": "Hindsight：会学习的 Agent 记忆系统",
+      "count": 1
+    },
+    "mksglu/context-mode": {
+      "last_date": "2026-12-09",
+      "title": "Context Mode：给编码 Agent 上下文减负",
+      "count": 1
+    },
+    "purpledoubled/locally-uncensored": {
+      "last_date": "2026-12-09",
+      "title": "Locally Uncensored：本地 AI 桌面工作台",
+      "count": 1
+    },
+    "langbot-app/langbot": {
+      "last_date": "2026-12-09",
+      "title": "LangBot：多平台智能机器人开发平台",
       "count": 1
     }
   }
