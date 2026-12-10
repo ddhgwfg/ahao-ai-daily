@@ -450,6 +450,41 @@
       "date": "2026-12-09",
       "title": "Canva 推出全平台 AI 设计 Agent Cora",
       "url": "https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch"
+    },
+    "05cea067717200d7806e7f2c1042d9a301dabe09": {
+      "date": "2026-12-10",
+      "title": "Google 全球推送 Gemini 工作 Agent",
+      "url": "https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis"
+    },
+    "ec8b3cc9d965d33f3e0815c0dad9351867d88c0a": {
+      "date": "2026-12-10",
+      "title": "ChatGPT 新增涉暴力对话干预机制",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations"
+    },
+    "1eeca6e0621d7e85e9deaed34c40a9b34d51cbbd": {
+      "date": "2026-12-10",
+      "title": "美国众议院提出前沿 AI 联邦监管法案",
+      "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf"
+    },
+    "e76431827bf285bad09ae573485af7883f9380b9": {
+      "date": "2026-12-10",
+      "title": "OpenAI 公布 ChatGPT 单次查询能耗估算",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
+    },
+    "5293611f23598c0dd82815c10698fcd01775febc": {
+      "date": "2026-12-10",
+      "title": "南北阁实验室开源 3B 小模型",
+      "url": "https://mp.weixin.qq.com/s/Q0tHqVS5GxU3rNl2XHVNng"
+    },
+    "40e5b3b576d114838065fe51a88920a890272f6c": {
+      "date": "2026-12-10",
+      "title": "秘塔 AI 视频定价降至每秒 1 分钱",
+      "url": "https://www.qbitai.com/2026/12/516214.html"
+    },
+    "696c49d8460370ba62e222b25d818f5e429dcdcc": {
+      "date": "2026-12-10",
+      "title": "Niantic 推出真实世界三维建模模型 Vega",
+      "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world"
     }
   },
   "trending_repos": {
@@ -651,6 +686,31 @@
     "langbot-app/langbot": {
       "last_date": "2026-12-09",
       "title": "LangBot：多平台智能机器人开发平台",
+      "count": 1
+    },
+    "nousresearch/hermes-agent": {
+      "last_date": "2026-12-10",
+      "title": "Nous Research 开源自改进 Agent Hermes",
+      "count": 1
+    },
+    "zed-industries/gpui": {
+      "last_date": "2026-12-10",
+      "title": "Zed 团队开源 GPU 加速 Rust UI 框架",
+      "count": 1
+    },
+    "minimax-ai/minimax-code": {
+      "last_date": "2026-12-10",
+      "title": "MiniMax 开源编码 Agent 工具链",
+      "count": 1
+    },
+    "xiaomingx/ai-money-maker-handbook": {
+      "last_date": "2026-12-10",
+      "title": "AI 副业赚钱案例合集登热榜",
+      "count": 1
+    },
+    "koala73/worldmonitor": {
+      "last_date": "2026-12-10",
+      "title": "开源全球情报仪表盘 World Monitor",
       "count": 1
     }
   }
