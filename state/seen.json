@@ -485,6 +485,41 @@
       "date": "2026-12-10",
       "title": "Niantic 推出真实世界三维建模模型 Vega",
       "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world"
+    },
+    "84b41e3b58a690ab9a6caf0cd86ddde5d56cf5f1": {
+      "date": "2026-12-11",
+      "title": "Claude Duet 向订阅用户全面开放",
+      "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+    },
+    "efe0474848b2e550018f5d5b65039aa6978b9901": {
+      "date": "2026-12-11",
+      "title": "硅基流动平台遭攻击 部分密钥或泄露",
+      "url": "https://docs.siliconflow.cn/docs/release-notes/overview"
+    },
+    "27d1cb96a513b7d68ea8286cb790ed8b48bfbc4c": {
+      "date": "2026-12-11",
+      "title": "Anthropic 上调自动化 AI 研发风险评估",
+      "url": "https://www.anthropic.com/news/risk-report-updates"
+    },
+    "a89af57cf2dda5b628f69036190afd13f9022a2f": {
+      "date": "2026-12-11",
+      "title": "Google 升级 SynthID 检测器并推验证 API",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector"
+    },
+    "d02666a7309a68d7750798fd2c2d59a182dbfcb5": {
+      "date": "2026-12-11",
+      "title": "Google 在 Gemini 应用内上线转写模型",
+      "url": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model"
+    },
+    "c5732a93a8de8dd090d12107bd35ebde4fe1ffdf": {
+      "date": "2026-12-11",
+      "title": "Chamberlain 撤回智能门控数据授权条款",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1054318/chamberlain-myq-tos-jan-6-dec-10-revisions-opt-in-ai-training-intellectual-property"
+    },
+    "fd74f962158c4efee10fa4a77d41eb383c5487db": {
+      "date": "2026-12-11",
+      "title": "国产触觉灵巧操作模型全栈开源",
+      "url": "https://www.qbitai.com/2026/12/516393.html"
     }
   },
   "trending_repos": {
@@ -711,6 +746,26 @@
     "koala73/worldmonitor": {
       "last_date": "2026-12-10",
       "title": "开源全球情报仪表盘 World Monitor",
+      "count": 1
+    },
+    "cloudflare/security-audit-skill": {
+      "last_date": "2026-12-11",
+      "title": "Cloudflare 开源 Agent 安全审计技能",
+      "count": 1
+    },
+    "kkkkhazix/khazix-skills": {
+      "last_date": "2026-12-11",
+      "title": "卡兹克开源 AI Skills 合集",
+      "count": 1
+    },
+    "dietrichgebert/ponytail": {
+      "last_date": "2026-12-11",
+      "title": "Ponytail：让 AI 少写代码的技能",
+      "count": 1
+    },
+    "weave-os/router": {
+      "last_date": "2026-12-11",
+      "title": "Weave Router：按请求自动选模型省钱",
       "count": 1
     }
   }
