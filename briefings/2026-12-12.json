@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-12",
+  "date_cn": "2026年12月12日 · 周六",
+  "intro": "OpenAI 发布 GPT-6.3 Astra 并重置订阅额度，ACE 音乐模型开源。",
+  "ai_news": [
+    {
+      "id": "N1",
+      "title": "OpenAI 发布 GPT-6.3 Astra 旗舰模型",
+      "facts": "OpenAI 发布新一代旗舰模型 GPT-6.3 Astra，官方称其首次实现原生音视频理解，可直接处理音频与视频信息，无需先拆成静态图像和文字转录。\n据 OpenAI 公布的测试，该模型在 Terminal-Bench 4.1 上得分高于 Gemini 4 Neon 与 Claude Fable 5.2，且单任务成本约为 Fable 5.2 的十分之一。同步上线 API 与订阅套餐。",
+      "takeaway": "ChatGPT 订阅用户已可直接选用，能直接丢视频和录音让它理解；开发者则可通过 API 调用，按官方说法同等任务花费更低。",
+      "summary": "OpenAI 发布新一代旗舰模型 GPT-6.3 Astra，官方称其首次实现原生音视频理解，可直接处理音频与视频信息，无需先拆成静态图像和文字转录。\n据 OpenAI 公布的测试，该模型在 Terminal-Bench 4.1 上得分高于 Gemini 4 Neon 与 Claude Fable 5.2，且单任务成本约为 Fable 5.2 的十分之一。同步上线 API 与订阅套餐。\n💡 ChatGPT 订阅用户已可直接选用，能直接丢视频和录音让它理解；开发者则可通过 API 调用，按官方说法同等任务花费更低。",
+      "tag": "新模型",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-12T01:20:35Z"
+    },
+    {
+      "id": "N2",
+      "title": "OpenAI 为订阅用户重置 Codex 额度",
+      "facts": "OpenAI Codex 负责人 Tibo 宣布，为庆祝公司成立 11 周年及 GPT-6.3 Astra 用量上限提升，将为订阅用户重置一次使用额度，于太平洋时间 12 月 11 日 20 时（北京时间 12 月 12 日 12 时）前生效。\n据其介绍，同一档订阅套餐下 GPT-6.3 Astra 的用量上限为上一代 GPT-6.2 Astra 的 3 倍。",
+      "takeaway": "订阅用户今天中午前会看到额度被重置，等于多出一轮可用量，适合趁新模型刚上线多跑几个任务。",
+      "summary": "OpenAI Codex 负责人 Tibo 宣布，为庆祝公司成立 11 周年及 GPT-6.3 Astra 用量上限提升，将为订阅用户重置一次使用额度，于太平洋时间 12 月 11 日 20 时（北京时间 12 月 12 日 12 时）前生效。\n据其介绍，同一档订阅套餐下 GPT-6.3 Astra 的用量上限为上一代 GPT-6.2 Astra 的 3 倍。\n💡 订阅用户今天中午前会看到额度被重置，等于多出一轮可用量，适合趁新模型刚上线多跑几个任务。",
+      "tag": "产品",
+      "url": "https://x.com/thsottiaux/status/2131494304573215049",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-12T01:20:35Z"
+    },
+    {
+      "id": "N3",
+      "title": "Thinking Machines 开源 Inkling 2 Mini Base",
+      "facts": "Thinking Machines 开源模型 Inkling 2 Mini Base，权重已在官方渠道发布，供开发者下载与本地部署。\n该模型定位为小体量基础模型，具体参数规模与评测数据以官方页面公布为准，开源许可与商用限制需参照其发布说明。",
+      "takeaway": "想在自己电脑或服务器上跑小模型的人可以下载试用，先看清许可条款再决定是否用于商业项目。",
+      "summary": "Thinking Machines 开源模型 Inkling 2 Mini Base，权重已在官方渠道发布，供开发者下载与本地部署。\n该模型定位为小体量基础模型，具体参数规模与评测数据以官方页面公布为准，开源许可与商用限制需参照其发布说明。\n💡 想在自己电脑或服务器上跑小模型的人可以下载试用，先看清许可条款再决定是否用于商业项目。",
+      "tag": "开源",
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini-base",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-12T01:20:35Z"
+    },
+    {
+      "id": "N4",
+      "title": "MiniMax 内部模型 MIM 开放小范围内测",
+      "facts": "MiniMax 宣布内部模型 MIM（MiniMax Internal Model）面向受信任的机构、企业和研究人员开启小范围内测。官方称 MIM 保留了部分领域的前沿能力，而公开的 M4 正式版出于防滥用考虑限制了这些能力。\n内测期间模型将持续迭代并完善防护措施，申请者须通过审核并在开通前完成身份核验，国内企业、机构和个人研究者可分别提交申请。",
+      "takeaway": "普通用户暂时用不上，但说明 MiniMax 把更强能力留给了审核制通道，后续公开版的能力边界值得留意。",
+      "summary": "MiniMax 宣布内部模型 MIM（MiniMax Internal Model）面向受信任的机构、企业和研究人员开启小范围内测。官方称 MIM 保留了部分领域的前沿能力，而公开的 M4 正式版出于防滥用考虑限制了这些能力。\n内测期间模型将持续迭代并完善防护措施，申请者须通过审核并在开通前完成身份核验，国内企业、机构和个人研究者可分别提交申请。\n💡 普通用户暂时用不上，但说明 MiniMax 把更强能力留给了审核制通道，后续公开版的能力边界值得留意。",
+      "tag": "新模型",
+      "url": "https://platform.minimax.cn/activity/MIM_Companies_Institutions",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-12T01:20:35Z"
+    },
+    {
+      "id": "N5",
+      "title": "ACE-Music-V1-Flash 开源本地音乐生成",
+      "facts": "音乐生成模型 ACE-Music-V1-Flash 发布，代码已开源、权重可从 Hugging Face 下载。用户描述曲风即可在本地生成最长 10 分钟的歌曲，也可填入自写歌词，支持 30 种语言演唱与纯音乐，并可边生成边播放。\n据项目文档，RTX 5090 上约 4.4 秒听到第一段音乐，M5 Max 约 10.7 秒，8 GB 显存笔记本也能运行。源码采用 Apache 2.0 许可，权重采用社区许可，部分商用需另行授权。",
+      "takeaway": "有独立显卡的电脑就能免费本地生成整首歌，做短视频配乐或玩票创作不必再买订阅，商用前记得确认授权范围。",
+      "summary": "音乐生成模型 ACE-Music-V1-Flash 发布，代码已开源、权重可从 Hugging Face 下载。用户描述曲风即可在本地生成最长 10 分钟的歌曲，也可填入自写歌词，支持 30 种语言演唱与纯音乐，并可边生成边播放。\n据项目文档，RTX 5090 上约 4.4 秒听到第一段音乐，M5 Max 约 10.7 秒，8 GB 显存笔记本也能运行。源码采用 Apache 2.0 许可，权重采用社区许可，部分商用需另行授权。\n💡 有独立显卡的电脑就能免费本地生成整首歌，做短视频配乐或玩票创作不必再买订阅，商用前记得确认授权范围。",
+      "tag": "开源",
+      "url": "https://acemusic.ai/acemusic-v1-flash",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-12T01:20:35Z"
+    },
+    {
+      "id": "N6",
+      "title": "Mozilla 用 GPT-6 Cyber 发现 146 个 Firefox 漏洞",
+      "facts": "据 OpenAI 发布的信息，Mozilla 在约三周的测试中使用 GPT-6 Cyber 发现 146 个 Firefox 漏洞。相关发现由浏览器工程师评估并审查修复方案后，才会推送到用户端。\n该案例展示了专用安全模型在真实大型开源项目代码审计中的实际产出规模。",
+      "takeaway": "这类消息的间接好处是浏览器漏洞被更早发现修补，普通用户保持 Firefox 自动更新即可受益。",
+      "summary": "据 OpenAI 发布的信息，Mozilla 在约三周的测试中使用 GPT-6 Cyber 发现 146 个 Firefox 漏洞。相关发现由浏览器工程师评估并审查修复方案后，才会推送到用户端。\n该案例展示了专用安全模型在真实大型开源项目代码审计中的实际产出规模。\n💡 这类消息的间接好处是浏览器漏洞被更早发现修补，普通用户保持 Firefox 自动更新即可受益。",
+      "tag": "行业",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "source": "OpenAI News",
+      "published_at": "2026-12-11T00:00:00Z"
+    }
+  ],
+  "github_trending": [
+    {
+      "id": "G1",
+      "repo": "BaaRai/ARTEX",
+      "title": "ARTEX：自托管 AI 自动化渗透测试系统",
+      "facts": "ARTEX 是一套自托管的 LLM 驱动自动化渗透测试平台，采用 Go 编写，当日新增 1501 星、累计约 3.85 万星，AGPL-3.0 许可。规划器将目标拆成意图，执行器调用真实工具，结果写回目标信息与测试进度两张关联图。\n每条发现都可附带支撑它的请求与响应证据，所有自主操作须经过范围规则、审批关卡与预算限制，模型可自选。",
+      "takeaway": "面向安全从业者与自建靶场的人，普通用户用不上，但了解它能看出 AI 渗透测试已从聊天问答走向带证据链的自动化流程。",
+      "summary": "ARTEX 是一套自托管的 LLM 驱动自动化渗透测试平台，采用 Go 编写，当日新增 1501 星、累计约 3.85 万星，AGPL-3.0 许可。规划器将目标拆成意图，执行器调用真实工具，结果写回目标信息与测试进度两张关联图。\n每条发现都可附带支撑它的请求与响应证据，所有自主操作须经过范围规则、审批关卡与预算限制，模型可自选。\n💡 面向安全从业者与自建靶场的人，普通用户用不上，但了解它能看出 AI 渗透测试已从聊天问答走向带证据链的自动化流程。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "language": "Go",
+      "total_stars": 38522,
+      "stars_today": 1501
+    },
+    {
+      "id": "G2",
+      "repo": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
+      "title": "Path of Building 2：流放之路 2 离线配装器",
+      "facts": "Path of Building 2 是《流放之路 2》的社区离线配装规划工具，采用 Lua 编写，当日新增 108 星、累计约 2140 星。可计算技能 DPS、持续伤害、生命/魔力/护盾总量，并计入光环、增益、诅咒与怪物抗性。\n工具支持全部技能与辅助宝石、多数天赋与物品词缀，含召唤物与组队辅助配置，并提供天赋树规划与珠宝支持，从 Releases 页下载安装包或便携版。",
+      "takeaway": "玩流放之路 2 的玩家可以免费下载来提前算伤害、规划天赋，不用进游戏反复试错，纯单机离线运行。",
+      "summary": "Path of Building 2 是《流放之路 2》的社区离线配装规划工具，采用 Lua 编写，当日新增 108 星、累计约 2140 星。可计算技能 DPS、持续伤害、生命/魔力/护盾总量，并计入光环、增益、诅咒与怪物抗性。\n工具支持全部技能与辅助宝石、多数天赋与物品词缀，含召唤物与组队辅助配置，并提供天赋树规划与珠宝支持，从 Releases 页下载安装包或便携版。\n💡 玩流放之路 2 的玩家可以免费下载来提前算伤害、规划天赋，不用进游戏反复试错，纯单机离线运行。",
+      "usefulness": "普通人可直接用",
+      "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
+      "language": "Lua",
+      "total_stars": 2140,
+      "stars_today": 108
+    },
+    {
+      "id": "G3",
+      "repo": "CopilotKit/OpenBot",
+      "title": "OpenBot：可自托管的开源 AI 同事工作台",
+      "facts": "OpenBot 是 CopilotKit 推出的开源、可自托管 AI 机器人工作台，采用 TypeScript 编写，当日新增 223 星、累计约 1.53 万星。用户可自选模型、接入已有 Agent 并掌握自有基础设施，支持 Kubernetes 部署或从源码运行。\n提供 Mac 与 Windows 签名安装包及 iOS、Android 移动端，无需终端或开发工具即可上手，机器人可调用浏览器与工具、以交互结果作答，并在发送前等待人工批准。",
+      "takeaway": "想把 AI 助手放在自己服务器上、又不愿把数据交给闭源平台的小团队，可以直接装桌面版试用，Mac 和 Windows 都有安装包。",
+      "summary": "OpenBot 是 CopilotKit 推出的开源、可自托管 AI 机器人工作台，采用 TypeScript 编写，当日新增 223 星、累计约 1.53 万星。用户可自选模型、接入已有 Agent 并掌握自有基础设施，支持 Kubernetes 部署或从源码运行。\n提供 Mac 与 Windows 签名安装包及 iOS、Android 移动端，无需终端或开发工具即可上手，机器人可调用浏览器与工具、以交互结果作答，并在发送前等待人工批准。\n💡 想把 AI 助手放在自己服务器上、又不愿把数据交给闭源平台的小团队，可以直接装桌面版试用，Mac 和 Windows 都有安装包。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/CopilotKit/OpenBot",
+      "language": "TypeScript",
+      "total_stars": 15316,
+      "stars_today": 223
+    },
+    {
+      "id": "G4",
+      "repo": "twobirdsfly/Hentai-Park",
+      "title": "HentaiPark：跨平台成人内容聚合客户端",
+      "facts": "HentaiPark 是一款跨平台成人内容聚合客户端，采用 TypeScript 编写，当日新增 1638 星、累计约 9000 星。支持跨站检索图集、视频、音声、小说与游戏资源，提供排行榜、阅读播放、订阅追更、离线下载与隐私控制。\n目前仅 Android 手机版经过真机实测，Android 7.0+ 可装 APK；iOS/iPadOS 15 以上需签名安装 IPA，Windows 提供安装包与便携版，macOS 原生客户端仍在开发，各端之间不自动同步。",
+      "takeaway": "仅限成年人在当地法律允许范围内使用，内容来自第三方站点；安卓手机体验最完整，其他平台多为原型，安装前需自行评估合规与安全风险。",
+      "summary": "HentaiPark 是一款跨平台成人内容聚合客户端，采用 TypeScript 编写，当日新增 1638 星、累计约 9000 星。支持跨站检索图集、视频、音声、小说与游戏资源，提供排行榜、阅读播放、订阅追更、离线下载与隐私控制。\n目前仅 Android 手机版经过真机实测，Android 7.0+ 可装 APK；iOS/iPadOS 15 以上需签名安装 IPA，Windows 提供安装包与便携版，macOS 原生客户端仍在开发，各端之间不自动同步。\n💡 仅限成年人在当地法律允许范围内使用，内容来自第三方站点；安卓手机体验最完整，其他平台多为原型，安装前需自行评估合规与安全风险。",
+      "usefulness": "普通人可直接用",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "language": "TypeScript",
+      "total_stars": 9005,
+      "stars_today": 1638
+    }
+  ],
+  "warnings": [],
+  "meta": {
+    "news": {
+      "date": "2026-12-12",
+      "ok_sources": [
+        "juya",
+        "openai_blog",
+        "google_ai",
+        "hf_blog",
+        "theverge_ai",
+        "mit_tr",
+        "simonwillison",
+        "hn_front",
+        "qbitai",
+        "jiqizhixin",
+        "sspai"
+      ],
+      "failed_sources": [],
+      "window_hours": 48,
+      "candidate_count": 40,
+      "raw_count": 2505,
+      "enriched_short_summaries": 0,
+      "by_source": {
+        "橘鸦 AI 早报": 5,
+        "OpenAI News": 1,
+        "Hugging Face Blog": 3,
+        "Google AI Blog": 3,
+        "The Verge AI": 5,
+        "Hacker News": 5,
+        "Simon Willison's Weblog": 4,
+        "量子位": 5,
+        "MIT Technology Review": 2,
+        "机器之心": 5,
+        "少数派": 2
+      }
+    },
+    "trending": {
+      "date": "2026-12-12",
+      "mode": "trending",
+      "trending_url": "https://github.com/trending?since=daily",
+      "raw_count": 12,
+      "candidate_count": 6,
+      "readme_attempted": 6,
+      "readme_fetched": 6,
+      "relaxed_cooldown": true,
+      "error": "",
+      "fallback_error": ""
+    },
+    "model": "deepseek-chat",
+    "attempts": 1,
+    "usage": {
+      "prompt_tokens": 9365,
+      "completion_tokens": 1720,
+      "total_tokens": 11085
+    }
+  }
+}

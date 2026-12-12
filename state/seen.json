@@ -520,6 +520,36 @@
       "date": "2026-12-11",
       "title": "国产触觉灵巧操作模型全栈开源",
       "url": "https://www.qbitai.com/2026/12/516393.html"
+    },
+    "a0beaac744c1327e27b2e9149ce11e6fe3f5764e": {
+      "date": "2026-12-12",
+      "title": "OpenAI 发布 GPT-6.3 Astra 旗舰模型",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+    },
+    "9ce778b4d629334c65eb718ca0e88501beb97dcb": {
+      "date": "2026-12-12",
+      "title": "OpenAI 为订阅用户重置 Codex 额度",
+      "url": "https://x.com/thsottiaux/status/2131494304573215049"
+    },
+    "7e61d860a00525183904234effb78ae9d5b2f710": {
+      "date": "2026-12-12",
+      "title": "Thinking Machines 开源 Inkling 2 Mini Base",
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini-base"
+    },
+    "ff52e0cf203bc915e8cef91f62f9db7ce7e6f8ee": {
+      "date": "2026-12-12",
+      "title": "MiniMax 内部模型 MIM 开放小范围内测",
+      "url": "https://platform.minimax.cn/activity/MIM_Companies_Institutions"
+    },
+    "02a968da7614fe3dd6937c8a47fe01e2c168136a": {
+      "date": "2026-12-12",
+      "title": "ACE-Music-V1-Flash 开源本地音乐生成",
+      "url": "https://acemusic.ai/acemusic-v1-flash"
+    },
+    "e9e709dd7903baffc97296bfc97292ec790ab5e7": {
+      "date": "2026-12-12",
+      "title": "Mozilla 用 GPT-6 Cyber 发现 146 个 Firefox 漏洞",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
     }
   },
   "trending_repos": {
@@ -766,6 +796,26 @@
     "weave-os/router": {
       "last_date": "2026-12-11",
       "title": "Weave Router：按请求自动选模型省钱",
+      "count": 1
+    },
+    "baarai/artex": {
+      "last_date": "2026-12-12",
+      "title": "ARTEX：自托管 AI 自动化渗透测试系统",
+      "count": 1
+    },
+    "pathofbuildingcommunity/pathofbuilding-poe2": {
+      "last_date": "2026-12-12",
+      "title": "Path of Building 2：流放之路 2 离线配装器",
+      "count": 1
+    },
+    "copilotkit/openbot": {
+      "last_date": "2026-12-12",
+      "title": "OpenBot：可自托管的开源 AI 同事工作台",
+      "count": 1
+    },
+    "twobirdsfly/hentai-park": {
+      "last_date": "2026-12-12",
+      "title": "HentaiPark：跨平台成人内容聚合客户端",
       "count": 1
     }
   }
