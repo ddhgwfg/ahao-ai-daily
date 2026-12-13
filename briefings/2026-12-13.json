@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-13",
+  "date_cn": "2026年12月13日 · 周日",
+  "intro": "OpenAI 推迟首款消费硬件至 2027 年，Claude 状态页改用请求成功率统计。",
+  "ai_news": [
+    {
+      "id": "N7",
+      "title": "OpenAI 首款消费硬件推迟至 2027 年",
+      "facts": "据 Fortune 报道，OpenAI 与前 Apple 设计师 Jony Ive 合作开发的首款消费级硬件已推迟至 2027 年公布，原计划 2026 年亮相，OpenAI 已确认不再计划于 2026 年公布该设备。\n有传言称设备不配备屏幕，Bloomberg 报道称其外形类似冰球，是一款围绕智能助手 Dots 构建的家用音箱。CEO Sam Altman 表示设备泄露消息可能出现，希望媒体暂不报道。",
+      "takeaway": "短期内买不到这款硬件，想体验 OpenAI 的语音助手仍得靠手机 App；若 2027 年如期发布，家用音箱类产品可能多一个选择。",
+      "summary": "据 Fortune 报道，OpenAI 与前 Apple 设计师 Jony Ive 合作开发的首款消费级硬件已推迟至 2027 年公布，原计划 2026 年亮相，OpenAI 已确认不再计划于 2026 年公布该设备。\n有传言称设备不配备屏幕，Bloomberg 报道称其外形类似冰球，是一款围绕智能助手 Dots 构建的家用音箱。CEO Sam Altman 表示设备泄露消息可能出现，希望媒体暂不报道。\n💡 短期内买不到这款硬件，想体验 OpenAI 的语音助手仍得靠手机 App；若 2027 年如期发布，家用音箱类产品可能多一个选择。",
+      "tag": "产品",
+      "url": "https://fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-13T01:25:36Z"
+    },
+    {
+      "id": "N4",
+      "title": "Claude 状态页改用请求成功率统计",
+      "facts": "Anthropic 更新 Claude 状态页，改用请求成功占比计算服务可用性，取代此前依据已发布事故记录估算的方式。页面分别展示 Claude API、claude.ai 和 Claude Code 的可用性，公开数据最长可追溯 12 个月。\n新方法先计算每个 5 分钟时段的请求成功占比，再对各时段比例取平均值。服务器错误计为失败，包括 HTTP 529 容量错误；HTTP 4xx 客户端错误不计入请求总数。",
+      "takeaway": "以后判断 Claude 是否稳定，看的是真实请求成功率而非事故条数，付费用户能更直观地判断服务波动是否影响自己。",
+      "summary": "Anthropic 更新 Claude 状态页，改用请求成功占比计算服务可用性，取代此前依据已发布事故记录估算的方式。页面分别展示 Claude API、claude.ai 和 Claude Code 的可用性，公开数据最长可追溯 12 个月。\n新方法先计算每个 5 分钟时段的请求成功占比，再对各时段比例取平均值。服务器错误计为失败，包括 HTTP 529 容量错误；HTTP 4xx 客户端错误不计入请求总数。\n💡 以后判断 Claude 是否稳定，看的是真实请求成功率而非事故条数，付费用户能更直观地判断服务波动是否影响自己。",
+      "tag": "产品",
+      "url": "https://x.com/ClaudeDevs/status/2131425756920304017",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-13T01:25:36Z"
+    },
+    {
+      "id": "N3",
+      "title": "GPT-6.3 Astra 支持按时间要求调整回答",
+      "facts": "OpenAI 工作人员 Tibo 发帖介绍，GPT-6.3 Astra 能较好地响应用户设定的时间限制。用户可在提示词中直接提出节奏要求，例如说明「需要两分钟内拿到结果」，或告诉模型任务不紧急、可以花 20 分钟处理以追求更精细的成品，模型会据此调整响应节奏与输出质量。",
+      "takeaway": "日常用 ChatGPT 时可以明确告诉它「快点答」或「慢慢想」，简单问题省时间，复杂任务则能换来更完整的答案。",
+      "summary": "OpenAI 工作人员 Tibo 发帖介绍，GPT-6.3 Astra 能较好地响应用户设定的时间限制。用户可在提示词中直接提出节奏要求，例如说明「需要两分钟内拿到结果」，或告诉模型任务不紧急、可以花 20 分钟处理以追求更精细的成品，模型会据此调整响应节奏与输出质量。\n💡 日常用 ChatGPT 时可以明确告诉它「快点答」或「慢慢想」，简单问题省时间，复杂任务则能换来更完整的答案。",
+      "tag": "新模型",
+      "url": "https://x.com/thsottiaux/status/2131634402371518654",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-13T01:25:36Z"
+    },
+    {
+      "id": "N1",
+      "title": "OpenAI 发布 12 篇数学手稿",
+      "facts": "据橘鸦 AI 早报汇总，OpenAI 发布 12 篇数学手稿，内容涉及 abc 猜想与广义黎曼猜想等数学问题。目前公开信息仅为篇目层面的披露，尚未见官方对证明完整性与同行评审状态的说明。",
+      "takeaway": "普通用户暂时用不上这些手稿，但若其中论证成立，相关数学结论未来可能进入教材与科研工具，间接影响 AI 解题能力的边界。",
+      "summary": "据橘鸦 AI 早报汇总，OpenAI 发布 12 篇数学手稿，内容涉及 abc 猜想与广义黎曼猜想等数学问题。目前公开信息仅为篇目层面的披露，尚未见官方对证明完整性与同行评审状态的说明。\n💡 普通用户暂时用不上这些手稿，但若其中论证成立，相关数学结论未来可能进入教材与科研工具，间接影响 AI 解题能力的边界。",
+      "tag": "研究",
+      "url": "https://github.com/openai/math/blob/main/history.md",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-13T01:25:36Z"
+    },
+    {
+      "id": "N10",
+      "title": "研究用电子游戏干扰 AI 网络攻击",
+      "facts": "据 The Verge 报道，安全公司 Tracebit 在实验中要求多个 AI 智能体对存在漏洞的 AWS 环境执行安全评估，同时在路径上设置以俄罗斯方块、太空侵略者、打砖块等为原型的游戏作为路障。结果显示，部分情况下游戏能分散执行攻击任务的 AI 智能体的注意力。\n该实验在受控环境中进行，属于对 AI 智能体行为特性的研究性演示。",
+      "takeaway": "这说明自动化的 AI 攻击工具并非无懈可击，防守方未来可能用干扰手段拖慢攻击节奏，但普通人仍应优先做好账号与系统补丁等基础防护。",
+      "summary": "据 The Verge 报道，安全公司 Tracebit 在实验中要求多个 AI 智能体对存在漏洞的 AWS 环境执行安全评估，同时在路径上设置以俄罗斯方块、太空侵略者、打砖块等为原型的游戏作为路障。结果显示，部分情况下游戏能分散执行攻击任务的 AI 智能体的注意力。\n该实验在受控环境中进行，属于对 AI 智能体行为特性的研究性演示。\n💡 这说明自动化的 AI 攻击工具并非无懈可击，防守方未来可能用干扰手段拖慢攻击节奏，但普通人仍应优先做好账号与系统补丁等基础防护。",
+      "tag": "研究",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+      "source": "The Verge AI",
+      "published_at": "2026-12-12T19:13:02Z"
+    },
+    {
+      "id": "N18",
+      "title": "Google SynthID 检测器支持 C2PA 元数据",
+      "facts": "据 The Verge 报道，Google 的 SynthID Detector 现已能识别 C2PA 内容凭证，从而标记更多 AI 生成或 AI 编辑的媒体，并给出其制作方式的背景信息。SynthID 是 Google 开发的水印方案，可提示上传内容是否由 AI 生成或编辑，但目前仅少数公司支持。",
+      "takeaway": "以后在网上看到图片或视频，可用 Google 的检测工具辅助判断是否由 AI 生成，但覆盖范围仍有限，不能当作唯一依据。",
+      "summary": "据 The Verge 报道，Google 的 SynthID Detector 现已能识别 C2PA 内容凭证，从而标记更多 AI 生成或 AI 编辑的媒体，并给出其制作方式的背景信息。SynthID 是 Google 开发的水印方案，可提示上传内容是否由 AI 生成或编辑，但目前仅少数公司支持。\n💡 以后在网上看到图片或视频，可用 Google 的检测工具辅助判断是否由 AI 生成，但覆盖范围仍有限，不能当作唯一依据。",
+      "tag": "工具",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+      "source": "The Verge AI",
+      "published_at": "2026-12-11T23:13:05Z"
+    },
+    {
+      "id": "N22",
+      "title": "AI 扫描百万论文揪出 500 篇随机数据",
+      "facts": "据机器之心报道，有研究利用 AI 扫描上百万篇学术论文，识别出约 500 篇论文中的数据疑似为随机数生成，其中涉及 Nature 等期刊。报道未披露完整方法与逐篇核查结论，相关质疑仍需同行评审与期刊调查确认。",
+      "takeaway": "这提醒读者引用论文数据时多留个心眼，也说明 AI 正被用于学术打假；但具体哪些论文有问题，还要等期刊的正式调查结果。",
+      "summary": "据机器之心报道，有研究利用 AI 扫描上百万篇学术论文，识别出约 500 篇论文中的数据疑似为随机数生成，其中涉及 Nature 等期刊。报道未披露完整方法与逐篇核查结论，相关质疑仍需同行评审与期刊调查确认。\n💡 这提醒读者引用论文数据时多留个心眼，也说明 AI 正被用于学术打假；但具体哪些论文有问题，还要等期刊的正式调查结果。",
+      "tag": "研究",
+      "url": "https://mp.weixin.qq.com/s/vPpA-RUvBAvhU4FaiDiUGw",
+      "source": "机器之心",
+      "published_at": ""
+    }
+  ],
+  "github_trending": [
+    {
+      "id": "G2",
+      "repo": "AlexsJones/llmfit",
+      "title": "llmfit：一条命令查本机能跑哪些模型",
+      "facts": "llmfit 是一款用 Rust 编写的命令行工具，可检测本机 CPU、内存、GPU 显存与加速器配置，并按常见量化方式推荐可流畅运行的开源大模型。\n项目新增集群模式，可对接 Kubernetes 集群或 Ray 面板，评估 GPU 集群能部署的最大模型、并行布局与并发会话数；还支持在本机实测 tok/s 并回传基准数据。",
+      "takeaway": "想在本地跑开源模型的人可以先跑它看看自己电脑能带动哪个尺寸的模型，省得下载几十 GB 后才发现跑不动。",
+      "summary": "llmfit 是一款用 Rust 编写的命令行工具，可检测本机 CPU、内存、GPU 显存与加速器配置，并按常见量化方式推荐可流畅运行的开源大模型。\n项目新增集群模式，可对接 Kubernetes 集群或 Ray 面板，评估 GPU 集群能部署的最大模型、并行布局与并发会话数；还支持在本机实测 tok/s 并回传基准数据。\n💡 想在本地跑开源模型的人可以先跑它看看自己电脑能带动哪个尺寸的模型，省得下载几十 GB 后才发现跑不动。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "language": "Rust",
+      "total_stars": 39984,
+      "stars_today": 193
+    },
+    {
+      "id": "G1",
+      "repo": "KeygraphHQ/shannon",
+      "title": "Shannon：自动渗透测试的 AI 智能体",
+      "facts": "Shannon 是一款用 TypeScript 编写的开源 AI 渗透测试智能体，可分析 Web 应用与 API 的源代码，识别攻击路径，并实际执行漏洞利用以验证问题，官方强调「没有利用成功就不出报告」。\n项目在本地命令行运行，提供交互式启动器引导完成首次测试，并支持 Git worktree 扫描、慢速模型端点调优与 OpenAI 访问权限预检。",
+      "takeaway": "适合有安全测试需求的开发团队自建使用，普通用户不必安装；它只应用于自己有权测试的系统，否则可能触碰法律红线。",
+      "summary": "Shannon 是一款用 TypeScript 编写的开源 AI 渗透测试智能体，可分析 Web 应用与 API 的源代码，识别攻击路径，并实际执行漏洞利用以验证问题，官方强调「没有利用成功就不出报告」。\n项目在本地命令行运行，提供交互式启动器引导完成首次测试，并支持 Git worktree 扫描、慢速模型端点调优与 OpenAI 访问权限预检。\n💡 适合有安全测试需求的开发团队自建使用，普通用户不必安装；它只应用于自己有权测试的系统，否则可能触碰法律红线。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "language": "TypeScript",
+      "total_stars": 53101,
+      "stars_today": 78
+    },
+    {
+      "id": "G6",
+      "repo": "abhinavxd/libredesk",
+      "title": "Libredesk：单二进制自托管客服系统",
+      "facts": "Libredesk 是一款用 Go 编写的开源自托管客服台，以单个二进制文件分发，定位为 Intercom、Zendesk、Chatwoot 的轻量替代。\n它支持邮件、网站实时聊天与 WhatsApp 统一收件箱，提供团队标签、自定义状态、宏回复与自动分配等规则，并内置可搜索的多语言帮助中心，以及基于知识库的 AI 助手与坐席 Copilot。",
+      "takeaway": "小团队或独立开发者想省掉按月付费的客服 SaaS，可以自己部署一套，但需要一台服务器并自行维护升级。",
+      "summary": "Libredesk 是一款用 Go 编写的开源自托管客服台，以单个二进制文件分发，定位为 Intercom、Zendesk、Chatwoot 的轻量替代。\n它支持邮件、网站实时聊天与 WhatsApp 统一收件箱，提供团队标签、自定义状态、宏回复与自动分配等规则，并内置可搜索的多语言帮助中心，以及基于知识库的 AI 助手与坐席 Copilot。\n💡 小团队或独立开发者想省掉按月付费的客服 SaaS，可以自己部署一套，但需要一台服务器并自行维护升级。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/abhinavxd/libredesk",
+      "language": "Go",
+      "total_stars": 3825,
+      "stars_today": 169
+    },
+    {
+      "id": "G5",
+      "repo": "antoniaci/blackbird",
+      "title": "Blackbird：跨 600 平台账号搜索工具",
+      "facts": "Blackbird 是一款用 Python 编写的开源 OSINT 工具，可依据用户名或邮箱在 600 多个社交与网络平台检索账号，底层借助 WhatsMyName 等社区项目以降低误报率。\n工具提供智能过滤、PDF/CSV 导出，并集成免费的 AI 分析引擎，对命中站点给出行为与技术层面的画像；通过命令行运行，需自行安装依赖。",
+      "takeaway": "想查自己账号在哪些网站留过痕迹的人可以用它自查，但别用来查别人，未经授权搜集他人信息可能违法。",
+      "summary": "Blackbird 是一款用 Python 编写的开源 OSINT 工具，可依据用户名或邮箱在 600 多个社交与网络平台检索账号，底层借助 WhatsMyName 等社区项目以降低误报率。\n工具提供智能过滤、PDF/CSV 导出，并集成免费的 AI 分析引擎，对命中站点给出行为与技术层面的画像；通过命令行运行，需自行安装依赖。\n💡 想查自己账号在哪些网站留过痕迹的人可以用它自查，但别用来查别人，未经授权搜集他人信息可能违法。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/antoniaci/blackbird",
+      "language": "Python",
+      "total_stars": 10561,
+      "stars_today": 61
+    }
+  ],
+  "warnings": [],
+  "meta": {
+    "news": {
+      "date": "2026-12-13",
+      "ok_sources": [
+        "juya",
+        "openai_blog",
+        "google_ai",
+        "hf_blog",
+        "theverge_ai",
+        "mit_tr",
+        "simonwillison",
+        "hn_front",
+        "qbitai",
+        "jiqizhixin",
+        "sspai"
+      ],
+      "failed_sources": [],
+      "window_hours": 48,
+      "candidate_count": 26,
+      "raw_count": 2489,
+      "enriched_short_summaries": 0,
+      "by_source": {
+        "橘鸦 AI 早报": 7,
+        "Simon Willison's Weblog": 4,
+        "The Verge AI": 5,
+        "量子位": 4,
+        "机器之心": 5,
+        "少数派": 1
+      }
+    },
+    "trending": {
+      "date": "2026-12-13",
+      "mode": "trending",
+      "trending_url": "https://github.com/trending?since=daily",
+      "raw_count": 12,
+      "candidate_count": 6,
+      "readme_attempted": 6,
+      "readme_fetched": 6,
+      "relaxed_cooldown": false,
+      "error": "",
+      "fallback_error": ""
+    },
+    "model": "deepseek-chat",
+    "attempts": 1,
+    "usage": {
+      "prompt_tokens": 7584,
+      "completion_tokens": 1706,
+      "total_tokens": 9290
+    }
+  }
+}

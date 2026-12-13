@@ -550,6 +550,41 @@
       "date": "2026-12-12",
       "title": "Mozilla 用 GPT-6 Cyber 发现 146 个 Firefox 漏洞",
       "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+    },
+    "af86bc4594f9bcf17b9055f03f2c702eb4f58558": {
+      "date": "2026-12-13",
+      "title": "OpenAI 首款消费硬件推迟至 2027 年",
+      "url": "https://fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen"
+    },
+    "a2f2c57f0dba25d79c309f3f39b6d50c65475c7c": {
+      "date": "2026-12-13",
+      "title": "Claude 状态页改用请求成功率统计",
+      "url": "https://x.com/ClaudeDevs/status/2131425756920304017"
+    },
+    "7166eea3c39be347270ffadc6b331837c99a4baa": {
+      "date": "2026-12-13",
+      "title": "GPT-6.3 Astra 支持按时间要求调整回答",
+      "url": "https://x.com/thsottiaux/status/2131634402371518654"
+    },
+    "133541a06ad093b73c3a9e970ad36505e735eec1": {
+      "date": "2026-12-13",
+      "title": "OpenAI 发布 12 篇数学手稿",
+      "url": "https://github.com/openai/math/blob/main/history.md"
+    },
+    "1221b6ac423178de1283b0256dc9c9d028ed3cdc": {
+      "date": "2026-12-13",
+      "title": "研究用电子游戏干扰 AI 网络攻击",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
+    },
+    "1c8aad50fffc5ec1bf25c683decbc6d2ca3331e0": {
+      "date": "2026-12-13",
+      "title": "Google SynthID 检测器支持 C2PA 元数据",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video"
+    },
+    "dea57b346600807d67ee92b4f12d151848cf48df": {
+      "date": "2026-12-13",
+      "title": "AI 扫描百万论文揪出 500 篇随机数据",
+      "url": "https://mp.weixin.qq.com/s/vPpA-RUvBAvhU4FaiDiUGw"
     }
   },
   "trending_repos": {
@@ -816,6 +851,26 @@
     "twobirdsfly/hentai-park": {
       "last_date": "2026-12-12",
       "title": "HentaiPark：跨平台成人内容聚合客户端",
+      "count": 1
+    },
+    "alexsjones/llmfit": {
+      "last_date": "2026-12-13",
+      "title": "llmfit：一条命令查本机能跑哪些模型",
+      "count": 1
+    },
+    "keygraphhq/shannon": {
+      "last_date": "2026-12-13",
+      "title": "Shannon：自动渗透测试的 AI 智能体",
+      "count": 1
+    },
+    "abhinavxd/libredesk": {
+      "last_date": "2026-12-13",
+      "title": "Libredesk：单二进制自托管客服系统",
+      "count": 1
+    },
+    "antoniaci/blackbird": {
+      "last_date": "2026-12-13",
+      "title": "Blackbird：跨 600 平台账号搜索工具",
       "count": 1
     }
   }
