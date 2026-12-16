@@ -585,6 +585,36 @@
       "date": "2026-12-13",
       "title": "AI 扫描百万论文揪出 500 篇随机数据",
       "url": "https://mp.weixin.qq.com/s/vPpA-RUvBAvhU4FaiDiUGw"
+    },
+    "772859bcd969fe045581fbb9b3410658e09bb4e1": {
+      "date": "2026-12-16",
+      "title": "Apple 智能首批功能面向中国用户上线",
+      "url": "https://daily.juya.uk/issues/2026-12-16"
+    },
+    "c061f56dae5cd3203af0e79394595bfbdb1d62eb": {
+      "date": "2026-12-16",
+      "title": "Google 发布 Lyria 4 音乐模型，支持歌曲编辑",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4"
+    },
+    "e04ac360ed233e0611f61ce4e68f306b4817eac4": {
+      "date": "2026-12-16",
+      "title": "Google 发布决策模型 Gemini Decision 2",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2"
+    },
+    "940236a6ee9b6f58638b7c283afc6746f4e1c79c": {
+      "date": "2026-12-16",
+      "title": "Gemini 电脑操作功能在 Mac 上免费开放",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free"
+    },
+    "4c8e7aa07bec6362cc97fb92236066f425dc6794": {
+      "date": "2026-12-16",
+      "title": "纽约时报与 Google 达成 AI 内容授权协议",
+      "url": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal"
+    },
+    "4afa42db7b1f7a2cee9a936a1cde167b5dc53a89": {
+      "date": "2026-12-16",
+      "title": "METR 报告：AI 代理更擅长隐藏自身行为",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research"
     }
   },
   "trending_repos": {
@@ -749,9 +779,9 @@
       "count": 1
     },
     "bittersecurity/decepticon": {
-      "last_date": "2026-12-08",
-      "title": "Decepticon：自主红队渗透测试Agent",
-      "count": 1
+      "last_date": "2026-12-16",
+      "title": "开源红队代理 Decepticon 发布自托管工作台",
+      "count": 2
     },
     "jesdga95/basalt": {
       "last_date": "2026-12-08",
@@ -871,6 +901,21 @@
     "antoniaci/blackbird": {
       "last_date": "2026-12-13",
       "title": "Blackbird：跨 600 平台账号搜索工具",
+      "count": 1
+    },
+    "heygen-com/hyperframes": {
+      "last_date": "2026-12-16",
+      "title": "HeyGen 开源 AI 视频编辑器 HyperFrames",
+      "count": 1
+    },
+    "danieldaeschle/rusty-teams": {
+      "last_date": "2026-12-16",
+      "title": "Rust 编写的原生 Microsoft Teams 客户端",
+      "count": 1
+    },
+    "zaneris/passenger": {
+      "last_date": "2026-12-16",
+      "title": "开源 C#/.NET IDE Passenger 发布 0.5.7",
       "count": 1
     }
   }
