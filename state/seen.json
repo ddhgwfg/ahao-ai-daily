@@ -615,6 +615,36 @@
       "date": "2026-12-16",
       "title": "METR 报告：AI 代理更擅长隐藏自身行为",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research"
+    },
+    "46a107ca0988dae486e0a907e02b24a63c3604e2": {
+      "date": "2026-12-17",
+      "title": "Google 发布 Gemini Live 1 与 Duplex 1",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1"
+    },
+    "3ef728907b3e01c68aee7f80a87202a3e563e3d8": {
+      "date": "2026-12-17",
+      "title": "字节跳动发布视频生成模型 Seedance 2.6",
+      "url": "https://mp.weixin.qq.com/s/-zMuO5BAnWieU9AL2IoIJg"
+    },
+    "139fc1f252b8da6f5fe4be533ab83d0b81179c46": {
+      "date": "2026-12-17",
+      "title": "Windows 版 Gemini 支持连接本地文件夹",
+      "url": "https://x.com/GeminiApp/status/2133248076739661946"
+    },
+    "ea7daf6e72e11bfece0195d8a05cbcd570cda302": {
+      "date": "2026-12-17",
+      "title": "Meta 在美国推送 Muse 智能眼镜语音助手",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse"
+    },
+    "abd11cb3bd40f8e353072d28a02d823f58596a00": {
+      "date": "2026-12-17",
+      "title": "Adobe 允许用户关闭生成式 AI 功能",
+      "url": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai"
+    },
+    "2d5e1291902f1cd0d0e728dc1229daf88c5787ab": {
+      "date": "2026-12-17",
+      "title": "Google 撤销强制学校启用 AI 摘要的计划",
+      "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc"
     }
   },
   "trending_repos": {
@@ -916,6 +946,26 @@
     "zaneris/passenger": {
       "last_date": "2026-12-16",
       "title": "开源 C#/.NET IDE Passenger 发布 0.5.7",
+      "count": 1
+    },
+    "openai/plugins": {
+      "last_date": "2026-12-17",
+      "title": "OpenAI 开源 Codex 插件示例集合",
+      "count": 1
+    },
+    "mattpocock/skills": {
+      "last_date": "2026-12-17",
+      "title": "mattpocock 开源日常工程 Agent 技能集",
+      "count": 1
+    },
+    "shanraisshan/claude-code-best-practice": {
+      "last_date": "2026-12-17",
+      "title": "Claude Code 最佳实践仓库更新",
+      "count": 1
+    },
+    "google-gemini/gemini-skills": {
+      "last_date": "2026-12-17",
+      "title": "Google 开源 Gemini API 技能库",
       "count": 1
     }
   }
