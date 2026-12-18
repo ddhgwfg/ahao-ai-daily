@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-18",
+  "date_cn": "2026年12月18日 · 周五",
+  "intro": "腾讯发布混元图像3.5正式版，Claude测试跨应用语音输入与翻译。",
+  "ai_news": [
+    {
+      "id": "N5",
+      "title": "腾讯发布混元图像3.5正式版",
+      "facts": "腾讯发布混元新一代图像生成与编辑模型 Hy Image3.5 正式版，相比 9 月预览版提升文生图可控性与多轮编辑一致性，新增视觉指代、透明图与组图生成三项能力。模型单次最多支持 5 张参考图、最高输出 2K 图像，并可将成品拆解为深度图、法线图、实体遮罩和透明图。\n腾讯内部盲测显示综合能力较预览版提升超 30%，同时表示在指令遵循与画面美感上与顶尖闭源模型仍有差距。模型已上线元宝、WorkBuddy 及腾讯云 API，中国区 2K 输出每张 0.20 元。",
+      "takeaway": "现在可在元宝或腾讯云按每张 0.2 元调用，做电商图、透明素材和系列组图比之前更省事。",
+      "summary": "腾讯发布混元新一代图像生成与编辑模型 Hy Image3.5 正式版，相比 9 月预览版提升文生图可控性与多轮编辑一致性，新增视觉指代、透明图与组图生成三项能力。模型单次最多支持 5 张参考图、最高输出 2K 图像，并可将成品拆解为深度图、法线图、实体遮罩和透明图。\n腾讯内部盲测显示综合能力较预览版提升超 30%，同时表示在指令遵循与画面美感上与顶尖闭源模型仍有差距。模型已上线元宝、WorkBuddy 及腾讯云 API，中国区 2K 输出每张 0.20 元。\n💡 现在可在元宝或腾讯云按每张 0.2 元调用，做电商图、透明素材和系列组图比之前更省事。",
+      "tag": "新模型",
+      "url": "https://hy.tencent.com/research/hy-image35",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-18T01:33:54Z"
+    },
+    {
+      "id": "N3",
+      "title": "Claude测试跨应用语音输入与翻译",
+      "facts": "Anthropic 在 Claude 桌面端推出 Quick Write 测试版，启用后用户可在其他应用里按住快捷键口述，文字直接出现在光标处，也可让 Claude 起草或改写选中文本，支持 Windows、Mac 和 Linux。\n在 iPhone 和安卓手机上，Claude 正在测试支持 50 种语言的双向实时语音翻译，并为双方读出译文。Pro、Max 和 Ultra 用户可试用这两项功能，Free 用户也能试用 Quick Write；Pro、Max、Ultra 和 Team 用户还可在语音对话中下达任务并继续交谈。",
+      "takeaway": "免费用户就能在桌面端用语音往任意应用里打字，手机端实时翻译目前需 Pro 及以上订阅。",
+      "summary": "Anthropic 在 Claude 桌面端推出 Quick Write 测试版，启用后用户可在其他应用里按住快捷键口述，文字直接出现在光标处，也可让 Claude 起草或改写选中文本，支持 Windows、Mac 和 Linux。\n在 iPhone 和安卓手机上，Claude 正在测试支持 50 种语言的双向实时语音翻译，并为双方读出译文。Pro、Max 和 Ultra 用户可试用这两项功能，Free 用户也能试用 Quick Write；Pro、Max、Ultra 和 Team 用户还可在语音对话中下达任务并继续交谈。\n💡 免费用户就能在桌面端用语音往任意应用里打字，手机端实时翻译目前需 Pro 及以上订阅。",
+      "tag": "产品",
+      "url": "https://claude.com/resources/articles/talk-instead-of-type",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-18T01:33:54Z"
+    },
+    {
+      "id": "N2",
+      "title": "Anthropic公开Claude提出的生物学猜想",
+      "facts": "Anthropic 公开了数百项由 Claude 参与提出的生物学猜想，并资助科学家进行验证。该公司表示，这些猜想覆盖多个生物学方向，旨在通过实验检验 AI 提出的假设。\nAnthropic 未在公开信息中披露具体猜想数量、验证周期及资助金额。",
+      "takeaway": "这类消息短期不改变日常工具，但若后续验证出成果，可能影响新药与生物研究的速度。",
+      "summary": "Anthropic 公开了数百项由 Claude 参与提出的生物学猜想，并资助科学家进行验证。该公司表示，这些猜想覆盖多个生物学方向，旨在通过实验检验 AI 提出的假设。\nAnthropic 未在公开信息中披露具体猜想数量、验证周期及资助金额。\n💡 这类消息短期不改变日常工具，但若后续验证出成果，可能影响新药与生物研究的速度。",
+      "tag": "研究",
+      "url": "https://www.anthropic.com/conjectures",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-18T01:33:54Z"
+    },
+    {
+      "id": "N4",
+      "title": "Mistral联合NVIDIA推出5 Flash与Nano预览版权重",
+      "facts": "Mistral 联合 NVIDIA 推出 Mistral 5 Flash 与 Mistral 5 Nano 的预览版权重。官方未在公开摘要中披露参数规模、基准测试成绩、许可证类型及开放范围。",
+      "takeaway": "关注开源模型的人可以留意后续权重下载与许可证说明，再判断能否本地部署。",
+      "summary": "Mistral 联合 NVIDIA 推出 Mistral 5 Flash 与 Mistral 5 Nano 的预览版权重。官方未在公开摘要中披露参数规模、基准测试成绩、许可证类型及开放范围。\n💡 关注开源模型的人可以留意后续权重下载与许可证说明，再判断能否本地部署。",
+      "tag": "开源",
+      "url": "https://mistral.ai/news/mistral-5",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-18T01:33:54Z"
+    },
+    {
+      "id": "N29",
+      "title": "36B国产具身模型开放免费API",
+      "facts": "一款 36B 参数的国产具身模型刷新相关榜单，官方称其具备跨本体、跨任务的零样本泛化能力，并已免费开放 API。据报道，其推理成本不到 7 分钱。\n素材未披露模型名称、具体榜单名称与测试分数。",
+      "takeaway": "做机器人或具身智能实验的团队可以先用免费 API 试跑，普通用户暂时用不上。",
+      "summary": "一款 36B 参数的国产具身模型刷新相关榜单，官方称其具备跨本体、跨任务的零样本泛化能力，并已免费开放 API。据报道，其推理成本不到 7 分钱。\n素材未披露模型名称、具体榜单名称与测试分数。\n💡 做机器人或具身智能实验的团队可以先用免费 API 试跑，普通用户暂时用不上。",
+      "tag": "新模型",
+      "url": "https://www.qbitai.com/2026/12/517829.html",
+      "source": "量子位",
+      "published_at": "2026-12-17T11:50:19Z"
+    },
+    {
+      "id": "N16",
+      "title": "数据中心扩张推高甲烷排放风险",
+      "facts": "MIT Technology Review 报道，为 Anthropic、Google、Meta 和 OpenAI 等公司提供算力的部分大型数据中心开发商，计划采用一种可能显著增加甲烷排放的发动机供电。甲烷是强效温室气体。\n报道称，这些数据中心有的正在建设，有的原计划为上述公司提供计算资源。",
+      "takeaway": "AI 算力扩张可能通过电力结构间接推高排放，后续电价与环保政策变化会传导到普通用户。",
+      "summary": "MIT Technology Review 报道，为 Anthropic、Google、Meta 和 OpenAI 等公司提供算力的部分大型数据中心开发商，计划采用一种可能显著增加甲烷排放的发动机供电。甲烷是强效温室气体。\n报道称，这些数据中心有的正在建设，有的原计划为上述公司提供计算资源。\n💡 AI 算力扩张可能通过电力结构间接推高排放，后续电价与环保政策变化会传导到普通用户。",
+      "tag": "行业",
+      "url": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom",
+      "source": "MIT Technology Review",
+      "published_at": "2026-12-18T10:00:00Z"
+    }
+  ],
+  "github_trending": [
+    {
+      "id": "G1",
+      "repo": "Leonxlnx/cinetic",
+      "title": "Cinetic：用编码代理生成发布短片",
+      "facts": "Cinetic 是一个面向编码代理的动态设计技能，可根据发布、功能演示或产品更新简报，自动编写脚本、制作动画、配乐并检查导出，输出 1080p60 视频及可修改的代码。项目提供 Cinetic Studio 独立技能，以及 Codex 和 Claude Code 插件，当日新增 812 颗星，累计 3307 星。",
+      "takeaway": "会用 Claude Code 或 Codex 的人可以让代理直接生成产品短片，省去剪辑软件，但需要先配置对应插件。",
+      "summary": "Cinetic 是一个面向编码代理的动态设计技能，可根据发布、功能演示或产品更新简报，自动编写脚本、制作动画、配乐并检查导出，输出 1080p60 视频及可修改的代码。项目提供 Cinetic Studio 独立技能，以及 Codex 和 Claude Code 插件，当日新增 812 颗星，累计 3307 星。\n💡 会用 Claude Code 或 Codex 的人可以让代理直接生成产品短片，省去剪辑软件，但需要先配置对应插件。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "language": "TypeScript",
+      "total_stars": 3307,
+      "stars_today": 812
+    },
+    {
+      "id": "G3",
+      "repo": "commaai/openpilot",
+      "title": "openpilot：开源机器人操作系统升级驾驶辅助",
+      "facts": "openpilot 是 comma.ai 开源的机器人操作系统，目前可为 325 款以上车型升级驾驶辅助系统。使用需搭配 comma four 设备、对应车型线束，并通过 openpilot.comma.ai 安装软件。项目采用 Python 编写，当日新增 715 颗星，累计 6.5 万余星。",
+      "takeaway": "有支持车型的车主可自行购买硬件安装，但涉及行车安全，普通用户不宜盲目尝试。",
+      "summary": "openpilot 是 comma.ai 开源的机器人操作系统，目前可为 325 款以上车型升级驾驶辅助系统。使用需搭配 comma four 设备、对应车型线束，并通过 openpilot.comma.ai 安装软件。项目采用 Python 编写，当日新增 715 颗星，累计 6.5 万余星。\n💡 有支持车型的车主可自行购买硬件安装，但涉及行车安全，普通用户不宜盲目尝试。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/commaai/openpilot",
+      "language": "Python",
+      "total_stars": 65628,
+      "stars_today": 715
+    },
+    {
+      "id": "G4",
+      "repo": "obra/superpowers",
+      "title": "Superpowers：编码代理的软件开发方法论",
+      "facts": "Superpowers 是一套面向编码代理的软件开发方法论与可组合技能框架，要求代理先澄清需求、拆解规格，再分步实现。项目支持 Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot CLI、Kimi Code、OpenCode、Qwen Code 等多种代理工具，当日新增 715 颗星，累计 34 万余星。",
+      "takeaway": "已经在用编码代理写代码的人可以装上这套技能，让代理先问清需求再动手，减少返工。",
+      "summary": "Superpowers 是一套面向编码代理的软件开发方法论与可组合技能框架，要求代理先澄清需求、拆解规格，再分步实现。项目支持 Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot CLI、Kimi Code、OpenCode、Qwen Code 等多种代理工具，当日新增 715 颗星，累计 34 万余星。\n💡 已经在用编码代理写代码的人可以装上这套技能，让代理先问清需求再动手，减少返工。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/obra/superpowers",
+      "language": "Shell",
+      "total_stars": 340125,
+      "stars_today": 715
+    },
+    {
+      "id": "G6",
+      "repo": "fastrepl/anarlog",
+      "title": "anarlog：本地优先的开源AI会议笔记",
+      "facts": "anarlog 是一款本地优先的开源 AI 会议笔记工具，作为 Granola 的替代品，不派机器人加入通话，而是监听设备音频，可在本机转写，并将笔记保存在本地 SQLite 数据库，支持自带密钥。项目采用 Rust 与 GPUI 构建，提供 macOS 15 及以上版本，Windows 与 Linux 为测试版，当日新增 16 颗星，累计 1 万余星。",
+      "takeaway": "经常开线上会议又在意隐私的人可以装在本地免费用，不用让机器人进会议室，但 Windows 和 Linux 版还在测试。",
+      "summary": "anarlog 是一款本地优先的开源 AI 会议笔记工具，作为 Granola 的替代品，不派机器人加入通话，而是监听设备音频，可在本机转写，并将笔记保存在本地 SQLite 数据库，支持自带密钥。项目采用 Rust 与 GPUI 构建，提供 macOS 15 及以上版本，Windows 与 Linux 为测试版，当日新增 16 颗星，累计 1 万余星。\n💡 经常开线上会议又在意隐私的人可以装在本地免费用，不用让机器人进会议室，但 Windows 和 Linux 版还在测试。",
+      "usefulness": "普通人可直接用",
+      "url": "https://github.com/fastrepl/anarlog",
+      "language": "Rust",
+      "total_stars": 10242,
+      "stars_today": 16
+    }
+  ],
+  "warnings": [],
+  "meta": {
+    "news": {
+      "date": "2026-12-18",
+      "ok_sources": [
+        "juya",
+        "openai_blog",
+        "google_ai",
+        "hf_blog",
+        "theverge_ai",
+        "mit_tr",
+        "simonwillison",
+        "hn_front",
+        "qbitai",
+        "jiqizhixin",
+        "sspai"
+      ],
+      "failed_sources": [],
+      "window_hours": 48,
+      "candidate_count": 40,
+      "raw_count": 2540,
+      "enriched_short_summaries": 0,
+      "by_source": {
+        "Hugging Face Blog": 5,
+        "橘鸦 AI 早报": 4,
+        "OpenAI News": 2,
+        "Google AI Blog": 4,
+        "MIT Technology Review": 4,
+        "Hacker News": 3,
+        "Simon Willison's Weblog": 4,
+        "The Verge AI": 4,
+        "量子位": 4,
+        "机器之心": 4,
+        "少数派": 2
+      }
+    },
+    "trending": {
+      "date": "2026-12-18",
+      "mode": "trending",
+      "trending_url": "https://github.com/trending?since=daily",
+      "raw_count": 13,
+      "candidate_count": 9,
+      "readme_attempted": 9,
+      "readme_fetched": 9,
+      "relaxed_cooldown": false,
+      "error": "",
+      "fallback_error": ""
+    },
+    "model": "deepseek-chat",
+    "attempts": 1,
+    "usage": {
+      "prompt_tokens": 9337,
+      "completion_tokens": 1654,
+      "total_tokens": 10991
+    }
+  }
+}

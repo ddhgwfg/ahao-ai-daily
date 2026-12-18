@@ -645,6 +645,36 @@
       "date": "2026-12-17",
       "title": "Google 撤销强制学校启用 AI 摘要的计划",
       "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc"
+    },
+    "9217f2b6c4414264f20a679005a58cad9b5986dc": {
+      "date": "2026-12-18",
+      "title": "腾讯发布混元图像3.5正式版",
+      "url": "https://hy.tencent.com/research/hy-image35"
+    },
+    "9f49091739d378b06c4ceb924f177191a3bffc74": {
+      "date": "2026-12-18",
+      "title": "Claude测试跨应用语音输入与翻译",
+      "url": "https://claude.com/resources/articles/talk-instead-of-type"
+    },
+    "98485e87b11cdb2c052815fea5373b2c526ad272": {
+      "date": "2026-12-18",
+      "title": "Anthropic公开Claude提出的生物学猜想",
+      "url": "https://www.anthropic.com/conjectures"
+    },
+    "329aa057841bfb6447c5b65e57e687355584254f": {
+      "date": "2026-12-18",
+      "title": "Mistral联合NVIDIA推出5 Flash与Nano预览版权重",
+      "url": "https://mistral.ai/news/mistral-5"
+    },
+    "117e77df9afb3f2cf056b4510d1dacedf46c305e": {
+      "date": "2026-12-18",
+      "title": "36B国产具身模型开放免费API",
+      "url": "https://www.qbitai.com/2026/12/517829.html"
+    },
+    "0f5da005b41576f6bd8cd6b1064885321378c50e": {
+      "date": "2026-12-18",
+      "title": "数据中心扩张推高甲烷排放风险",
+      "url": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom"
     }
   },
   "trending_repos": {
@@ -674,9 +704,9 @@
       "count": 3
     },
     "obra/superpowers": {
-      "last_date": "2026-12-02",
-      "title": "Superpowers：编码Agent开发方法论框架",
-      "count": 3
+      "last_date": "2026-12-18",
+      "title": "Superpowers：编码代理的软件开发方法论",
+      "count": 4
     },
     "hkuds/cli-anything": {
       "last_date": "2026-12-01",
@@ -966,6 +996,21 @@
     "google-gemini/gemini-skills": {
       "last_date": "2026-12-17",
       "title": "Google 开源 Gemini API 技能库",
+      "count": 1
+    },
+    "leonxlnx/cinetic": {
+      "last_date": "2026-12-18",
+      "title": "Cinetic：用编码代理生成发布短片",
+      "count": 1
+    },
+    "commaai/openpilot": {
+      "last_date": "2026-12-18",
+      "title": "openpilot：开源机器人操作系统升级驾驶辅助",
+      "count": 1
+    },
+    "fastrepl/anarlog": {
+      "last_date": "2026-12-18",
+      "title": "anarlog：本地优先的开源AI会议笔记",
       "count": 1
     }
   }
