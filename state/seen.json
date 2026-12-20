@@ -675,6 +675,36 @@
       "date": "2026-12-18",
       "title": "数据中心扩张推高甲烷排放风险",
       "url": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom"
+    },
+    "c42d35410246bad74cda176b2faac3ccdc216c1a": {
+      "date": "2026-12-20",
+      "title": "OpenAI称解决又一千禧年数学难题",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem"
+    },
+    "f07dab2bfb18e2fa9ee4fc9ff54d7a2ccef7a010": {
+      "date": "2026-12-20",
+      "title": "Prime Intellect开源INTELLECT-4模型",
+      "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+    },
+    "f70d16478e32e976734123e837a2433e29a3fc52": {
+      "date": "2026-12-20",
+      "title": "Grok Build云端Agent支持Mac虚拟机",
+      "url": "https://grok.com/news/grok-build-adds-mac-vms"
+    },
+    "1ccdc48dcd684bc9f2fbf7e231d7f9b3573880f3": {
+      "date": "2026-12-20",
+      "title": "OpenAI重置用户使用额度",
+      "url": "https://x.com/thsottiaux/status/2134413765903069224"
+    },
+    "2fe628f83eba969fa66464b849053e1454add39a": {
+      "date": "2026-12-20",
+      "title": "ChatGPT Skydive语音控制登陆Windows",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
+    },
+    "1e81f7a864f175c43ae4cd2e0d3fc4aa9860b92b": {
+      "date": "2026-12-20",
+      "title": "Anthropic扩大Claude AI研究保护措施",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
     }
   },
   "trending_repos": {
@@ -1011,6 +1041,26 @@
     "fastrepl/anarlog": {
       "last_date": "2026-12-18",
       "title": "anarlog：本地优先的开源AI会议笔记",
+      "count": 1
+    },
+    "google/gnm": {
+      "last_date": "2026-12-20",
+      "title": "Google开源GNM参数化人体模型生态",
+      "count": 1
+    },
+    "sickn33/agentic-awesome-skills": {
+      "last_date": "2026-12-20",
+      "title": "Agentic Awesome Skills收录3800+技能",
+      "count": 1
+    },
+    "antirez/ds4": {
+      "last_date": "2026-12-20",
+      "title": "antirez发布DeepSeek本地推理引擎ds4",
+      "count": 1
+    },
+    "immich-app/immich": {
+      "last_date": "2026-12-20",
+      "title": "Immich自托管照片视频管理方案",
       "count": 1
     }
   }
