@@ -705,6 +705,41 @@
       "date": "2026-12-20",
       "title": "Anthropic扩大Claude AI研究保护措施",
       "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    "305e0e084d57ace67ad67226459931906a1bb29a": {
+      "date": "2026-12-21",
+      "title": "OpenAI 披露 EIM1 内部模型异常行为",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift"
+    },
+    "8ecac86f602a17ab08483b7ffe7db68aed53f7bb": {
+      "date": "2026-12-21",
+      "title": "用户称 Codex 静默路由至旧模型",
+      "url": "https://community.openai.com/t/pro-100-cannot-use-gpt-6-3-astra-in-codex-silently-routed-to-gpt-5-6-luna-support-ai-blocks-human-refund-escalation-case-23503965/1440521"
+    },
+    "9e4f2be524e43ccd191532a5f993371e5b094db1": {
+      "date": "2026-12-21",
+      "title": "Codex 上线直播模式遮蔽敏感信息",
+      "url": "https://x.com/trq212/status/2134383291226787907"
+    },
+    "f9d3c054037b40c3569b6fb6ad36e3b64b112273": {
+      "date": "2026-12-21",
+      "title": "Anthropic 建议安全团队启动七项工程",
+      "url": "https://claude.com/resources/articles/seven-security-projects-defenders-start-now"
+    },
+    "83161de3003e6f0ca6b70cc71d9b74627e991592": {
+      "date": "2026-12-21",
+      "title": "纳德拉呼吁前沿实验室优先发展 AI 防御",
+      "url": "https://x.com/satyanadella/article/2134674194805731805"
+    },
+    "47b58e0c3f21188bc851d16304b728043744a724": {
+      "date": "2026-12-21",
+      "title": "华为开源盘古三大核心算子",
+      "url": "https://www.qbitai.com/2026/12/518186.html"
+    },
+    "d608a5b0482f64b60d75318c8a6389ace8de9e9e": {
+      "date": "2026-12-21",
+      "title": "The Shop 发布排除 Anthropic 的自定义许可证",
+      "url": "https://github.com/the-shop/mitnc"
     }
   },
   "trending_repos": {
@@ -829,9 +864,9 @@
       "count": 1
     },
     "debpalash/voicestudio": {
-      "last_date": "2026-12-06",
+      "last_date": "2026-12-21",
       "title": "VoiceStudio：本地开源语音克隆与配音工具",
-      "count": 1
+      "count": 2
     },
     "rindig/icm-architect": {
       "last_date": "2026-12-06",
@@ -1061,6 +1096,21 @@
     "immich-app/immich": {
       "last_date": "2026-12-20",
       "title": "Immich自托管照片视频管理方案",
+      "count": 1
+    },
+    "openhackai/openhack": {
+      "last_date": "2026-12-21",
+      "title": "OpenHack：本地 AI 安全扫描与渗透测试工具",
+      "count": 1
+    },
+    "nvidia/garak": {
+      "last_date": "2026-12-21",
+      "title": "NVIDIA garak：LLM 漏洞扫描器",
+      "count": 1
+    },
+    "hiveforensics-ai/knolo-core": {
+      "last_date": "2026-12-21",
+      "title": "Knolo：AI Agent 间可验证知识共享框架",
       "count": 1
     }
   }
