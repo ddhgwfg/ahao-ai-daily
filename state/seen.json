@@ -740,6 +740,41 @@
       "date": "2026-12-21",
       "title": "The Shop 发布排除 Anthropic 的自定义许可证",
       "url": "https://github.com/the-shop/mitnc"
+    },
+    "945597f48594e545b17977815c79eb67afdb70aa": {
+      "date": "2026-12-22",
+      "title": "Anthropic发布Claude Opus 5.6与Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    "c370e2153376199a3237f2b0d6f7f86094e63f32": {
+      "date": "2026-12-22",
+      "title": "OpenAI推出Voyager计划与GPT-Ada",
+      "url": "https://openai.com/zh-Hans-CN/index/voyager"
+    },
+    "996a2b0ffaad8494a0f1f19f34ed061177cab3a1": {
+      "date": "2026-12-22",
+      "title": "OpenAI推出网络安全模型GPT-6.2 Cyber",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+    },
+    "02568edd5c6a3ae306cea14925a050820a3f0e71": {
+      "date": "2026-12-22",
+      "title": "Anthropic完成AI自我改进限速试点",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
+    },
+    "1a2737c75730292b6ffe23c054b504eb2b04b721": {
+      "date": "2026-12-22",
+      "title": "Google推出Antigravity原生移动应用",
+      "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.antigravity"
+    },
+    "ea13722bb6763daca305361ccae9c120e5814e4f": {
+      "date": "2026-12-22",
+      "title": "Meta Muse智能体可互相通信协作",
+      "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces"
+    },
+    "73718ec6f837737c5af2cafe9289e8d3a233f35b": {
+      "date": "2026-12-22",
+      "title": "美国国会通过三项芯片出口管制法案",
+      "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia"
     }
   },
   "trending_repos": {
@@ -1111,6 +1146,26 @@
     "hiveforensics-ai/knolo-core": {
       "last_date": "2026-12-21",
       "title": "Knolo：AI Agent 间可验证知识共享框架",
+      "count": 1
+    },
+    "nvidia/noca": {
+      "last_date": "2026-12-22",
+      "title": "NVIDIA开源计算机操作智能体NOCA",
+      "count": 1
+    },
+    "deepseek-ai/3fs": {
+      "last_date": "2026-12-22",
+      "title": "DeepSeek开源分布式文件系统3FS",
+      "count": 1
+    },
+    "kalil0321/reverse-api-engineer": {
+      "last_date": "2026-12-22",
+      "title": "reverse-api-engineer将网站逆向为API客户端",
+      "count": 1
+    },
+    "google/skills": {
+      "last_date": "2026-12-22",
+      "title": "Google开源产品与云服务Agent Skills仓库",
       "count": 1
     }
   }
