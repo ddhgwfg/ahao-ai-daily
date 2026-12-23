@@ -775,6 +775,46 @@
       "date": "2026-12-22",
       "title": "美国国会通过三项芯片出口管制法案",
       "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia"
+    },
+    "05b5b6349a62ea854597b622f1d2d4bae49890b4": {
+      "date": "2026-12-23",
+      "title": "Kimi 发布首款 Flash 模型 K3.2 Flash",
+      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+    },
+    "b44a603dfee14ff463bf6db24bb1a4ce1c2edab3": {
+      "date": "2026-12-23",
+      "title": "Claude 推出保存网站登录信息功能",
+      "url": "https://claude.com/changelog/saved-logins-for-browser-tasks"
+    },
+    "2d8daefe9ce19da6e38175faa9a337bea07bd132": {
+      "date": "2026-12-23",
+      "title": "OpenAI 为 Dot 推出会议笔记功能",
+      "url": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot"
+    },
+    "1d21981690a38a588399867431cefb573ddbfb2b": {
+      "date": "2026-12-23",
+      "title": "Grok Bot 每周用量上限翻倍至 1 月 4 日",
+      "url": "https://x.com/bot/status/2135511441415491678"
+    },
+    "0820fb721a237f1562f8d8a77b45ebc52caed1ba": {
+      "date": "2026-12-23",
+      "title": "腾讯混元发布世界模型 Hy World 3",
+      "url": "https://3d-models.hunyuan.tencent.com/world"
+    },
+    "aeb6ccc70b9b6bc6d2992ad4069e15ef2dc95eff": {
+      "date": "2026-12-23",
+      "title": "OpenAI 金融服务版 ChatGPT 升级 GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates"
+    },
+    "21babb00ff7ff72f3b4219e59d5ce641dfc74497": {
+      "date": "2026-12-23",
+      "title": "Grammarly 就 AI 专家审阅功能和解诉讼",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement"
+    },
+    "4f1781f0ccba0930b1184308415166c7530ee00b": {
+      "date": "2026-12-23",
+      "title": "谷歌承认 AI 搜索减少网站访问量",
+      "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites"
     }
   },
   "trending_repos": {
@@ -1166,6 +1206,26 @@
     "google/skills": {
       "last_date": "2026-12-22",
       "title": "Google开源产品与云服务Agent Skills仓库",
+      "count": 1
+    },
+    "hkuds/vibe-trading": {
+      "last_date": "2026-12-23",
+      "title": "Vibe-Trading：个人交易 Agent 工具",
+      "count": 1
+    },
+    "google-research/harness2": {
+      "last_date": "2026-12-23",
+      "title": "Harness²：递归式 Agent 框架",
+      "count": 1
+    },
+    "alibaba/open-code-review": {
+      "last_date": "2026-12-23",
+      "title": "阿里开源 AI 代码审查工具 OpenCodeReview",
+      "count": 1
+    },
+    "nextlevelbuilder/ui-ux-pro-max-skill": {
+      "last_date": "2026-12-23",
+      "title": "UI UX Pro Max：多平台 UI 设计技能",
       "count": 1
     }
   }
