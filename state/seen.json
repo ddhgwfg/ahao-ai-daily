@@ -815,6 +815,36 @@
       "date": "2026-12-23",
       "title": "谷歌承认 AI 搜索减少网站访问量",
       "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites"
+    },
+    "8d83c6f157babb316475ec6d17c6438be247f038": {
+      "date": "2026-12-24",
+      "title": "智谱开源GLM-5.4旗舰模型",
+      "url": "https://huggingface.co/zai-org/GLM-5.4"
+    },
+    "1d716b3cb9e339bba557b8268b6cdc1a4979bdc6": {
+      "date": "2026-12-24",
+      "title": "面壁发布MiniCPM-o 5.5全模态智能体",
+      "url": "https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/minicpm_o5dot5_en.md"
+    },
+    "be41a86a55d4a2e1385dddf4279ba2b74a4da097": {
+      "date": "2026-12-24",
+      "title": "商汤开源4B多模态决策模型",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B"
+    },
+    "e1f26c4f378afc651e4052910ff458fc7448ea54": {
+      "date": "2026-12-24",
+      "title": "Kimi取消老套餐周额度限制",
+      "url": "https://x.com/Young_AGI/status/2135643436422468026"
+    },
+    "8e0c089897c66d5ecf1934e39e3d9c67f21042f9": {
+      "date": "2026-12-24",
+      "title": "OpenRouter限免Inworld实时语音接口",
+      "url": "https://x.com/OpenRouter/status/2135830319697899806"
+    },
+    "fb9ba942e81c1ff6bd54a96a42358c271209a986": {
+      "date": "2026-12-24",
+      "title": "谷歌推出网络防御模型Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium"
     }
   },
   "trending_repos": {
@@ -1226,6 +1256,26 @@
     "nextlevelbuilder/ui-ux-pro-max-skill": {
       "last_date": "2026-12-23",
       "title": "UI UX Pro Max：多平台 UI 设计技能",
+      "count": 1
+    },
+    "stablyai/orca": {
+      "last_date": "2026-12-24",
+      "title": "Orca：用自有订阅运行多Agent舰队",
+      "count": 1
+    },
+    "pingdotgg/t3code": {
+      "last_date": "2026-12-24",
+      "title": "T3 Code：跨设备控制编程Agent",
+      "count": 1
+    },
+    "google-gemini/demolab": {
+      "last_date": "2026-12-24",
+      "title": "Gemini团队开源DemoLab技能库",
+      "count": 1
+    },
+    "anthropics/sandbox-runtime": {
+      "last_date": "2026-12-24",
+      "title": "Anthropic开源Agent沙箱运行时",
       "count": 1
     }
   }
