@@ -845,6 +845,36 @@
       "date": "2026-12-24",
       "title": "谷歌推出网络防御模型Gemini Helium",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium"
+    },
+    "f70ecda1454a138644dce4acf2fdba3babb480e3": {
+      "date": "2026-12-25",
+      "title": "腾讯开源混元Hy4.1 flash多模态模型",
+      "url": "https://hunyuan.tencent.com/model/hy-model/update-log"
+    },
+    "11af01232ac10b2f7be9e810f4708d3e04ab4171": {
+      "date": "2026-12-25",
+      "title": "OpenAI公布EIM-1实验模型调查报告",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+    },
+    "c36dea1e1ea1c97326f0c52382da9f48938be6ce": {
+      "date": "2026-12-25",
+      "title": "马斯克称Grok 4.8改用1.8T循环架构",
+      "url": "https://x.com/elonmusk/status/2136222634945790377"
+    },
+    "9f6f4d5f6ebb92f87e2464e23e3aa6374de8d1db": {
+      "date": "2026-12-25",
+      "title": "开发者yetone开源AI agent客户端Alma",
+      "url": "https://github.com/yetone/alma"
+    },
+    "9e2cbf2e4cf57c66b1b749aeb1fdbf37acd2fa5c": {
+      "date": "2026-12-25",
+      "title": "Mistral为Vibe推出改进版coding agent harness",
+      "url": "https://x.com/MistralAI/status/2136113685974421903"
+    },
+    "dd87d41dc2fa5cdd05b94bdebfe0a08ff88e7a55": {
+      "date": "2026-12-25",
+      "title": "Rabbit R1推送OS3软件大更新",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
     }
   },
   "trending_repos": {
@@ -939,9 +969,9 @@
       "count": 1
     },
     "thesysdev/openui": {
-      "last_date": "2026-12-04",
-      "title": "OpenUI 开源生成式 UI 标准，Token 省六成",
-      "count": 1
+      "last_date": "2026-12-25",
+      "title": "OpenUI：生成式UI开源标准与多端运行时",
+      "count": 2
     },
     "ravindu644/droidspaces-oss": {
       "last_date": "2026-12-04",
@@ -1276,6 +1306,21 @@
     "anthropics/sandbox-runtime": {
       "last_date": "2026-12-24",
       "title": "Anthropic开源Agent沙箱运行时",
+      "count": 1
+    },
+    "thysrael/horizon": {
+      "last_date": "2026-12-25",
+      "title": "Horizon：自建AI新闻雷达生成双语简报",
+      "count": 1
+    },
+    "ccch1mneyyy/dsh-go": {
+      "last_date": "2026-12-25",
+      "title": "dsh-Go：在手机和电脑上统一管理编程Agent",
+      "count": 1
+    },
+    "pydantic/monty": {
+      "last_date": "2026-12-25",
+      "title": "pydantic/monty：Rust编写的AI代码Python沙箱",
       "count": 1
     }
   }
