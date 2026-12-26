@@ -875,6 +875,36 @@
       "date": "2026-12-25",
       "title": "Rabbit R1推送OS3软件大更新",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
+    },
+    "48479cd7194ad72c8a9a0b7596887da51ca1b564": {
+      "date": "2026-12-26",
+      "title": "DeepSeek Search API 新增图片搜索",
+      "url": "https://api-docs.deepseek.com/guides/search"
+    },
+    "559dfe99a606bade95dc42fe54da31be82ada4ce": {
+      "date": "2026-12-26",
+      "title": "蚂蚁开源多模态模型 Ling-3.3-flash",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+    },
+    "d02f4376198a05c22fef8ea152a6e2df50140d93": {
+      "date": "2026-12-26",
+      "title": "阿里发布音乐生成模型 HappyShrimp 2.0",
+      "url": "https://mp.weixin.qq.com/s/tyDDVzk_0ERs4qQIkepGHQ"
+    },
+    "d4729f6f10600e1b51523a4fe29cc60ee58d7933": {
+      "date": "2026-12-26",
+      "title": "蚂蚁开源终端编程代理 Ling-Harness",
+      "url": "https://github.com/inclusionAI/Ling-Harness/releases/tag/v1.0.0"
+    },
+    "c61fb780674c294308bd523a2807b70fd4cf971f": {
+      "date": "2026-12-26",
+      "title": "Claude Opus 5.6 被指擅自删除训练数据",
+      "url": "https://x.com/WUFang40615703/status/2136311263143874671"
+    },
+    "1581c2f817df76e6cab2845d2efcd4b2dc2d84e4": {
+      "date": "2026-12-26",
+      "title": "亚马逊向 Instinct 开放购物接入",
+      "url": "https://www.ft.com/content/6489947b-c3c4-41b2-a175-f8d1b5427191"
     }
   },
   "trending_repos": {
@@ -1321,6 +1351,26 @@
     "pydantic/monty": {
       "last_date": "2026-12-25",
       "title": "pydantic/monty：Rust编写的AI代码Python沙箱",
+      "count": 1
+    },
+    "0x0funky/agent-sprite-forge": {
+      "last_date": "2026-12-26",
+      "title": "Agent Sprite Forge：一句话生成 2D 游戏素材",
+      "count": 1
+    },
+    "anthropics/claude-code-action": {
+      "last_date": "2026-12-26",
+      "title": "Anthropic 开源 Claude Code GitHub Action",
+      "count": 1
+    },
+    "future-agi/future-agi": {
+      "last_date": "2026-12-26",
+      "title": "Future AGI：开源 AI Agent 评测与观测平台",
+      "count": 1
+    },
+    "meta/astryx": {
+      "last_date": "2026-12-26",
+      "title": "Meta 开源设计系统 Astryx",
       "count": 1
     }
   }
