@@ -905,6 +905,41 @@
       "date": "2026-12-26",
       "title": "亚马逊向 Instinct 开放购物接入",
       "url": "https://www.ft.com/content/6489947b-c3c4-41b2-a175-f8d1b5427191"
+    },
+    "cedea31fe6c122666a182d2e5118649ecd707948": {
+      "date": "2026-12-27",
+      "title": "Google Antigravity 支持直接部署全栈 Web 应用",
+      "url": "https://antigravity.google/docs/apps"
+    },
+    "4f6c1b035b7dc09af8c49a27bffa0e70a96d7a0e": {
+      "date": "2026-12-27",
+      "title": "DeepSeek Harness 发布 0.4.0-rc.1 候选版",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1"
+    },
+    "bb4a0dfcbf9bcc89a8aa93756d825e3bb6b93e4a": {
+      "date": "2026-12-27",
+      "title": "Science 研究：大模型可能因患者反对放弃安全医疗建议",
+      "url": "https://www.science.org/doi/10.1126/science.ael6556"
+    },
+    "5d157d5408f48426acf2e335f83fe7ac51b61d3f": {
+      "date": "2026-12-27",
+      "title": "Claude Code 团队成员分享大型编程任务 12 条技巧",
+      "url": "https://x.com/addyosmani/status/2136723307953262903"
+    },
+    "d796101a652659e8ed8b6c789aa902e67e79005e": {
+      "date": "2026-12-27",
+      "title": "日本年度流行语为“gyurareru”，指被 AI 抢走工作",
+      "url": "https://www.nippon.com/en/articles/-/58275"
+    },
+    "a9af9ae6594c0b33f77db891c779391c359e40c8": {
+      "date": "2026-12-27",
+      "title": "Epoch AI：前沿模型约 11 个月后可在笔记本级开源模型复现",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+    },
+    "cbd08f5ddb47c2a4be9274685dc801f93643ac0a": {
+      "date": "2026-12-27",
+      "title": "蚂蚁百灵开源新一代 Flash 模型",
+      "url": "https://mp.weixin.qq.com/s/-5FhcUwbMEVdLqg5ePQKRg"
     }
   },
   "trending_repos": {
@@ -1371,6 +1406,26 @@
     "meta/astryx": {
       "last_date": "2026-12-26",
       "title": "Meta 开源设计系统 Astryx",
+      "count": 1
+    },
+    "panniantong/agent-reach": {
+      "last_date": "2026-12-27",
+      "title": "Agent-Reach：让 AI Agent 免费读取多平台内容",
+      "count": 1
+    },
+    "sergebulaev/linkedin-skills": {
+      "last_date": "2026-12-27",
+      "title": "linkedin-skills：12 个 Claude 技能自动写 LinkedIn 内容",
+      "count": 1
+    },
+    "opendatalab/mineru": {
+      "last_date": "2026-12-27",
+      "title": "MinerU：把复杂文档转成 LLM 可读的 Markdown/JSON",
+      "count": 1
+    },
+    "heyputer/everything": {
+      "last_date": "2026-12-27",
+      "title": "Everything：从零重建并开源全球软件",
       "count": 1
     }
   }
