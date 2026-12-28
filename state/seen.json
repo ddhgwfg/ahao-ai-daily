@@ -940,6 +940,36 @@
       "date": "2026-12-27",
       "title": "蚂蚁百灵开源新一代 Flash 模型",
       "url": "https://mp.weixin.qq.com/s/-5FhcUwbMEVdLqg5ePQKRg"
+    },
+    "0f1ee0be9447fd03362670a246696dd2ba8ec0aa": {
+      "date": "2026-12-28",
+      "title": "Google DeepMind 为 Gemini 推出密码分析护栏",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini"
+    },
+    "edf55ea337e9b1bbe627a1fe150e433bf2d16b6d": {
+      "date": "2026-12-28",
+      "title": "黑客借 AI 入侵 50 多家支付机构银企直联账户",
+      "url": "https://finance.caixin.com/2026-12-26/102519369.html"
+    },
+    "7dbee5b1e850a7dd2ff01b74e4a0602714af5d32": {
+      "date": "2026-12-28",
+      "title": "Google AI Studio 预告免费部署应用",
+      "url": "https://x.com/OfficialLoganK/status/2137237622418530322"
+    },
+    "ed6f12299513f9c7a335804ff60060aee73fdbd2": {
+      "date": "2026-12-28",
+      "title": "openJiuwen JiuwenRouter 拿下模型路由双榜第一",
+      "url": "https://www.qbitai.com/2026/12/519915.html"
+    },
+    "256f11e8a4ca2ec240d9927802fd33e558d4ae0f": {
+      "date": "2026-12-28",
+      "title": "MiniMax 公开 AI 管家 Bunny 底层架构",
+      "url": "https://www.qbitai.com/2026/12/519897.html"
+    },
+    "5837efec41d73713b9d980c3b99ee8b047fc3b56": {
+      "date": "2026-12-28",
+      "title": "Anthropic 工程师确认 Claude Desktop 含木马测试",
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657"
     }
   },
   "trending_repos": {
@@ -1104,9 +1134,9 @@
       "count": 1
     },
     "bittersecurity/decepticon": {
-      "last_date": "2026-12-16",
-      "title": "开源红队代理 Decepticon 发布自托管工作台",
-      "count": 2
+      "last_date": "2026-12-28",
+      "title": "Decepticon：开源自主红队攻击智能体",
+      "count": 3
     },
     "jesdga95/basalt": {
       "last_date": "2026-12-08",
@@ -1426,6 +1456,21 @@
     "heyputer/everything": {
       "last_date": "2026-12-27",
       "title": "Everything：从零重建并开源全球软件",
+      "count": 1
+    },
+    "thisnick/agent-wechat": {
+      "last_date": "2026-12-28",
+      "title": "Agent WeChat：开源微信客户端与 AI 智能体接口",
+      "count": 1
+    },
+    "nvidia/warp": {
+      "last_date": "2026-12-28",
+      "title": "NVIDIA Warp：GPU 加速仿真与机器人 Python 框架",
+      "count": 1
+    },
+    "lusor-ai/lusor": {
+      "last_date": "2026-12-28",
+      "title": "Lusor：让 AI 智能体操控真实手机",
       "count": 1
     }
   }

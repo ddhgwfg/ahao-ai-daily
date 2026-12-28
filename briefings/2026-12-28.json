@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-28",
+  "date_cn": "2026年12月28日 · 周一",
+  "intro": "谷歌为 Gemini 加密码分析护栏，黑客借 AI 入侵支付机构账户。",
+  "ai_news": [
+    {
+      "id": "N3",
+      "title": "Google DeepMind 为 Gemini 推出密码分析护栏",
+      "facts": "Google DeepMind 宣布为 Gemini 逐步推出密码分析护栏，限制模型在涉及密码学分析、加密算法破解等高风险请求上的输出。官方称该护栏将分阶段覆盖网页端与 API，并在触发时给出拒答或降级提示。",
+      "takeaway": "普通用户日常用 Gemini 基本不受影响，但涉及加密算法或安全研究的提问可能会被直接拒答。",
+      "summary": "Google DeepMind 宣布为 Gemini 逐步推出密码分析护栏，限制模型在涉及密码学分析、加密算法破解等高风险请求上的输出。官方称该护栏将分阶段覆盖网页端与 API，并在触发时给出拒答或降级提示。\n💡 普通用户日常用 Gemini 基本不受影响，但涉及加密算法或安全研究的提问可能会被直接拒答。",
+      "tag": "产品",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-28T01:21:27Z"
+    },
+    {
+      "id": "N4",
+      "title": "黑客借 AI 入侵 50 多家支付机构银企直联账户",
+      "facts": "据财新报道，多位支付行业人士称，50 多家第三方支付机构的银企直联端口及相关结算账户遭黑客借助 AI 工具入侵，个别企业账户被盗划数百万元。\n攻击者利用漏洞进入企业 ERP、OA 系统，修改代码后下发划款指令。多家支付机构向《每日经济新闻》证实近期受到攻击，金蝶建议客户开通网银二次审核，必要时关闭银企直联支付结算服务。",
+      "takeaway": "使用银企直联的企业财务人员应尽快检查系统权限并开启网银二次审核，必要时先关闭直联支付。",
+      "summary": "据财新报道，多位支付行业人士称，50 多家第三方支付机构的银企直联端口及相关结算账户遭黑客借助 AI 工具入侵，个别企业账户被盗划数百万元。\n攻击者利用漏洞进入企业 ERP、OA 系统，修改代码后下发划款指令。多家支付机构向《每日经济新闻》证实近期受到攻击，金蝶建议客户开通网银二次审核，必要时关闭银企直联支付结算服务。\n💡 使用银企直联的企业财务人员应尽快检查系统权限并开启网银二次审核，必要时先关闭直联支付。",
+      "tag": "行业",
+      "url": "https://finance.caixin.com/2026-12-26/102519369.html",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-28T01:21:27Z"
+    },
+    {
+      "id": "N6",
+      "title": "Google AI Studio 预告免费部署应用",
+      "facts": "Google AI Studio 团队成员 Logan Kilpatrick 表示，用户将能通过自选 coding agent 免费部署应用，相关功能目前处于早期访问测试阶段，尚未正式上线。\n他提到 Google Antigravity、Codex、Claude Code、OpenCode 等工具。用户届时可以获取应用的在线链接，并分享给同事或朋友。",
+      "takeaway": "以后在 AI Studio 里做完小工具，可以直接用自己顺手的编程代理免费部署并分享链接，不用再单独买服务器。",
+      "summary": "Google AI Studio 团队成员 Logan Kilpatrick 表示，用户将能通过自选 coding agent 免费部署应用，相关功能目前处于早期访问测试阶段，尚未正式上线。\n他提到 Google Antigravity、Codex、Claude Code、OpenCode 等工具。用户届时可以获取应用的在线链接，并分享给同事或朋友。\n💡 以后在 AI Studio 里做完小工具，可以直接用自己顺手的编程代理免费部署并分享链接，不用再单独买服务器。",
+      "tag": "产品",
+      "url": "https://x.com/OfficialLoganK/status/2137237622418530322",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-28T01:21:27Z"
+    },
+    {
+      "id": "N13",
+      "title": "openJiuwen JiuwenRouter 拿下模型路由双榜第一",
+      "facts": "openJiuwen 的 JiuwenRouter 在模型路由评测中拿下双榜第一，官方称在质量不降的前提下实现显著降本，成本节省率最高达 66.5%。\n该路由器根据任务复杂度自动选择不同模型，以平衡输出质量与调用成本。",
+      "takeaway": "如果团队在用多个大模型 API，接入这类路由工具后有望把调用账单砍掉一半以上，同时保持回答质量。",
+      "summary": "openJiuwen 的 JiuwenRouter 在模型路由评测中拿下双榜第一，官方称在质量不降的前提下实现显著降本，成本节省率最高达 66.5%。\n该路由器根据任务复杂度自动选择不同模型，以平衡输出质量与调用成本。\n💡 如果团队在用多个大模型 API，接入这类路由工具后有望把调用账单砍掉一半以上，同时保持回答质量。",
+      "tag": "工具",
+      "url": "https://www.qbitai.com/2026/12/519915.html",
+      "source": "量子位",
+      "published_at": "2026-12-28T07:02:16Z"
+    },
+    {
+      "id": "N14",
+      "title": "MiniMax 公开 AI 管家 Bunny 底层架构",
+      "facts": "MiniMax 公开 AI 管家 Bunny 的底层架构，通过一条可以持续数月的主对话，最多同时推进 20 项独立任务。\n官方称该设计让多个并行任务共享长期上下文，并在单一窗口中统筹调度。",
+      "takeaway": "以后一个聊天窗口就能同时盯住二十件事，适合需要长期跟进多个项目的普通用户，但实际体验还要等产品上线。",
+      "summary": "MiniMax 公开 AI 管家 Bunny 的底层架构，通过一条可以持续数月的主对话，最多同时推进 20 项独立任务。\n官方称该设计让多个并行任务共享长期上下文，并在单一窗口中统筹调度。\n💡 以后一个聊天窗口就能同时盯住二十件事，适合需要长期跟进多个项目的普通用户，但实际体验还要等产品上线。",
+      "tag": "产品",
+      "url": "https://www.qbitai.com/2026/12/519897.html",
+      "source": "量子位",
+      "published_at": "2026-12-28T05:51:57Z"
+    },
+    {
+      "id": "N17",
+      "title": "Anthropic 工程师确认 Claude Desktop 含木马测试",
+      "facts": "Hacker News 热帖显示，Anthropic 工程师确认在 Claude Desktop 中放置了木马，相关推文由 Addy Osmani 发布，帖子获得 1627 分、455 条评论。\n此前 Anthropic 成员称 Claude Desktop 的设备检查测试已关闭。",
+      "takeaway": "桌面版 Claude 用户建议确认已更新到最新版本，并留意官方对设备检查功能的后续说明。",
+      "summary": "Hacker News 热帖显示，Anthropic 工程师确认在 Claude Desktop 中放置了木马，相关推文由 Addy Osmani 发布，帖子获得 1627 分、455 条评论。\n此前 Anthropic 成员称 Claude Desktop 的设备检查测试已关闭。\n💡 桌面版 Claude 用户建议确认已更新到最新版本，并留意官方对设备检查功能的后续说明。",
+      "tag": "行业",
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "source": "Hacker News",
+      "published_at": "2026-12-28T02:32:15Z"
+    }
+  ],
+  "github_trending": [
+    {
+      "id": "G1",
+      "repo": "thisnick/agent-wechat",
+      "title": "Agent WeChat：开源微信客户端与 AI 智能体接口",
+      "facts": "Agent WeChat 是基于官方微信 Linux 实现的开源微信客户端替代方案，支持桌面端、命令行、HTTP API 与 OpenClaw AI 智能体，无需运行官方微信。\n项目用 Rust 直接与微信通信，不依赖 GUI 点击、无障碍抓取或内存钩子，覆盖私聊、群聊、原图等日常功能，当日新增 1183 颗星，累计 2849 星。",
+      "takeaway": "想用脚本或 AI 代理自动处理微信消息的开发者可以本地部署试用，但涉及账号安全，普通用户不建议直接登录主号。",
+      "summary": "Agent WeChat 是基于官方微信 Linux 实现的开源微信客户端替代方案，支持桌面端、命令行、HTTP API 与 OpenClaw AI 智能体，无需运行官方微信。\n项目用 Rust 直接与微信通信，不依赖 GUI 点击、无障碍抓取或内存钩子，覆盖私聊、群聊、原图等日常功能，当日新增 1183 颗星，累计 2849 星。\n💡 想用脚本或 AI 代理自动处理微信消息的开发者可以本地部署试用，但涉及账号安全，普通用户不建议直接登录主号。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/thisnick/agent-wechat",
+      "language": "Rust",
+      "total_stars": 2849,
+      "stars_today": 1183
+    },
+    {
+      "id": "G2",
+      "repo": "BitterSecurity/Decepticon",
+      "title": "Decepticon：开源自主红队攻击智能体",
+      "facts": "Decepticon 是面向红队场景的自主攻击智能体，提供终端 CLI 与 Docker Compose 栈，最新开源版本为 v2.2.2，基于 decepticon-langgraph 与 langgraph dev。\n项目正在将智能体迁移至 Rust，桌面端应用尚未发布，目前仅支持 macOS、Windows、Linux 的早期访问候补，当日新增 1547 颗星，累计 26808 星。",
+      "takeaway": "安全从业者可以用它做授权渗透测试，普通用户别拿来乱扫，未经授权的攻击行为违法。",
+      "summary": "Decepticon 是面向红队场景的自主攻击智能体，提供终端 CLI 与 Docker Compose 栈，最新开源版本为 v2.2.2，基于 decepticon-langgraph 与 langgraph dev。\n项目正在将智能体迁移至 Rust，桌面端应用尚未发布，目前仅支持 macOS、Windows、Linux 的早期访问候补，当日新增 1547 颗星，累计 26808 星。\n💡 安全从业者可以用它做授权渗透测试，普通用户别拿来乱扫，未经授权的攻击行为违法。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "language": "Python",
+      "total_stars": 26808,
+      "stars_today": 1547
+    },
+    {
+      "id": "G3",
+      "repo": "NVIDIA/warp",
+      "title": "NVIDIA Warp：GPU 加速仿真与机器人 Python 框架",
+      "facts": "NVIDIA Warp 是面向 GPU 加速仿真、机器人与机器学习的 Python 框架，可将普通 Python 函数 JIT 编译为 CPU 或 GPU 内核代码。\n框架内置物理仿真、机器人、几何处理等原语，内核可微并接入 PyTorch、JAX、Paddle 等框架，要求 Python 3.11 以上，当日新增 680 颗星，累计 8417 星。",
+      "takeaway": "做机器人仿真或物理模拟的开发者可以免费用，但需要 NVIDIA 显卡和一定编程基础，普通用户暂时用不上。",
+      "summary": "NVIDIA Warp 是面向 GPU 加速仿真、机器人与机器学习的 Python 框架，可将普通 Python 函数 JIT 编译为 CPU 或 GPU 内核代码。\n框架内置物理仿真、机器人、几何处理等原语，内核可微并接入 PyTorch、JAX、Paddle 等框架，要求 Python 3.11 以上，当日新增 680 颗星，累计 8417 星。\n💡 做机器人仿真或物理模拟的开发者可以免费用，但需要 NVIDIA 显卡和一定编程基础，普通用户暂时用不上。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/NVIDIA/warp",
+      "language": "Python",
+      "total_stars": 8417,
+      "stars_today": 680
+    },
+    {
+      "id": "G4",
+      "repo": "lusor-ai/lusor",
+      "title": "Lusor：让 AI 智能体操控真实手机",
+      "facts": "Lusor 是让 AI 智能体操控真实 iPhone 与 Android 设备的工具，支持从 Claude、ChatGPT、Cursor、Codex、Grok 等调用，也可通过 @lusor/sdk 与 npx lusor-ai 接入。\n项目可在本地手机或云端 Lusor Phone 上运行真实应用，支持确定性 phone.* 脚本与 AI 代理回退，并可通过 CDP 连接 Android Chrome，当日新增 922 颗星，累计 2200 星。",
+      "takeaway": "想用 AI 自动操作手机 App 的开发者可以先用本地 Android CLI 试跑，普通用户目前更适合等桌面端或云端方案成熟。",
+      "summary": "Lusor 是让 AI 智能体操控真实 iPhone 与 Android 设备的工具，支持从 Claude、ChatGPT、Cursor、Codex、Grok 等调用，也可通过 @lusor/sdk 与 npx lusor-ai 接入。\n项目可在本地手机或云端 Lusor Phone 上运行真实应用，支持确定性 phone.* 脚本与 AI 代理回退，并可通过 CDP 连接 Android Chrome，当日新增 922 颗星，累计 2200 星。\n💡 想用 AI 自动操作手机 App 的开发者可以先用本地 Android CLI 试跑，普通用户目前更适合等桌面端或云端方案成熟。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/lusor-ai/lusor",
+      "language": "TypeScript",
+      "total_stars": 2200,
+      "stars_today": 922
+    }
+  ],
+  "warnings": [],
+  "meta": {
+    "news": {
+      "date": "2026-12-28",
+      "ok_sources": [
+        "juya",
+        "openai_blog",
+        "google_ai",
+        "hf_blog",
+        "theverge_ai",
+        "mit_tr",
+        "simonwillison",
+        "hn_front",
+        "qbitai",
+        "jiqizhixin",
+        "sspai"
+      ],
+      "failed_sources": [],
+      "window_hours": 48,
+      "candidate_count": 28,
+      "raw_count": 1688,
+      "enriched_short_summaries": 0,
+      "by_source": {
+        "橘鸦 AI 早报": 8,
+        "The Verge AI": 1,
+        "Hacker News": 4,
+        "量子位": 5,
+        "Simon Willison's Weblog": 3,
+        "机器之心": 5,
+        "少数派": 2
+      }
+    },
+    "trending": {
+      "date": "2026-12-28",
+      "mode": "trending",
+      "trending_url": "https://github.com/trending?since=daily",
+      "raw_count": 10,
+      "candidate_count": 6,
+      "readme_attempted": 6,
+      "readme_fetched": 6,
+      "relaxed_cooldown": true,
+      "error": "",
+      "fallback_error": ""
+    },
+    "model": "deepseek-chat",
+    "attempts": 1,
+    "usage": {
+      "prompt_tokens": 7907,
+      "completion_tokens": 1644,
+      "total_tokens": 9551
+    }
+  }
+}
