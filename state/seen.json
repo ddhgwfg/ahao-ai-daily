@@ -970,6 +970,36 @@
       "date": "2026-12-28",
       "title": "Anthropic 工程师确认 Claude Desktop 含木马测试",
       "url": "https://twitter.com/addyosmani/status/2137276318526148657"
+    },
+    "99f5a4ae14f5e9ca10c3229433cea13fa88f2a31": {
+      "date": "2026-12-29",
+      "title": "Kimi 开放 K3.2 Flash 模型 API",
+      "url": "https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart"
+    },
+    "debb24b14e43bec2a9cfacbb59a9d731e7d3f310": {
+      "date": "2026-12-29",
+      "title": "vLLM 团队开源 MOBIUS-1 Flash 决策模型",
+      "url": "https://vllm-sr.ai/blog/mobius-1-flash"
+    },
+    "f35a1a65b163b47bfecc182ff09cee1fbd6f8420": {
+      "date": "2026-12-29",
+      "title": "三呆科技开源 MAGI-2 音视频生成模型",
+      "url": "https://huggingface.co/sand-ai/MAGI-2"
+    },
+    "b348e8de43355b948017761ce23e3c35fd0492d8": {
+      "date": "2026-12-29",
+      "title": "阶跃星辰推出 Step Code 桌面版",
+      "url": "https://platform.stepfun.com/step-code"
+    },
+    "97cd7672ee63a736c75aa285c12bfb25092367e3": {
+      "date": "2026-12-29",
+      "title": "Codex Cloud 支持开发并实时预览 iPhone 应用",
+      "url": "https://x.com/OpenAIDevs/status/2137619257206976604"
+    },
+    "15b7a4e9afcab762f290d1a57dcb7122a87e0dc6": {
+      "date": "2026-12-29",
+      "title": "特朗普拒签 AI 芯片出口管制法案但允许其生效",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act"
     }
   },
   "trending_repos": {
@@ -1174,9 +1204,9 @@
       "count": 1
     },
     "nousresearch/hermes-agent": {
-      "last_date": "2026-12-10",
-      "title": "Nous Research 开源自改进 Agent Hermes",
-      "count": 1
+      "last_date": "2026-12-29",
+      "title": "NousResearch 开源自改进 Agent Hermes",
+      "count": 2
     },
     "zed-industries/gpui": {
       "last_date": "2026-12-10",
@@ -1279,9 +1309,9 @@
       "count": 1
     },
     "mattpocock/skills": {
-      "last_date": "2026-12-17",
-      "title": "mattpocock 开源日常工程 Agent 技能集",
-      "count": 1
+      "last_date": "2026-12-29",
+      "title": "mattpocock/skills：工程师的 Agent 技能集",
+      "count": 2
     },
     "shanraisshan/claude-code-best-practice": {
       "last_date": "2026-12-17",
@@ -1471,6 +1501,16 @@
     "lusor-ai/lusor": {
       "last_date": "2026-12-28",
       "title": "Lusor：让 AI 智能体操控真实手机",
+      "count": 1
+    },
+    "pbakaus/impeccable": {
+      "last_date": "2026-12-29",
+      "title": "Impeccable：给编程 Agent 的设计词汇表",
+      "count": 1
+    },
+    "shinyobjectz/raea": {
+      "last_date": "2026-12-29",
+      "title": "raea：用 React 和 TypeScript 渲染视频与 3D",
       "count": 1
     }
   }
