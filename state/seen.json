@@ -1000,6 +1000,41 @@
       "date": "2026-12-29",
       "title": "特朗普拒签 AI 芯片出口管制法案但允许其生效",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act"
+    },
+    "e855b228c703d312ee56e33cd0a659f8cdf4a5d1": {
+      "date": "2026-12-30",
+      "title": "面壁智能开源 MiniCPM-o 5.5 权重",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+    },
+    "9d6aa63f8915585f2e3fafac49c0afc718818a35": {
+      "date": "2026-12-30",
+      "title": "蚂蚁开源全双工语音模型 LLaDA3.0-Live",
+      "url": "https://github.com/inclusionAI/LLaDA3.0-Live"
+    },
+    "c9b7ba0e61e2689641bead43bde18afa59591033": {
+      "date": "2026-12-30",
+      "title": "开发者开源 5MB 中文语音合成 mili-tts",
+      "url": "https://kevinzhow.github.io/mili-tts"
+    },
+    "d67f36dfc85e86ff8120694234b5bb897c2a7fe7": {
+      "date": "2026-12-30",
+      "title": "Google 披露测试环境遭入侵致 Gemini 4 代码被窃",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment"
+    },
+    "7fff67886503ca53010b9e5d187f919908e6701d": {
+      "date": "2026-12-30",
+      "title": "五大科技公司 CEO 同意出席美众议院 AI 听证会",
+      "url": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos"
+    },
+    "caf683e0e7999d31e0dbc80a1abd83582e68a9f2": {
+      "date": "2026-12-30",
+      "title": "阿里发布语音模型 Qwen-Audio-4",
+      "url": "https://www.qbitai.com/2026/12/520085.html"
+    },
+    "d0ce51669ea6768ac6141cc9081854fb7b07ab35": {
+      "date": "2026-12-30",
+      "title": "小米发布通用机器人基座模型 Xiaomi-Robotics-2",
+      "url": "https://www.qbitai.com/2026/12/520099.html"
     }
   },
   "trending_repos": {
@@ -1029,9 +1064,9 @@
       "count": 3
     },
     "obra/superpowers": {
-      "last_date": "2026-12-18",
-      "title": "Superpowers：编码代理的软件开发方法论",
-      "count": 4
+      "last_date": "2026-12-30",
+      "title": "Superpowers 开源编码代理技能框架",
+      "count": 5
     },
     "hkuds/cli-anything": {
       "last_date": "2026-12-01",
@@ -1044,9 +1079,9 @@
       "count": 2
     },
     "firecrawl/firecrawl": {
-      "last_date": "2026-12-03",
-      "title": "Firecrawl：给Agent接上网页与数据源",
-      "count": 2
+      "last_date": "2026-12-30",
+      "title": "Firecrawl 开源本地版网页抓取与知识库",
+      "count": 3
     },
     "google-labs-code/stitch-skills": {
       "last_date": "2026-12-02",
@@ -1064,9 +1099,9 @@
       "count": 2
     },
     "cursor/plugins": {
-      "last_date": "2026-12-03",
-      "title": "Cursor官方插件仓库上线多款插件",
-      "count": 2
+      "last_date": "2026-12-30",
+      "title": "Cursor 开源官方插件规范与插件库",
+      "count": 3
     },
     "nginx/nginx": {
       "last_date": "2026-11-30",
@@ -1511,6 +1546,11 @@
     "shinyobjectz/raea": {
       "last_date": "2026-12-29",
       "title": "raea：用 React 和 TypeScript 渲染视频与 3D",
+      "count": 1
+    },
+    "openbmb/voxcpm": {
+      "last_date": "2026-12-30",
+      "title": "OpenBMB 开源 VoxCPM2 多语言语音合成",
       "count": 1
     }
   }
