@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-31",
+  "date_cn": "2026年12月31日 · 周四",
+  "intro": "阿里发布 Qwen-Image-3.5 与 Qwen-Audio-4，三呆科技推出 MAGI-2.5。",
+  "ai_news": [
+    {
+      "id": "N2",
+      "title": "阿里发布 Qwen-Image-3.5 图像模型",
+      "facts": "阿里巴巴发布图像生成与编辑一体化模型 Qwen-Image-3.5，支持文生图、图生图和多轮连续编辑，官方称生成速度与指令遵循较上代均有提升。模型可将改动限定在指定区域，超过 100 轮连续编辑后未修改区域仍保持像素级一致。\n单次请求最多融合 10 张参考图并统一比例、透视与光影，支持原生输出 RGBA 透明图像，可渲染中、英、日、韩、阿拉伯语等数十种文字，Agent 模式可联网搜索补充场景知识。千问官方称其在 Arena 单图编辑盲测榜以 1481 分居国产模型第一、全球第二，现已上线阿里云百炼与千问 AI 平台。",
+      "takeaway": "做电商图、海报或需要反复改图的人，现在可在阿里云百炼和千问平台直接试用，透明素材和多语言文字渲染能省掉不少抠图与排版时间。",
+      "summary": "阿里巴巴发布图像生成与编辑一体化模型 Qwen-Image-3.5，支持文生图、图生图和多轮连续编辑，官方称生成速度与指令遵循较上代均有提升。模型可将改动限定在指定区域，超过 100 轮连续编辑后未修改区域仍保持像素级一致。\n单次请求最多融合 10 张参考图并统一比例、透视与光影，支持原生输出 RGBA 透明图像，可渲染中、英、日、韩、阿拉伯语等数十种文字，Agent 模式可联网搜索补充场景知识。千问官方称其在 Arena 单图编辑盲测榜以 1481 分居国产模型第一、全球第二，现已上线阿里云百炼与千问 AI 平台。\n💡 做电商图、海报或需要反复改图的人，现在可在阿里云百炼和千问平台直接试用，透明素材和多语言文字渲染能省掉不少抠图与排版时间。",
+      "tag": "新模型",
+      "url": "https://qwen.ai/blog?id=qwen-image-3.5",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-31T02:01:31Z"
+    },
+    {
+      "id": "N4",
+      "title": "三呆科技发布视频模型 MAGI-2.5",
+      "facts": "三呆科技发布视频生成模型 MAGI-2.5 并全面开放使用，官方称新模型改善了高速运动画面的稳定性、声音层次和人物表演。模型支持混合输入图片、视频和音频，单次参考素材上限从 20 个增至 70 个；全能参考模式下最多可使用 50 张图片、10 段视频和 10 段音频。\n价格与 MAGI-2 保持一致，1080p 即时生成 API 输出价格为 0.5 元/秒，个人创作者可通过 Vidmuse 体验，国内 API 平台同步上线。",
+      "takeaway": "想用 AI 做短视频的人现在就能在 Vidmuse 按秒付费试用，参考素材上限翻了三倍多，适合需要多图多段素材统一风格的长镜头创作。",
+      "summary": "三呆科技发布视频生成模型 MAGI-2.5 并全面开放使用，官方称新模型改善了高速运动画面的稳定性、声音层次和人物表演。模型支持混合输入图片、视频和音频，单次参考素材上限从 20 个增至 70 个；全能参考模式下最多可使用 50 张图片、10 段视频和 10 段音频。\n价格与 MAGI-2 保持一致，1080p 即时生成 API 输出价格为 0.5 元/秒，个人创作者可通过 Vidmuse 体验，国内 API 平台同步上线。\n💡 想用 AI 做短视频的人现在就能在 Vidmuse 按秒付费试用，参考素材上限翻了三倍多，适合需要多图多段素材统一风格的长镜头创作。",
+      "tag": "新模型",
+      "url": "https://x.com/magiai_hq/status/2137963548823478397",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-31T02:01:31Z"
+    },
+    {
+      "id": "N6",
+      "title": "Kimi 推出生命科学套件早期版",
+      "facts": "Kimi 宣布推出 Kimi 生命科学套件，在 Kimi Work 和 Kimi.com 同步上线，科研人员安装后即可使用。套件集成约 20 个专业科研 Skills，连接 10 余个生物医学数据库，由 Kimi 根据研究任务自动调用相关工具。\n套件支持靶点评估、组学分析、蛋白质从头设计、科研绘图、论文撰写等任务，组学分析可连接研究人员自有服务器和 Slurm 集群。Kimi 表示套件目前处于早期版本，将根据研究者反馈改进工具调用与使用体验，并陆续接入更多数据库、开放更多科研插件。",
+      "takeaway": "生物医药方向的研究生和科研人员可以装来试用，把查数据库、画图、写论文初稿这些重复活交给它，但早期版本的工具调用稳定性还需自己把关。",
+      "summary": "Kimi 宣布推出 Kimi 生命科学套件，在 Kimi Work 和 Kimi.com 同步上线，科研人员安装后即可使用。套件集成约 20 个专业科研 Skills，连接 10 余个生物医学数据库，由 Kimi 根据研究任务自动调用相关工具。\n套件支持靶点评估、组学分析、蛋白质从头设计、科研绘图、论文撰写等任务，组学分析可连接研究人员自有服务器和 Slurm 集群。Kimi 表示套件目前处于早期版本，将根据研究者反馈改进工具调用与使用体验，并陆续接入更多数据库、开放更多科研插件。\n💡 生物医药方向的研究生和科研人员可以装来试用，把查数据库、画图、写论文初稿这些重复活交给它，但早期版本的工具调用稳定性还需自己把关。",
+      "tag": "产品",
+      "url": "https://mp.weixin.qq.com/s/M2SNJ20hgfKIr2fEH6VJLA",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-31T02:01:31Z"
+    },
+    {
+      "id": "N9",
+      "title": "美国政府明确后量子密码迁移重点",
+      "facts": "美国政府发布联合声明，明确后量子密码迁移重点，呼吁加快转向可抵御量子计算威胁的密码算法。声明称，美国前沿 AI 实验室的数学发现给部分传统公钥密码带来风险，建议立即缓解 DSA、已弃用的 Diffie-Hellman 群组以及基于椭圆曲线配对的密码技术的风险。\n美国标准机构 NIST 同时调整时间表：P-256、Ed25519 等小于 384 位的椭圆曲线目前列为弃用，2027 年底后禁用，但验证已有签名、为已受保护信息重新计算密钥除外。",
+      "takeaway": "普通用户暂时不用动手，但 2027 年底后大量网站和 App 的加密证书要换新，届时浏览器和系统更新会更频繁，老旧设备可能提前被淘汰。",
+      "summary": "美国政府发布联合声明，明确后量子密码迁移重点，呼吁加快转向可抵御量子计算威胁的密码算法。声明称，美国前沿 AI 实验室的数学发现给部分传统公钥密码带来风险，建议立即缓解 DSA、已弃用的 Diffie-Hellman 群组以及基于椭圆曲线配对的密码技术的风险。\n美国标准机构 NIST 同时调整时间表：P-256、Ed25519 等小于 384 位的椭圆曲线目前列为弃用，2027 年底后禁用，但验证已有签名、为已受保护信息重新计算密钥除外。\n💡 普通用户暂时不用动手，但 2027 年底后大量网站和 App 的加密证书要换新，届时浏览器和系统更新会更频繁，老旧设备可能提前被淘汰。",
+      "tag": "行业",
+      "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition",
+      "source": "橘鸦 AI 早报",
+      "published_at": "2026-12-31T02:01:31Z"
+    },
+    {
+      "id": "N14",
+      "title": "加州立法要求 AI 工具标注生成图片",
+      "facts": "据 reclaimthenet.org 报道，美国加州通过新规，禁止不提供图片标注功能的免费 AI 工具在该州运营。该规定要求 AI 图像生成工具对生成内容添加可识别的标记，以便区分 AI 生成图片与真实照片。报道称此举针对未对输出图片做任何标记的免费 AI 工具。",
+      "takeaway": "以后在加州用免费 AI 生图工具，图片可能自带水印或元数据标记，转发到社交平台时更容易被识别为 AI 生成，对做内容搬运和二次编辑的人影响较大。",
+      "summary": "据 reclaimthenet.org 报道，美国加州通过新规，禁止不提供图片标注功能的免费 AI 工具在该州运营。该规定要求 AI 图像生成工具对生成内容添加可识别的标记，以便区分 AI 生成图片与真实照片。报道称此举针对未对输出图片做任何标记的免费 AI 工具。\n💡 以后在加州用免费 AI 生图工具，图片可能自带水印或元数据标记，转发到社交平台时更容易被识别为 AI 生成，对做内容搬运和二次编辑的人影响较大。",
+      "tag": "行业",
+      "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
+      "source": "Hacker News",
+      "published_at": "2026-12-31T08:00:01Z"
+    },
+    {
+      "id": "N18",
+      "title": "FBI 调查 Google Gemini 代码被窃事件",
+      "facts": "据 The Verge 援引 Financial Times 报道，FBI 正在调查针对 Google 的网络攻击，该攻击导致黑客从两个近期发布的 Gemini AI 模型中窃取代码。报道援引知情人士称，Google 正与 FBI 合作处理此事，但被盗内容的具体范围尚未公开。\n此前 Google 曾发布声明称测试环境发生未授权数据外泄，但未明确模型权重是否被窃取。",
+      "takeaway": "这件事的后续可能影响 Gemini 系列模型的安全审查和发布节奏，普通用户短期内用到的 Gemini 功能未必受影响，但企业客户选型时会更关注数据安全条款。",
+      "summary": "据 The Verge 援引 Financial Times 报道，FBI 正在调查针对 Google 的网络攻击，该攻击导致黑客从两个近期发布的 Gemini AI 模型中窃取代码。报道援引知情人士称，Google 正与 FBI 合作处理此事，但被盗内容的具体范围尚未公开。\n此前 Google 曾发布声明称测试环境发生未授权数据外泄，但未明确模型权重是否被窃取。\n💡 这件事的后续可能影响 Gemini 系列模型的安全审查和发布节奏，普通用户短期内用到的 Gemini 功能未必受影响，但企业客户选型时会更关注数据安全条款。",
+      "tag": "行业",
+      "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "source": "The Verge AI",
+      "published_at": "2026-12-30T14:28:47Z"
+    }
+  ],
+  "github_trending": [
+    {
+      "id": "G1",
+      "repo": "KeygraphHQ/shannon",
+      "title": "Shannon：开源 AI 渗透测试代理",
+      "facts": "Shannon 是一款开源的 AI 渗透测试代理，面向 Web 应用和 API，通过分析源代码识别攻击路径，并执行真实漏洞利用以在进入生产环境前验证风险。项目采用 TypeScript 构建，从命令行本地运行，提供交互式启动器引导完成首次测试。\n项目支持直接扫描 Git worktree、针对慢速模型端点调整扫描参数，并可在扫描前检查 OpenAI 访问权限，当日新增 178 颗星，累计约 5.6 万星。",
+      "takeaway": "有 Web 项目的开发者可以本地跑一遍自查漏洞，但它不能替代人工渗透测试，且需要配置模型 API 和一定安全知识。",
+      "summary": "Shannon 是一款开源的 AI 渗透测试代理，面向 Web 应用和 API，通过分析源代码识别攻击路径，并执行真实漏洞利用以在进入生产环境前验证风险。项目采用 TypeScript 构建，从命令行本地运行，提供交互式启动器引导完成首次测试。\n项目支持直接扫描 Git worktree、针对慢速模型端点调整扫描参数，并可在扫描前检查 OpenAI 访问权限，当日新增 178 颗星，累计约 5.6 万星。\n💡 有 Web 项目的开发者可以本地跑一遍自查漏洞，但它不能替代人工渗透测试，且需要配置模型 API 和一定安全知识。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "language": "TypeScript",
+      "total_stars": 55760,
+      "stars_today": 178
+    },
+    {
+      "id": "G2",
+      "repo": "soxoj/maigret",
+      "title": "Maigret：按用户名跨站搜集公开信息",
+      "facts": "Maigret 是一款开源 OSINT 工具，只需输入用户名即可在约 3 万个网站上检查账号是否存在，并抓取网页上可公开获取的信息，无需 API 密钥。项目采用 Python 构建，当日新增 134 颗星，累计约 4.26 万星。\nREADME 提到其支持 AI 画像分析演示，并列出第三方身份调查与代理服务作为赞助商。",
+      "takeaway": "想查自己用户名在哪些网站注册过、或做公开信息核验的人可以用，但同样可能被用来搜集他人信息，使用时需注意合规边界。",
+      "summary": "Maigret 是一款开源 OSINT 工具，只需输入用户名即可在约 3 万个网站上检查账号是否存在，并抓取网页上可公开获取的信息，无需 API 密钥。项目采用 Python 构建，当日新增 134 颗星，累计约 4.26 万星。\nREADME 提到其支持 AI 画像分析演示，并列出第三方身份调查与代理服务作为赞助商。\n💡 想查自己用户名在哪些网站注册过、或做公开信息核验的人可以用，但同样可能被用来搜集他人信息，使用时需注意合规边界。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/soxoj/maigret",
+      "language": "Python",
+      "total_stars": 42599,
+      "stars_today": 134
+    },
+    {
+      "id": "G4",
+      "repo": "bytedance/deer-flow",
+      "title": "字节开源长程超级代理框架 DeerFlow",
+      "facts": "DeerFlow 是字节跳动开源的长程超级代理框架，通过子代理、记忆、沙箱、工具、技能和消息网关编排任务，可处理耗时数分钟到数小时的研究、编码与创作类工作。项目采用 Python 构建，2.0 版本为完全重写，与 1.x 不共享代码，原 Deep Research 框架保留在 1.x 分支维护。\n项目当日新增 329 颗星，累计约 8.8 万星，官方称 2026 年 2 月 28 日曾登上 GitHub Trending 榜首。",
+      "takeaway": "想搭自动化研究或长任务代理的开发者可以拿来二次开发，但需要自己准备模型 API 和运行环境，普通用户直接上手门槛较高。",
+      "summary": "DeerFlow 是字节跳动开源的长程超级代理框架，通过子代理、记忆、沙箱、工具、技能和消息网关编排任务，可处理耗时数分钟到数小时的研究、编码与创作类工作。项目采用 Python 构建，2.0 版本为完全重写，与 1.x 不共享代码，原 Deep Research 框架保留在 1.x 分支维护。\n项目当日新增 329 颗星，累计约 8.8 万星，官方称 2026 年 2 月 28 日曾登上 GitHub Trending 榜首。\n💡 想搭自动化研究或长任务代理的开发者可以拿来二次开发，但需要自己准备模型 API 和运行环境，普通用户直接上手门槛较高。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/bytedance/deer-flow",
+      "language": "Python",
+      "total_stars": 88014,
+      "stars_today": 329
+    },
+    {
+      "id": "G5",
+      "repo": "physicsdolphin/nv-uefi-unlocker",
+      "title": "nv-uefi-unlocker：解锁 NVIDIA 显卡算力限制",
+      "facts": "nv-uefi-unlocker 是一款 UEFI 预驱动阶段的 NVIDIA GPU 解锁工具，支持 GTX 16、RTX 20/30/40 系列，可从 U 盘启动，解锁后自动进入 Windows、Linux 或任意 EFI 系统，无需刷写 VBIOS，断电后恢复原状。项目采用 Rust 构建，当日新增 1777 颗星，累计约 6900 星。\nREADME 称实测 FP16/BF16/TF32 张量吞吐最高约 2.6 倍、FP8 最高约 1.9 倍，图像与视频生成提升 14%–75%，DirectML 推理算子最高提升 94%，LLM 推理 prefill 最高提升 19%。",
+      "takeaway": "手里有老款 RTX 显卡、想跑本地 AI 模型或视频生成的人可以研究，但涉及 UEFI 引导和硬件解锁，操作有风险，普通用户不建议轻易尝试。",
+      "summary": "nv-uefi-unlocker 是一款 UEFI 预驱动阶段的 NVIDIA GPU 解锁工具，支持 GTX 16、RTX 20/30/40 系列，可从 U 盘启动，解锁后自动进入 Windows、Linux 或任意 EFI 系统，无需刷写 VBIOS，断电后恢复原状。项目采用 Rust 构建，当日新增 1777 颗星，累计约 6900 星。\nREADME 称实测 FP16/BF16/TF32 张量吞吐最高约 2.6 倍、FP8 最高约 1.9 倍，图像与视频生成提升 14%–75%，DirectML 推理算子最高提升 94%，LLM 推理 prefill 最高提升 19%。\n💡 手里有老款 RTX 显卡、想跑本地 AI 模型或视频生成的人可以研究，但涉及 UEFI 引导和硬件解锁，操作有风险，普通用户不建议轻易尝试。",
+      "usefulness": "偏开发者了解趋势",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "language": "Rust",
+      "total_stars": 6902,
+      "stars_today": 1777
+    }
+  ],
+  "warnings": [],
+  "meta": {
+    "news": {
+      "date": "2026-12-31",
+      "ok_sources": [
+        "juya",
+        "openai_blog",
+        "google_ai",
+        "hf_blog",
+        "theverge_ai",
+        "mit_tr",
+        "simonwillison",
+        "hn_front",
+        "qbitai",
+        "jiqizhixin",
+        "sspai"
+      ],
+      "failed_sources": [],
+      "window_hours": 48,
+      "candidate_count": 35,
+      "raw_count": 1693,
+      "enriched_short_summaries": 0,
+      "by_source": {
+        "橘鸦 AI 早报": 10,
+        "The Verge AI": 5,
+        "Hacker News": 4,
+        "量子位": 5,
+        "Simon Willison's Weblog": 4,
+        "机器之心": 5,
+        "少数派": 2
+      }
+    },
+    "trending": {
+      "date": "2026-12-31",
+      "mode": "trending",
+      "trending_url": "https://github.com/trending?since=daily",
+      "raw_count": 11,
+      "candidate_count": 6,
+      "readme_attempted": 6,
+      "readme_fetched": 6,
+      "relaxed_cooldown": false,
+      "error": "",
+      "fallback_error": ""
+    },
+    "model": "deepseek-chat",
+    "attempts": 1,
+    "usage": {
+      "prompt_tokens": 9240,
+      "completion_tokens": 2169,
+      "total_tokens": 11409
+    }
+  }
+}

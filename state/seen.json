@@ -1035,6 +1035,36 @@
       "date": "2026-12-30",
       "title": "小米发布通用机器人基座模型 Xiaomi-Robotics-2",
       "url": "https://www.qbitai.com/2026/12/520099.html"
+    },
+    "00ee56af0f8f072cbcc278b9a83837d96191dfff": {
+      "date": "2026-12-31",
+      "title": "阿里发布 Qwen-Image-3.5 图像模型",
+      "url": "https://qwen.ai/blog?id=qwen-image-3.5"
+    },
+    "3ae03bf05ef4bbc823e2d2583e8d9139e696d453": {
+      "date": "2026-12-31",
+      "title": "三呆科技发布视频模型 MAGI-2.5",
+      "url": "https://x.com/magiai_hq/status/2137963548823478397"
+    },
+    "fb01be91881faf1c12db1d5a3b21791de653eead": {
+      "date": "2026-12-31",
+      "title": "Kimi 推出生命科学套件早期版",
+      "url": "https://mp.weixin.qq.com/s/M2SNJ20hgfKIr2fEH6VJLA"
+    },
+    "94069e35cc18c1869f5b2f00010723a6e5d9a8d7": {
+      "date": "2026-12-31",
+      "title": "美国政府明确后量子密码迁移重点",
+      "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition"
+    },
+    "5217b11db7ee8e2590f57fc057f1cf12ed8bf209": {
+      "date": "2026-12-31",
+      "title": "加州立法要求 AI 工具标注生成图片",
+      "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging"
+    },
+    "cbb9f8e25f6fdb7460ad4ffe46984812cc6367ef": {
+      "date": "2026-12-31",
+      "title": "FBI 调查 Google Gemini 代码被窃事件",
+      "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi"
     }
   },
   "trending_repos": {
@@ -1046,11 +1076,6 @@
     "zhouxiaoka/autoclip": {
       "last_date": "2026-12-01",
       "title": "AutoClip：本地开源AI长视频切片工具",
-      "count": 2
-    },
-    "mvanhorn/last30days-skill": {
-      "last_date": "2026-11-30",
-      "title": "last30days：跨平台话题调研技能",
       "count": 2
     },
     "cathrynlavery/diagram-design": {
@@ -1102,21 +1127,6 @@
       "last_date": "2026-12-30",
       "title": "Cursor 开源官方插件规范与插件库",
       "count": 3
-    },
-    "nginx/nginx": {
-      "last_date": "2026-11-30",
-      "title": "NGINX 官方开源仓库登上热榜",
-      "count": 1
-    },
-    "openvinotoolkit/openvino": {
-      "last_date": "2026-11-30",
-      "title": "英特尔 OpenVINO 开源 AI 推理优化工具",
-      "count": 1
-    },
-    "tracer-cloud/opensre": {
-      "last_date": "2026-11-30",
-      "title": "OpenSRE 开源 CI/CD 故障排查 Agent",
-      "count": 1
     },
     "chromedevtools/chrome-devtools-mcp": {
       "last_date": "2026-12-04",
@@ -1309,9 +1319,9 @@
       "count": 1
     },
     "keygraphhq/shannon": {
-      "last_date": "2026-12-13",
-      "title": "Shannon：自动渗透测试的 AI 智能体",
-      "count": 1
+      "last_date": "2026-12-31",
+      "title": "Shannon：开源 AI 渗透测试代理",
+      "count": 2
     },
     "abhinavxd/libredesk": {
       "last_date": "2026-12-13",
@@ -1551,6 +1561,21 @@
     "openbmb/voxcpm": {
       "last_date": "2026-12-30",
       "title": "OpenBMB 开源 VoxCPM2 多语言语音合成",
+      "count": 1
+    },
+    "soxoj/maigret": {
+      "last_date": "2026-12-31",
+      "title": "Maigret：按用户名跨站搜集公开信息",
+      "count": 1
+    },
+    "bytedance/deer-flow": {
+      "last_date": "2026-12-31",
+      "title": "字节开源长程超级代理框架 DeerFlow",
+      "count": 1
+    },
+    "physicsdolphin/nv-uefi-unlocker": {
+      "last_date": "2026-12-31",
+      "title": "nv-uefi-unlocker：解锁 NVIDIA 显卡算力限制",
       "count": 1
     }
   }
